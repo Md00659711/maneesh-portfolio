@@ -2,8 +2,11 @@
 // A Gutenberg-style "/" inserter: press "/" (or Ctrl/⌘ + K) to jump anywhere on the site.
 import { getCollection } from 'astro:content';
 import { PROFILE } from '@/data/profile';
+import { mailLink } from '@/lib/mail';
+import { getPosts } from '@/lib/blog';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const posts = await getPosts();
 
 const items = [
   { group: 'Sections', label: 'Home', hint: 'core/cover', href: '/' },
@@ -15,11 +18,14 @@ const items = [
   { group: 'Sections', label: 'Off the clock', hint: 'maneesh/pahadi', href: '/#life' },
   { group: 'Sections', label: 'Contact', hint: 'core/publish', href: '/#contact' },
   { group: 'Pages', label: 'All projects', hint: '/projects/', href: '/projects/' },
+  { group: 'Pages', label: 'Blog', hint: '/blog/', href: '/blog/' },
   { group: 'Pages', label: 'CV / Résumé (PDF)', hint: '/cv/', href: '/cv/' },
   { group: 'Fun', label: 'Open terminal (WP-CLI)', hint: 'press `', href: '#terminal', term: true },
   { group: 'Fun', label: 'Blueprint mode: see how this page is built', hint: 'press B', href: '#blueprint', blueprint: true },
   ...projects.map((p) => ({ group: 'Projects', label: p.data.title, hint: `/projects/${p.id}/`, href: `/projects/${p.id}/` })),
-  { group: 'Links', label: 'Send an email', hint: PROFILE.email, href: `mailto:${PROFILE.email}` },
+  ...posts.map((p) => ({ group: 'Blog', label: p.data.title, hint: p.data.category.toLowerCase(), href: `/blog/${p.id}/` })),
+  { group: 'Links', label: 'Book a free 30-min call', hint: 'calendly.com', href: PROFILE.links.booking },
+  { group: 'Links', label: 'Send an email', hint: 'opens your mail app', href: '/#contact', mail: true },
   { group: 'Links', label: 'LinkedIn', hint: 'linkedin.com', href: PROFILE.links.linkedin },
   { group: 'Links', label: 'GitHub', hint: 'github.com', href: PROFILE.links.github },
   { group: 'Links', label: 'WordPress.org profile', hint: 'profiles.wordpress.org', href: PROFILE.links.wporg },
@@ -50,6 +56,7 @@ const items = [
               {...(item.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
               {...('term' in item ? { 'data-term-open': '' } : {})}
               {...('blueprint' in item ? { 'data-blueprint-toggle': '' } : {})}
+              {...('mail' in item ? mailLink() : {})}
             >
               <span class="palette__group mono">{item.group}</span>
               <span class="palette__label">{item.label}</span>

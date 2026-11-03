@@ -1,0 +1,204 @@
+---
+// A blog post card. `featured` makes it the wide card at the top of /blog/.
+import { CATEGORY_ACCENT, formatDate, readingTime, type Post } from '@/lib/blog';
+
+interface Props {
+  post: Post;
+  featured?: boolean;
+}
+const { post, featured = false } = Astro.props;
+const { title, description, date, category } = post.data;
+const href = `/blog/${post.id}/`;
+---
+
+<article
+  class:list={['post', { 'post--featured': featured }]}
+  style={`--card-accent:${CATEGORY_ACCENT[category]}`}
+  data-category={category}
+  data-reveal
+  data-spotlight
+>
+  <div class="post__visual" aria-hidden="true">
+    <span class="post__cat mono">{category.toLowerCase()}</span>
+    <span class="post__glyph">{title.replace(/[^\p{L}\p{N}\s-]/gu, '').split(/\s+/).slice(0, 3).join(' ')}</span>
+  </div>
+  <div class="post__body">
+    <p class="post__meta mono">
+      <time datetime={date.toISOString()}>{formatDate(date)}</time> · {readingTime(post)} min read
+    </p>
+    <h3 class="post__title" transition:name={`post-${post.id}`}>
+      <a href={href} class="post__link">{title}</a>
+    </h3>
+    <p class="post__desc">{description}</p>
+    <span class="post__more mono" aria-hidden="true">Read the post →</span>
+  </div>
+</article>
+
+<style>
+  .post {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.5s var(--ease-out);
+  }
+  .post::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(400px circle at var(--x, -100%) var(--y, -100%), color-mix(in srgb, var(--card-accent) 14%, transparent), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .post[hidden] {
+    display: none;
+  }
+  .post:hover::before {
+    opacity: 1;
+  }
+  .post:hover {
+    border-color: color-mix(in srgb, var(--card-accent) 55%, var(--line));
+    transform: translateY(-6px);
+  }
+
+  .post__visual {
+    position: relative;
+    height: 150px;
+    display: flex;
+    align-items: flex-end;
+    padding: 18px 22px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--card-accent) 40%, transparent), transparent 55%),
+      linear-gradient(135deg, var(--bg-elev-2), var(--bg));
+  }
+  .post__visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.35;
+    mask-image: linear-gradient(transparent, #000);
+    -webkit-mask-image: linear-gradient(transparent, #000);
+  }
+  .post__cat {
+    position: absolute;
+    top: 16px;
+    left: 22px;
+    padding: 4px 10px;
+    border: 1px solid color-mix(in srgb, var(--card-accent) 45%, transparent);
+    border-radius: 999px;
+    font-size: 11.5px;
+    color: var(--card-accent);
+    background: color-mix(in srgb, var(--bg) 60%, transparent);
+  }
+  .post__glyph {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--text) 40%, transparent);
+    white-space: nowrap;
+    transition: transform 0.6s var(--ease-out), color 0.4s;
+  }
+  .post:hover .post__glyph {
+    transform: translateX(8px);
+    color: color-mix(in srgb, var(--card-accent) 30%, transparent);
+  }
+
+  .post__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 22px;
+  }
+  .post__meta {
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+  .post__title {
+    margin: 8px 0 10px;
+    font-size: 21px;
+    line-height: 1.25;
+  }
+  .post__link {
+    text-decoration: none;
+  }
+  .post__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+  .post__desc {
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+  .post__more {
+    margin-top: auto;
+    padding-top: 20px;
+    font-size: 13px;
+    color: var(--card-accent);
+    transition: letter-spacing 0.3s var(--ease-out);
+  }
+  .post:hover .post__more {
+    letter-spacing: 0.04em;
+  }
+
+  /* Featured: picture on the left, text on the right. */
+  .post--featured {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .post--featured .post__visual {
+    height: auto;
+    min-height: 300px;
+    padding: 28px 32px;
+  }
+  .post--featured .post__glyph {
+    font-size: clamp(44px, 6vw, 76px);
+    white-space: normal;
+  }
+  .post--featured .post__body {
+    padding: clamp(24px, 4vw, 44px);
+    justify-content: center;
+  }
+  .post--featured .post__title {
+    font-size: clamp(26px, 3.2vw, 38px);
+    letter-spacing: -0.025em;
+  }
+  .post--featured .post__desc {
+    font-size: 17px;
+  }
+  @media (max-width: 800px) {
+    .post--featured {
+      grid-template-columns: 1fr;
+    }
+    .post--featured .post__visual {
+      min-height: 180px;
+    }
+  }
+</style>
+
+<script>
+  // Cursor spotlight, same effect as the project cards.
+  function initPostSpotlight() {
+    document.querySelectorAll<HTMLElement>('.post[data-spotlight]').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--x', `${e.clientX - r.left}px`);
+        card.style.setProperty('--y', `${e.clientY - r.top}px`);
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', initPostSpotlight);
+</script>

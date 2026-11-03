@@ -397,3 +397,15 @@ ul {
     animation: none;
   }
 }
+
+/* Code blocks in Markdown (Shiki): use the colour set that matches the theme. */
+.astro-code,
+.astro-code span {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg);
+}
+:root[data-theme='light'] .astro-code,
+:root[data-theme='light'] .astro-code span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+}

@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import { PROFILE, TEAMS, INTERESTS } from '@/data/profile';
+import { mailLink } from '@/lib/mail';
 import { SKILL_GROUPS } from '@/data/skills';
 import { EXPERIENCE, EDUCATION } from '@/data/experience';
 
@@ -34,7 +35,7 @@ const strip = (url: string) => url.replace(/^https?:\/\/(www\.|in\.)?/, '').repl
         </div>
         <ul class="cv__contact mono">
           <li>{PROFILE.location}</li>
-          <li><a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a></li>
+          <li><a {...mailLink()}>Email me</a></li>
           <li><a href={PROFILE.links.linkedin}>{strip(PROFILE.links.linkedin)}</a></li>
           <li><a href={PROFILE.links.github}>{strip(PROFILE.links.github)}</a></li>
           <li><a href={PROFILE.links.wporg}>{strip(PROFILE.links.wporg)}</a></li>

@@ -15,5 +15,9 @@ export default defineConfig({
     prefetchAll: true,
     defaultStrategy: 'hover',
   },
+  markdown: {
+    // Code blocks follow the site theme: colours are CSS variables, picked in global.css.
+    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false },
+  },
   integrations: [sitemap()],
 });

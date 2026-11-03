@@ -2,6 +2,7 @@
 // Freelance FAQ shown as resolved WordPress.org support threads, with a "Start a project" panel beside it.
 // The home page shows the first few threads and links to /hire/ for the rest.
 import { PROFILE, FREELANCE } from '@/data/profile';
+import { mailLink } from '@/lib/mail';
 
 interface Props {
   limit?: number;
@@ -10,7 +11,6 @@ interface Props {
 const { limit, level: Title = 'h3' } = Astro.props;
 const threads = limit ? FREELANCE.faq.slice(0, limit) : FREELANCE.faq;
 const more = FREELANCE.faq.length - threads.length;
-const mail = (subject: string) => `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}`;
 ---
 
 <div class="support">
@@ -23,8 +23,8 @@ const mail = (subject: string) => `mailto:${PROFILE.email}?subject=${encodeURICo
     </p>
     <div class="support__cta">
       <span class="support__status mono"><span class="live-dot"></span> Open for freelance work</span>
-      <a href={mail('Freelance WordPress project')} class="btn btn--primary" data-magnetic>Start a project →</a>
-      <a href={mail('WordPress question')} class="support__ask">or just ask a question</a>
+      <a {...mailLink('Freelance WordPress project')} class="btn btn--primary" data-magnetic>Start a project →</a>
+      <a {...mailLink('WordPress question')} class="support__ask">or just ask a question</a>
     </div>
   </aside>
 

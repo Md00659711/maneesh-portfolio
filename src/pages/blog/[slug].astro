@@ -1,0 +1,558 @@
+---
+// Dynamic route: one static page for every file in src/content/blog/.
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import PostCard from '@/components/ui/PostCard.astro';
+import { getPosts, relatedPosts, readingTime, formatDate, CATEGORY_ACCENT, type Post } from '@/lib/blog';
+import { PROFILE, FREELANCE } from '@/data/profile';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, related: relatedPosts(post, posts) } }));
+}
+
+interface Props {
+  post: Post;
+  related: Post[];
+}
+
+const { post, related } = Astro.props;
+const { title, description, date, updated, category, tags, faq } = post.data;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+const minutes = readingTime(post);
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+
+const author = {
+  '@type': 'Person',
+  name: PROFILE.name,
+  alternateName: PROFILE.alternateNames,
+  url: Astro.site?.href,
+  jobTitle: 'Freelance WordPress Developer',
+  sameAs: [PROFILE.links.linkedin, PROFILE.links.github, PROFILE.links.wporg],
+};
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    datePublished: date.toISOString(),
+    dateModified: (updated ?? date).toISOString(),
+    image: new URL(`/og/blog-${post.id}.png`, Astro.site).href,
+    author,
+    publisher: author,
+    articleSection: category,
+    keywords: tags.join(', '),
+    wordCount: (post.body ?? '').split(/\s+/).length,
+    timeRequired: `PT${minutes}M`,
+    inLanguage: 'en',
+  },
+];
+if (faq.length) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  });
+}
+---
+
+<BaseLayout title={title} description={description} type="article" jsonLd={schemas}>
+  <article class="bp" style={`--card-accent:${CATEGORY_ACCENT[category]}`}>
+    <header class="bp__hero">
+      <div class="container">
+        <Breadcrumbs items={[{ label: 'Blog', href: '/blog/' }, { label: title, href: `/blog/${post.id}/` }]} />
+        <p class="bp__eyebrow mono">// single.php · {category.toLowerCase()}</p>
+        <h1 class="bp__title" transition:name={`post-${post.id}`}>{title}</h1>
+        <p class="bp__lead">{description}</p>
+        <div class="bp__meta mono">
+          <span class="bp__avatar" aria-hidden="true">M<span>/</span></span>
+          <span>By <a href="/#about">{PROFILE.name}</a></span>
+          <span>·</span>
+          <time datetime={date.toISOString()}>{formatDate(date)}</time>
+          {updated && <span>· Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></span>}
+          <span>·</span>
+          <span>{minutes} min read</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="container bp__layout">
+      <div class="bp__main">
+        <div class="prose">
+          <Content />
+        </div>
+
+        {
+          faq.length > 0 && (
+            <section class="bp__faq" aria-labelledby="faq-title">
+              <h2 id="faq-title">Frequently asked questions</h2>
+              {faq.map((f) => (
+                <details>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </section>
+          )
+        }
+
+        <aside class="bp__cta" aria-label="Get help">
+          <p class="bp__cta-kicker mono"><span class="live-dot" aria-hidden="true"></span> Taking new projects</p>
+          <h2>Rather have someone just fix it?</h2>
+          <p>
+            Book a free 30-minute call and tell me what's going on. You'll get honest advice and a written estimate
+            before any work starts. ${FREELANCE.rate}/hour, 7 days of free support included.
+          </p>
+          <div class="bp__cta-actions">
+            <a href={PROFILE.links.booking} target="_blank" rel="noopener" class="btn btn--primary" data-magnetic>📅 Book a free call</a>
+            <a href="/free-wordpress-speed-test/" class="btn">⚡ Free speed test</a>
+            <a href="/hire/" class="btn">See services</a>
+          </div>
+        </aside>
+
+        <footer class="bp__author">
+          <span class="bp__avatar bp__avatar--lg" aria-hidden="true">M<span>/</span></span>
+          <div>
+            <p class="bp__author-name">{PROFILE.name}</p>
+            <p>
+              Freelance WordPress developer in {PROFILE.location.split(',')[0]}, India. 6+ years building custom themes,
+              plugins, Gutenberg blocks and WooCommerce stores, including enterprise sites with ~3M peak visits.
+              <a href="/hire/">Work with me →</a>
+            </p>
+          </div>
+        </footer>
+      </div>
+
+      <aside class="bp__aside">
+        {
+          toc.length > 1 && (
+            <nav class="bp__box" aria-label="On this page">
+              <p class="bp__box-title mono">On this page</p>
+              <ol class="bp__toc" data-toc>
+                {toc.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )
+        }
+        <div class="bp__box bp__box--cta">
+          <p class="bp__box-title mono">Need a hand?</p>
+          <p>Free 30-minute call. No obligation.</p>
+          <a href={PROFILE.links.booking} target="_blank" rel="noopener" class="btn btn--primary">Book a call →</a>
+        </div>
+        {
+          tags.length > 0 && (
+            <div class="bp__box">
+              <p class="bp__box-title mono">Tags</p>
+              <ul class="bp__tags">{tags.map((t) => <li class="chip">{t}</li>)}</ul>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+
+    {
+      related.length > 0 && (
+        <section class="container bp__related" aria-labelledby="related-title">
+          <h2 id="related-title">Keep reading</h2>
+          <div class="bp__related-grid">
+            {related.map((p) => (
+              <PostCard post={p} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .bp__hero {
+    padding-top: 140px;
+  }
+  .bp__eyebrow {
+    margin-top: 32px;
+    font-size: 13px;
+    color: var(--card-accent);
+  }
+  .bp__title {
+    max-width: 960px;
+    margin-top: 14px;
+    font-size: clamp(36px, 6vw, 68px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+  .bp__lead {
+    max-width: 760px;
+    margin-top: 22px;
+    font-size: clamp(18px, 2vw, 21px);
+    color: var(--text-muted);
+  }
+  .bp__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin-top: 32px;
+    padding-block: 18px;
+    border-block: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--text-faint);
+  }
+  .bp__meta a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .bp__avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+    letter-spacing: -0.04em;
+  }
+  .bp__avatar span {
+    color: var(--accent);
+  }
+  .bp__avatar--lg {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    font-size: 20px;
+  }
+
+  .bp__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: clamp(32px, 6vw, 80px);
+    padding-block: 56px var(--section-space);
+  }
+  .bp__main {
+    max-width: 720px;
+    min-width: 0;
+  }
+
+  /* ---------- Article typography ---------- */
+  .prose {
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--text-muted);
+  }
+  .prose :global(> * + *) {
+    margin-top: 1.1em;
+  }
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin-bottom: 0;
+  }
+  .prose :global(h2) {
+    margin-top: 2.2em;
+    font-size: clamp(24px, 3vw, 30px);
+    color: var(--text);
+    scroll-margin-top: 100px;
+  }
+  .prose :global(h3) {
+    margin-top: 1.8em;
+    font-size: 21px;
+    color: var(--text);
+    scroll-margin-top: 100px;
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .prose :global(strong) {
+    color: var(--text);
+  }
+  .prose :global(a) {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .prose :global(a:hover) {
+    text-decoration-thickness: 2px;
+  }
+  .prose :global(ul),
+  .prose :global(ol) {
+    display: grid;
+    gap: 8px;
+    padding-left: 22px;
+  }
+  .prose :global(li::marker) {
+    color: var(--card-accent);
+  }
+  .prose :global(:not(pre) > code) {
+    padding: 2px 6px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--bg-elev-2);
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    color: var(--text);
+  }
+  .prose :global(pre) {
+    margin-top: 1.4em;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 14px;
+    line-height: 1.65;
+    overflow-x: auto;
+  }
+  .prose :global(pre code) {
+    font-family: var(--font-mono);
+  }
+  .prose :global(blockquote) {
+    margin-inline: 0;
+    padding: 16px 20px;
+    border-left: 3px solid var(--card-accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: color-mix(in srgb, var(--card-accent) 8%, var(--bg-elev));
+    color: var(--text);
+  }
+  .prose :global(blockquote p) {
+    margin: 0;
+  }
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15.5px;
+    display: block;
+    overflow-x: auto;
+  }
+  .prose :global(th),
+  .prose :global(td) {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose :global(th) {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .prose :global(hr) {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin-block: 2.4em;
+  }
+
+  /* ---------- FAQ ---------- */
+  .bp__faq {
+    margin-top: 64px;
+  }
+  .bp__faq h2 {
+    margin-bottom: 20px;
+    font-size: clamp(24px, 3vw, 30px);
+  }
+  .bp__faq details {
+    border-top: 1px solid var(--line);
+  }
+  .bp__faq details:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .bp__faq summary {
+    position: relative;
+    padding: 18px 36px 18px 0;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .bp__faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .bp__faq summary::after {
+    content: '+';
+    position: absolute;
+    right: 4px;
+    top: 14px;
+    font-size: 22px;
+    color: var(--card-accent);
+    transition: transform 0.3s var(--ease-out);
+  }
+  .bp__faq details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  .bp__faq details p {
+    padding-bottom: 18px;
+    color: var(--text-muted);
+  }
+
+  /* ---------- CTA + author ---------- */
+  .bp__cta {
+    margin-top: 64px;
+    padding: clamp(24px, 4vw, 40px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--grad-ink);
+    color: #e8eaf0;
+  }
+  .bp__cta-kicker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #9198a8;
+  }
+  .bp__cta h2 {
+    margin-top: 12px;
+    font-size: clamp(26px, 3.4vw, 36px);
+    color: #fff;
+  }
+  .bp__cta p:not(.bp__cta-kicker) {
+    margin-top: 12px;
+    color: #b7bcc9;
+  }
+  .bp__cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .bp__author {
+    display: flex;
+    gap: 18px;
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    color: var(--text-muted);
+    font-size: 15.5px;
+  }
+  .bp__author-name {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .bp__author a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* ---------- Sidebar ---------- */
+  .bp__aside {
+    display: grid;
+    gap: 16px;
+    align-self: start;
+    position: sticky;
+    top: 100px;
+  }
+  .bp__box {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+    font-size: 14.5px;
+  }
+  .bp__box-title {
+    margin-bottom: 12px;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-faint);
+  }
+  .bp__box--cta p:not(.bp__box-title) {
+    margin-bottom: 14px;
+    color: var(--text-muted);
+  }
+  .bp__box--cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .bp__toc {
+    display: grid;
+    gap: 2px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .bp__toc a {
+    display: block;
+    padding: 6px 10px;
+    border-left: 2px solid var(--line);
+    color: var(--text-muted);
+    text-decoration: none;
+    line-height: 1.4;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .bp__toc a:hover,
+  .bp__toc a.is-active {
+    border-color: var(--card-accent);
+    color: var(--text);
+  }
+  .bp__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .bp__related {
+    padding-bottom: var(--section-space);
+  }
+  .bp__related h2 {
+    margin-bottom: 24px;
+    font-size: clamp(28px, 4vw, 40px);
+  }
+  .bp__related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 20px;
+  }
+
+  @media (max-width: 960px) {
+    .bp__layout {
+      grid-template-columns: 1fr;
+    }
+    .bp__aside {
+      position: static;
+      grid-row: 1;
+    }
+    .bp__box--cta,
+    .bp__aside .bp__box:last-child:not(nav) {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Highlights the table-of-contents entry for the section being read.
+  function initToc() {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc] a')];
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    const byId = new Map(links.map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          links.forEach((a) => a.classList.remove('is-active'));
+          byId.get(entry.target.id)?.classList.add('is-active');
+        }
+      },
+      { rootMargin: '-90px 0px -70% 0px' },
+    );
+    byId.forEach((_, id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    document.addEventListener('astro:before-swap', () => io.disconnect(), { once: true });
+  }
+  document.addEventListener('astro:page-load', initToc);
+</script>

@@ -1,5 +1,6 @@
 ---
 import { PROFILE } from '@/data/profile';
+import { mailLink } from '@/lib/mail';
 const year = new Date().getFullYear();
 ---
 
@@ -12,7 +13,8 @@ const year = new Date().getFullYear();
     <ul class="footer__links">
       <li><a href="/hire/">Hire me</a></li>
       <li><a href="/free-wordpress-speed-test/">Free speed test</a></li>
-      <li><a href={`mailto:${PROFILE.email}`}>Email</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a {...mailLink()}>Email</a></li>
       <li><a href={PROFILE.links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
       <li><a href={PROFILE.links.github} target="_blank" rel="noopener">GitHub</a></li>
       <li><a href={PROFILE.links.wporg} target="_blank" rel="noopener">WordPress.org</a></li>

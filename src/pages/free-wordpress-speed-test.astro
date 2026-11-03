@@ -5,6 +5,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import { PROFILE, FREELANCE } from '@/data/profile';
+import { mailLink } from '@/lib/mail';
 
 const faq = [
   {
@@ -102,7 +103,7 @@ const schema = [
               support after the fix.
             </p>
           </div>
-          <a class="btn btn--primary" data-r-cta href={`mailto:${PROFILE.email}`}>Get it fixed →</a>
+          <a class="btn btn--primary" data-r-cta {...mailLink()}>Get it fixed →</a>
         </div>
       </div>
 
@@ -540,7 +541,7 @@ const schema = [
       } catch (err) {
         const msg = String((err as Error).message);
         error.textContent = /quota|429|rate/i.test(msg)
-          ? `Google's free test is busy right now. Try again in a minute, or email ${PROFILE.email} and I'll check your site by hand for free.`
+          ? `Google's free test is busy right now. Try again in a minute, or email me from the contact section and I'll check your site by hand for free.`
           : `Google could not test that page (${msg}). Check the address is public and loads in a browser, then try again.`;
         error.hidden = false;
       } finally {
@@ -608,8 +609,9 @@ const schema = [
       }
 
       const body = [`Hi ${PROFILE.firstName},`, '', `I ran your free speed test on ${target} (${strategy}):`, ...summary.map((s) => `- ${s}`), '', ...(issues.length ? ['Top issues:', ...issues.map((a) => `- ${a.title}`), ''] : []), 'Could you send me an estimate to fix this?'].join('\n');
-      document.querySelector<HTMLAnchorElement>('[data-r-cta]')!.href =
-        `mailto:${PROFILE.email}?subject=${encodeURIComponent(`Speed fix for ${new URL(target).hostname} ($${FREELANCE.rate}/h)`)}&body=${encodeURIComponent(body)}`;
+      const cta = document.querySelector<HTMLAnchorElement>('[data-r-cta]')!;
+      cta.dataset.subject = `Speed fix for ${new URL(target).hostname} ($${FREELANCE.rate}/h)`;
+      cta.dataset.body = body;
 
       report.hidden = false;
       report.scrollIntoView({ behavior: 'smooth', block: 'start' });

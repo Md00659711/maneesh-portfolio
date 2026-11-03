@@ -19,4 +19,22 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+// Blog posts: each Markdown file in src/content/blog/ becomes a post at /blog/<file-name>/.
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    // Shown in search results and on cards. Keep it under ~160 characters.
+    description: z.string().max(170),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    // The first category is the main one: it sets the card colour and the related posts.
+    category: z.enum(['Performance', 'Troubleshooting', 'Security', 'WooCommerce', 'Hiring', 'Development']),
+    tags: z.array(z.string()).default([]),
+    // Questions shown at the end of the post and sent to Google as FAQ structured data.
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, blog };

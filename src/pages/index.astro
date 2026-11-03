@@ -10,6 +10,7 @@ import OffTheClock from '@/components/sections/OffTheClock.astro';
 import QueryDemo from '@/components/sections/QueryDemo.astro';
 import Mindset from '@/components/sections/Mindset.astro';
 import Hire from '@/components/sections/Hire.astro';
+import LatestPosts from '@/components/sections/LatestPosts.astro';
 import BootIntro from '@/components/ui/BootIntro.astro';
 import { PROFILE, FREELANCE } from '@/data/profile';
 import { SITE } from '@/config/site';
@@ -24,7 +25,6 @@ const personSchema = {
   alternateName: PROFILE.alternateNames,
   jobTitle: [PROFILE.role, PROFILE.speciality],
   description: SITE.description,
-  email: `mailto:${PROFILE.email}`,
   url: Astro.site?.href,
   address: { '@type': 'PostalAddress', addressLocality: 'Noida', addressRegion: 'Uttar Pradesh', addressCountry: 'IN' },
   worksFor: { '@type': 'Organization', name: EXPERIENCE[0].company },
@@ -61,6 +61,7 @@ const siteSchema = {
   <QueryDemo />
   <Projects />
   <Hire />
+  <LatestPosts />
   <OffTheClock />
   <Contact />
 </BaseLayout>

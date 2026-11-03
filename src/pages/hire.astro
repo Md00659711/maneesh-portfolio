@@ -6,8 +6,8 @@ import Facts from '@/components/hire/Facts.astro';
 import ServiceCards from '@/components/hire/ServiceCards.astro';
 import SupportForum from '@/components/hire/SupportForum.astro';
 import { PROFILE, STATS, FREELANCE } from '@/data/profile';
+import { mailLink } from '@/lib/mail';
 
-const mail = (subject: string) => `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}`;
 const pageUrl = new URL('/hire/', Astro.site).href;
 
 // Service + FAQ structured data, so Google knows what is offered and can show the questions in results.
@@ -27,7 +27,6 @@ const serviceSchema = {
     name: PROFILE.name,
     alternateName: PROFILE.alternateNames,
     jobTitle: 'Freelance WordPress Developer',
-    email: `mailto:${PROFILE.email}`,
     url: Astro.site?.href,
     address: { '@type': 'PostalAddress', addressLocality: 'Noida', addressRegion: 'Uttar Pradesh', addressCountry: 'IN' },
   },
@@ -85,10 +84,10 @@ const proof = [
           </li>
         </ul>
         <div class="hero__cta">
-          <a href={mail('Free consultation')} class="btn btn--primary" data-magnetic>💬 Book a free consultation</a>
-          <a href={mail('Freelance WordPress project')} class="btn" data-magnetic>Start a project →</a>
+          <a href={PROFILE.links.booking} target="_blank" rel="noopener" class="btn btn--primary" data-magnetic>📅 Book a free 30-min call</a>
+          <a {...mailLink('Freelance WordPress project')} class="btn" data-magnetic>Start a project →</a>
           <a href="/free-wordpress-speed-test/" class="btn" data-magnetic>⚡ Free speed test</a>
-          <a href={mail('WordPress bug fix')} class="btn" data-magnetic>🐞 Fix a bug</a>
+          <a {...mailLink('WordPress bug fix')} class="btn" data-magnetic>🐞 Fix a bug</a>
         </div>
       </header>
 
@@ -106,7 +105,7 @@ const proof = [
             <p class="price__tag mono">Hourly rate</p>
             <p class="price__value">${FREELANCE.rate}<span>/hour</span></p>
             <p class="price__note">USD · billed for actual time · bug fixes, changes and support</p>
-            <a href={mail(`WordPress work at $${FREELANCE.rate}/hour`)} class="btn btn--primary" data-magnetic>Hire me →</a>
+            <a {...mailLink(`WordPress work at $${FREELANCE.rate}/hour`)} class="btn btn--primary" data-magnetic>Hire me →</a>
           </div>
           <ul class="offers">
             {
@@ -165,7 +164,7 @@ const proof = [
           </ul>
         </div>
         <p class="part__note">
-          Site broken right now? <a href={mail('Urgent: WordPress site broken')}>Email me the error message</a> and a link
+          Site broken right now? <a {...mailLink('Urgent: WordPress site broken')}>Email me the error message</a> and a link
           to the site.
         </p>
       </section>
@@ -241,7 +240,8 @@ const proof = [
           Tell me what you need. You'll get a reply within a day and a free written estimate before any work starts. ${FREELANCE.rate}/hour, 7 days of free support included.
         </p>
         <div class="final__cta">
-          <a href={mail('Freelance WordPress project')} class="btn btn--primary" data-magnetic>Hire me →</a>
+          <a {...mailLink('Freelance WordPress project')} class="btn btn--primary" data-magnetic>Hire me →</a>
+          <a href={PROFILE.links.booking} target="_blank" rel="noopener" class="btn">📅 Book a free call</a>
           <a href="/free-wordpress-speed-test/" class="btn">⚡ Free speed test</a>
           <a href={PROFILE.links.linkedin} class="btn" target="_blank" rel="noopener">Message on LinkedIn ↗</a>
         </div>

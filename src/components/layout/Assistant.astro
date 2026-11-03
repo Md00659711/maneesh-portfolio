@@ -5,6 +5,7 @@
 // serverless function.
 import { getCollection } from 'astro:content';
 import { PROFILE, TEAMS, INTERESTS, STATS } from '@/data/profile';
+import { EMAIL_CODE } from '@/lib/mail';
 import { SKILL_GROUPS } from '@/data/skills';
 import { EXPERIENCE, EDUCATION } from '@/data/experience';
 
@@ -17,8 +18,8 @@ const skills = (slug: string) => SKILL_GROUPS.find((g) => g.slug === slug)?.item
 const topics = [
   {
     keys: ['hire', 'available', 'availability', 'freelance', 'job', 'open', 'contact', 'email', 'reach', 'work with'],
-    text: `Yes, ${PROFILE.firstName} is open to full-time roles and freelance work. The quickest way to reach him is email: ${PROFILE.email}. You can also download his CV from the CV page.`,
-    link: { label: 'Email Maneesh', href: `mailto:${PROFILE.email}` },
+    text: `Yes, ${PROFILE.firstName} is open to full-time roles and freelance work. The quickest way to reach him is email, using the link below. You can also download his CV from the CV page.`,
+    link: { label: 'Email Maneesh', href: '/#contact', mail: EMAIL_CODE },
   },
   {
     keys: ['experience', 'years', 'background', 'career', 'company', 'companies', 'current', 'work', 'sigma'],
@@ -80,7 +81,7 @@ const topics = [
     text: `In short: ${STATS.map((s) => `${s.value}${s.suffix} ${s.label.toLowerCase()}`).join(', ')}. He thinks like an engineer (measure, own it to production, leave code better) and communicates clearly across time zones.`,
   },
 ];
-const fallback = `I don't have an answer for that one. Try asking about his experience, skills, performance work, AI workflow or availability, or email him at ${PROFILE.email}.`;
+const fallback = `I don't have an answer for that one. Try asking about his experience, skills, performance work, AI workflow or availability, or email him from the contact section.`;
 const suggestions = ['Is he available?', 'What is his stack?', 'Biggest performance win?', 'How does he use AI?', 'Hobbies?'];
 ---
 
@@ -344,7 +345,7 @@ const suggestions = ['Is he available?', 'What is his stack?', 'Biggest performa
 </style>
 
 <script>
-  type Topic = { keys: string[]; text: string; link?: { label: string; href: string } };
+  type Topic = { keys: string[]; text: string; link?: { label: string; href: string; mail?: string } };
 
   function initAsk() {
     const root = document.querySelector<HTMLElement>('[data-ask]');
@@ -406,7 +407,8 @@ const suggestions = ['Is he available?', 'What is his stack?', 'Biggest performa
         const a = document.createElement('a');
         a.href = topic.link.href;
         a.textContent = `${topic.link.label} →`;
-        if (!topic.link.href.startsWith('mailto')) a.addEventListener('click', () => toggle(false));
+        if (topic.link.mail) a.dataset.mail = topic.link.mail;
+        else a.addEventListener('click', () => toggle(false));
         bubble.append(document.createElement('br'), a);
       }
       log.scrollTop = log.scrollHeight;

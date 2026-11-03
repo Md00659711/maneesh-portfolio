@@ -1,8 +1,6 @@
 ---
 import { NAV, SITE } from '@/config/site';
 import { PROFILE } from '@/data/profile';
-
-const consultHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent('Free consultation')}`;
 ---
 
 <header class="header" data-header data-bp="Header.astro">
@@ -11,7 +9,7 @@ const consultHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent('Free 
   <div class="promo">
     <p class="container promo__inner">
       <span class="promo__text"><span aria-hidden="true">💬</span> <strong>Free consultation</strong> for your WordPress project. No obligation.</span>
-      <a href={consultHref} class="promo__link">Book free consultation →</a>
+      <a href={PROFILE.links.booking} target="_blank" rel="noopener" class="promo__link">Book free consultation →</a>
       <a href="/hire/" class="promo__link promo__link--hire">Hire me</a>
     </p>
   </div>

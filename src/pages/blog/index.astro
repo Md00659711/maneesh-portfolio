@@ -1,0 +1,178 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import PostCard from '@/components/ui/PostCard.astro';
+import { getPosts, CATEGORY_ACCENT } from '@/lib/blog';
+import { PROFILE } from '@/data/profile';
+
+const posts = await getPosts();
+const [latest, ...rest] = posts;
+// Only show filters for categories that have posts.
+const categories = Object.keys(CATEGORY_ACCENT).filter((c) => posts.some((p) => p.data.category === c));
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: `WordPress blog by ${PROFILE.name}`,
+  url: new URL('/blog/', Astro.site).href,
+  author: { '@type': 'Person', name: PROFILE.name, url: Astro.site?.href },
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.data.title,
+    url: new URL(`/blog/${p.id}/`, Astro.site).href,
+    datePublished: p.data.date.toISOString(),
+  })),
+};
+---
+
+<BaseLayout
+  title="WordPress Blog: Speed, Fixes, Security & WooCommerce Guides"
+  description="Practical WordPress guides from a freelance developer: speed up slow sites, fix critical errors, clean hacked sites, tune WooCommerce and hire the right developer."
+  jsonLd={schema}
+>
+  <section class="section page">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Blog', href: '/blog/' }]} />
+      <header class="page__head" data-reveal>
+        <p class="page__eyebrow mono">// home.php · the_loop()</p>
+        <h1 class="page__title">Notes from the <span class="page__grad">WordPress</span> trenches</h1>
+        <p class="page__lead">
+          Plain-English guides on the problems I fix every week: slow pages, broken sites, hacked installs and WooCommerce
+          checkouts that lose sales. Written by {PROFILE.firstName}, not by a content farm.
+        </p>
+      </header>
+
+      {latest && <div class="featured"><PostCard post={latest} featured /></div>}
+
+      <div class="filters mono" role="group" aria-label="Filter posts by topic" data-filters>
+        <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All <span>{posts.length}</span></button>
+        {
+          categories.map((c) => (
+            <button type="button" class="filter" data-filter={c} aria-pressed="false" style={`--f:${CATEGORY_ACCENT[c as keyof typeof CATEGORY_ACCENT]}`}>
+              {c} <span>{posts.filter((p) => p.data.category === c).length}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="grid" data-posts>
+        {rest.map((p) => <PostCard post={p} />)}
+      </div>
+      <p class="empty" data-empty hidden>The newest post in this topic is the one at the top.</p>
+
+      <p class="rss mono">
+        <a href="/rss.xml">Subscribe via RSS ↗</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-top: 140px;
+  }
+  .page__head {
+    max-width: 780px;
+    margin-block: 24px 48px;
+  }
+  .page__eyebrow {
+    font-size: 13px;
+    color: var(--accent);
+  }
+  .page__title {
+    margin-top: 14px;
+    font-size: clamp(40px, 7vw, 80px);
+    letter-spacing: -0.035em;
+  }
+  .page__grad {
+    background: var(--grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .page__lead {
+    margin-top: 18px;
+    font-size: 19px;
+    color: var(--text-muted);
+  }
+
+  .featured {
+    margin-bottom: 40px;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .filter {
+    --f: var(--accent);
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg-elev);
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .filter span {
+    margin-left: 4px;
+    color: var(--text-faint);
+  }
+  .filter:hover {
+    border-color: var(--f);
+    color: var(--text);
+  }
+  .filter.is-active {
+    border-color: var(--f);
+    background: color-mix(in srgb, var(--f) 14%, transparent);
+    color: var(--text);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 20px;
+  }
+  .empty {
+    color: var(--text-muted);
+  }
+  .rss {
+    margin-top: 48px;
+    font-size: 13px;
+  }
+  .rss a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+</style>
+
+<script>
+  // Topic filter: hides cards that don't match. The links stay in the HTML, so crawlers still see every post.
+  function initFilters() {
+    const bar = document.querySelector<HTMLElement>('[data-filters]');
+    if (!bar) return;
+    const cards = document.querySelectorAll<HTMLElement>('[data-posts] [data-category]');
+    const empty = document.querySelector<HTMLElement>('[data-empty]');
+    bar.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]');
+      if (!btn) return;
+      const filter = btn.dataset.filter;
+      bar.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => {
+        b.classList.toggle('is-active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      let shown = 0;
+      cards.forEach((card) => {
+        const match = filter === 'all' || card.dataset.category === filter;
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    });
+  }
+  document.addEventListener('astro:page-load', initFilters);
+</script>

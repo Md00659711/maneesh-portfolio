@@ -8,12 +8,13 @@ export const PROFILE = {
   tagline: 'WordPress · PHP · React · AI-assisted engineering',
   location: 'Noida, Uttar Pradesh, India',
   roots: 'Kumaon, Uttarakhand',
-  email: 'manishdhanik786@gmail.com',
   available: true,
   links: {
     linkedin: 'https://in.linkedin.com/in/maneesh-singh-dhanik-4720a4190',
     github: 'https://github.com/Md00659711',
     wporg: 'https://profiles.wordpress.org/manishdhanik/',
+    // Free 30-minute consultation call.
+    booking: 'https://calendly.com/manishdhanik786/30min',
   },
   summary: [
     'I am Maneesh Singh Dhanik, a software engineer and freelance WordPress developer based in Noida, India. I build WordPress the way engineers build software: Bedrock and Composer for structure, custom plugins instead of plugin soup, Gutenberg blocks written in React, and caching that holds up when traffic spikes.',

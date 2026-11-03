@@ -18,6 +18,7 @@ export const NAV = [
   { label: 'Skills', href: '/#skills' },
   { label: 'Experience', href: '/#experience' },
   { label: 'Projects', href: '/projects/' },
+  { label: 'Blog', href: '/blog/' },
   { label: 'Services', href: '/hire/' },
   { label: 'CV', href: '/cv/' },
   { label: 'Contact', href: '/#contact' },

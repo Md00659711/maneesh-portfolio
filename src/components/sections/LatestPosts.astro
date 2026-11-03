@@ -1,0 +1,34 @@
+---
+import Block from '@/components/ui/Block.astro';
+import PostCard from '@/components/ui/PostCard.astro';
+import { getPosts } from '@/lib/blog';
+
+const posts = (await getPosts()).slice(0, 3);
+---
+
+{
+  posts.length > 0 && (
+    <Block id="blog" block="maneesh/latest-posts" eyebrow="// get_posts( [ 'numberposts' => 3 ] )" title="From the blog.">
+      <div class="latest">
+        {posts.map((p) => (
+          <PostCard post={p} />
+        ))}
+      </div>
+      <p class="latest__all" data-reveal>
+        <a href="/blog/" class="btn">Read all posts →</a>
+      </p>
+    </Block>
+  )
+}
+
+<style>
+  .latest {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 20px;
+  }
+  .latest__all {
+    margin-top: 36px;
+    text-align: center;
+  }
+</style>

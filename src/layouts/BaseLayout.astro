@@ -69,6 +69,11 @@ const seo = Astro.props;
     <Assistant />
 
     <script>
+      import { initMailLinks } from '@/lib/mail';
+
+      // Email links are decoded on click, so the address never sits in the HTML.
+      initMailLinks();
+
       // Reveal-on-scroll for any element with [data-reveal]. Runs again after every page navigation.
       function initReveal() {
         const els = document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-visible)');
