@@ -15,9 +15,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     slug: 'frontend',
-    name: 'PHP & Frontend',
-    description: 'Server-side PHP and interfaces that work in every browser.',
-    items: ['PHP (OOP)', 'Laravel Blade', 'JavaScript', 'React', 'Angular', 'jQuery', 'HTML5', 'CSS3', 'SCSS', 'Tailwind CSS'],
+    name: 'Frontend Frameworks',
+    description: 'Modern interfaces, single-page apps and static sites.',
+    items: ['React', 'Next.js', 'Angular', 'Astro', 'TypeScript', 'JavaScript', 'jQuery', 'HTML5', 'CSS3', 'SCSS', 'Tailwind CSS'],
   },
   {
     slug: 'commerce',
@@ -27,9 +27,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     slug: 'backend',
-    name: 'Backend & APIs',
-    description: 'Data, integrations and the glue between systems.',
-    items: ['MySQL', 'REST APIs', 'Third-party APIs', 'AJAX', 'Query Optimisation', 'Caching'],
+    name: 'Backend & PHP Frameworks',
+    description: 'Web apps, APIs and the glue between systems.',
+    items: ['PHP (OOP)', 'Laravel', 'CodeIgniter', 'MySQL', 'REST APIs', 'Third-party APIs', 'AJAX', 'Query Optimisation', 'Caching'],
   },
   {
     slug: 'devops',
@@ -39,9 +39,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     slug: 'ai',
-    name: 'AI-Assisted Engineering',
-    description: 'Using AI to move faster, with human review on every line.',
-    items: ['AI Pair Programming', 'Prompt Design', 'AI Code Review', 'Generative AI (learning)', 'LLM APIs (learning)'],
+    name: 'AI Development',
+    description: 'AI features in products, and AI-assisted engineering with human review.',
+    items: ['LLM API Integration', 'AI Chatbots & Assistants', 'Prompt Engineering', 'Generative AI', 'AI Pair Programming', 'AI Code Review'],
   },
   {
     slug: 'quality',
@@ -52,4 +52,4 @@ export const SKILL_GROUPS: SkillGroup[] = [
 ];
 
 // Short list for the scrolling marquee in the hero.
-export const MARQUEE = ['WordPress', 'PHP', 'Gutenberg', 'React', 'AI-assisted', 'Performance', 'WooCommerce', 'Bedrock', 'ACF', 'WPML', 'Tailwind', 'Docker', 'REST API', 'Algolia', 'MySQL', 'Git'];
+export const MARQUEE = ['Full Stack', 'AI', 'WordPress', 'PHP', 'Laravel', 'CodeIgniter', 'React', 'Next.js', 'Angular', 'Astro', 'Gutenberg', 'Performance', 'WooCommerce', 'Bedrock', 'ACF', 'WPML', 'Tailwind', 'Docker', 'REST API', 'Algolia', 'MySQL', 'Git'];

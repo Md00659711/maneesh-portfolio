@@ -19,6 +19,7 @@ export const CATEGORY_ACCENT: Record<Post['data']['category'], string> = {
   WooCommerce: '#b583ff',
   Hiring: '#7b8cff',
   Development: '#4fc3f7',
+  AI: '#2dd4bf',
 };
 
 export const formatDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });

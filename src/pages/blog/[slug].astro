@@ -29,7 +29,7 @@ const author = {
   name: PROFILE.name,
   alternateName: PROFILE.alternateNames,
   url: Astro.site?.href,
-  jobTitle: 'Freelance WordPress Developer',
+  jobTitle: PROFILE.role,
   sameAs: [PROFILE.links.linkedin, PROFILE.links.github, PROFILE.links.wporg],
 };
 const schemas: Record<string, unknown>[] = [
@@ -120,8 +120,8 @@ if (faq.length) {
           <div>
             <p class="bp__author-name">{PROFILE.name}</p>
             <p>
-              Freelance WordPress developer in {PROFILE.location.split(',')[0]}, India. 6+ years building custom themes,
-              plugins, Gutenberg blocks and WooCommerce stores, including enterprise sites with ~3M peak visits.
+              Full stack and AI developer in {PROFILE.location.split(',')[0]}, India, specialising in WordPress. 6+ years building
+              custom themes, plugins, Laravel apps, React and Next.js front ends and WooCommerce stores, including enterprise sites with ~3M peak visits.
               <a href="/hire/">Work with me →</a>
             </p>
           </div>

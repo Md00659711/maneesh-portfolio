@@ -28,7 +28,7 @@ const schema = {
   name: title,
   description: summary,
   url: new URL(Astro.url.pathname, Astro.site).href,
-  author: { '@type': 'Person', name: PROFILE.name, url: Astro.site?.href, jobTitle: 'WordPress Developer' },
+  author: { '@type': 'Person', name: PROFILE.name, url: Astro.site?.href, jobTitle: PROFILE.role },
   about: 'WordPress development',
   keywords: stack.join(', '),
   ...(url ? { sameAs: url } : {}),

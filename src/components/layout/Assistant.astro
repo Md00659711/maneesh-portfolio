@@ -27,8 +27,8 @@ const topics = [
     link: { label: 'See the career trek', href: '/#experience' },
   },
   {
-    keys: ['skill', 'skills', 'stack', 'tech', 'technology', 'technologies', 'tools', 'know', 'language'],
-    text: `Core stack: ${skills('wordpress')}. Frontend: ${skills('frontend')}. Plus ${skills('devops')}.`,
+    keys: ['skill', 'skills', 'stack', 'tech', 'technology', 'technologies', 'tools', 'know', 'language', 'fullstack', 'laravel', 'codeigniter', 'php', 'next', 'nextjs', 'angular', 'astro', 'frontend', 'backend'],
+    text: `${PROFILE.firstName} is a full stack and AI developer. WordPress: ${skills('wordpress')}. Backend: ${skills('backend')}. Frontend: ${skills('frontend')}. AI: ${skills('ai')}.`,
     link: { label: 'Browse all skills', href: '/#skills' },
   },
   {
@@ -43,7 +43,7 @@ const topics = [
   },
   {
     keys: ['ai', 'artificial', 'llm', 'gpt', 'claude', 'copilot', 'generative', 'prompt', 'machine'],
-    text: `AI is part of ${PROFILE.firstName}'s daily workflow: exploring approaches, scaffolding code and reviewing diffs faster, with every line still read and owned by him. He is deepening his Generative AI skills through the Namaste AI program.`,
+    text: `${PROFILE.firstName} builds AI features into websites and apps: LLM-powered chat assistants, content tools, smart search and automation. AI is also part of his daily workflow: exploring approaches, scaffolding code and reviewing diffs faster, with every line still read and owned by him. He is deepening his Generative AI skills through the Namaste AI program.`,
     link: { label: 'Read his engineering mindset', href: '/#mindset' },
   },
   {
@@ -110,7 +110,7 @@ const suggestions = ['Is he available?', 'What is his stack?', 'Biggest performa
     </div>
 
     <form class="ask__form" data-ask-form>
-      <input type="text" placeholder="e.g. Does he know WooCommerce?" aria-label="Your question" data-ask-input autocomplete="off" />
+      <input type="text" placeholder="e.g. Does he know WooCommerce?" aria-label="Your question" data-ask-input autocomplete="off" maxlength="300" />
       <button type="submit" aria-label="Send">↑</button>
     </form>
   </section>

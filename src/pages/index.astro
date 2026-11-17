@@ -32,7 +32,7 @@ const personSchema = {
   homeLocation: { '@type': 'Place', name: `${PROFILE.roots}, India` },
   knowsLanguage: ['English', 'Hindi', 'Kumaoni'],
   sameAs: [PROFILE.links.linkedin, PROFILE.links.github, PROFILE.links.wporg],
-  hasOccupation: { '@type': 'Occupation', name: 'Freelance WordPress Developer', skills: FREELANCE.services.map((s) => s.heading).join(', ') },
+  hasOccupation: { '@type': 'Occupation', name: 'Freelance Full Stack & AI Developer', skills: FREELANCE.services.map((s) => s.heading).join(', ') },
   makesOffer: FREELANCE.services.map((s) => ({
     '@type': 'Offer',
     itemOffered: { '@type': 'Service', name: s.heading, url: new URL(`/hire/#${s.slug}`, Astro.site).href },

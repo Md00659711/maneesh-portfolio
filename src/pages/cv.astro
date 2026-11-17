@@ -16,7 +16,7 @@ const strip = (url: string) => url.replace(/^https?:\/\/(www\.|in\.)?/, '').repl
 
 <BaseLayout
   title="CV / Résumé"
-  description={`CV of ${PROFILE.name}, ${PROFILE.role} and ${PROFILE.speciality} with 6+ years in PHP, Gutenberg, WooCommerce, React and large-scale WordPress. Download as PDF.`}
+  description={`CV of ${PROFILE.name}, ${PROFILE.role} and ${PROFILE.speciality} with 6+ years in PHP, Laravel, WordPress, React, Next.js, Angular and AI. Download as PDF.`}
 >
   <div class="cv-page container">
     <div class="cv-bar" data-no-print>
@@ -31,7 +31,7 @@ const strip = (url: string) => url.replace(/^https?:\/\/(www\.|in\.)?/, '').repl
       <header class="cv__head">
         <div>
           <h1>{PROFILE.name}</h1>
-          <p class="cv__role">{PROFILE.role} &amp; {PROFILE.speciality} · {PROFILE.tagline}</p>
+          <p class="cv__role">{PROFILE.role} · {PROFILE.speciality} · {PROFILE.tagline}</p>
         </div>
         <ul class="cv__contact mono">
           <li>{PROFILE.location}</li>

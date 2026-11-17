@@ -11,11 +11,11 @@ export async function getOgPages(): Promise<OgPage[]> {
   const projects = await getCollection('projects');
   const posts = await getPosts();
   return [
-    { slug: 'home', eyebrow: `${PROFILE.role} · ${PROFILE.speciality}`, title: PROFILE.name, subtitle: SITE.description, tags: ['WordPress', 'PHP', 'React', 'AI-assisted'] },
+    { slug: 'home', eyebrow: `${PROFILE.role} · ${PROFILE.speciality}`, title: PROFILE.name, subtitle: SITE.description, tags: ['WordPress', 'Laravel', 'React', 'Next.js', 'AI'] },
     { slug: 'projects', eyebrow: 'Projects', title: 'Projects & case studies', subtitle: 'WordPress, WooCommerce and Gutenberg platforms I have built.', tags: [] },
-    { slug: 'hire', eyebrow: `Freelance · $${FREELANCE.rate}/hour`, title: 'Hire a freelance WordPress developer', subtitle: `${FREELANCE.delivered}+ websites delivered for US, UK, AU and NZ businesses. Free estimate and 7 days free support.`, tags: ['WordPress', 'WooCommerce', 'Gutenberg', 'Support'] },
+    { slug: 'hire', eyebrow: `Freelance · $${FREELANCE.rate}/hour`, title: 'Hire a full stack & WordPress developer', subtitle: `${FREELANCE.delivered}+ websites delivered for US, UK, AU and NZ businesses. Free estimate and 7 days free support.`, tags: ['WordPress', 'WooCommerce', 'Gutenberg', 'Support'] },
     { slug: 'free-wordpress-speed-test', eyebrow: 'Free tool', title: 'Free WordPress speed test', subtitle: 'Check Core Web Vitals and see what slows your WordPress site down, in plain English.', tags: ['Core Web Vitals', 'PageSpeed', 'WordPress'] },
-    { slug: 'cv', eyebrow: 'CV / Résumé', title: PROFILE.name, subtitle: `${PROFILE.role} & ${PROFILE.speciality} · 6+ years · ${PROFILE.location}`, tags: ['Download PDF'] },
+    { slug: 'cv', eyebrow: 'CV / Résumé', title: PROFILE.name, subtitle: `${PROFILE.role} · ${PROFILE.speciality} · 6+ years · ${PROFILE.location}`, tags: ['Download PDF'] },
     { slug: 'blog', eyebrow: 'Blog', title: 'Notes from the WordPress trenches', subtitle: 'Plain-English guides on speed, fixes, security and WooCommerce.', tags: ['Performance', 'Security', 'WooCommerce'] },
     ...posts.map((p) => ({
       slug: `blog-${p.id}`,

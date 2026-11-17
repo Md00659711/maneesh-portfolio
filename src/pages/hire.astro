@@ -26,7 +26,7 @@ const serviceSchema = {
     '@type': 'Person',
     name: PROFILE.name,
     alternateName: PROFILE.alternateNames,
-    jobTitle: 'Freelance WordPress Developer',
+    jobTitle: 'Freelance Full Stack & AI Developer',
     url: Astro.site?.href,
     address: { '@type': 'PostalAddress', addressLocality: 'Noida', addressRegion: 'Uttar Pradesh', addressCountry: 'IN' },
   },
@@ -57,8 +57,8 @@ const proof = [
 ---
 
 <BaseLayout
-  title={`Hire a Freelance WordPress Developer from $${FREELANCE.rate}/hour`}
-  description={`Hire a freelance WordPress developer for your US, UK, Australian or NZ business. ${FREELANCE.delivered}+ sites delivered, $${FREELANCE.rate}/hour, free speed check and estimate. Themes, plugins, WooCommerce, bug fixes.`}
+  title={`Hire a Freelance Full Stack & WordPress Developer from $${FREELANCE.rate}/hour`}
+  description={`Hire a freelance full stack & WordPress developer for your US, UK, Australian or NZ business. WordPress, Laravel, React, Next.js, Angular, Astro and AI. $${FREELANCE.rate}/hour, free estimate.`}
   jsonLd={[serviceSchema, faqSchema]}
 >
   <section class="section page">
@@ -67,12 +67,11 @@ const proof = [
 
       <header class="hero" data-reveal>
         <p class="hero__status mono"><span class="live-dot"></span> Available for freelance projects</p>
-        <h1 class="hero__title">Hire a freelance <span>WordPress developer</span></h1>
+        <h1 class="hero__title">Hire a freelance <span>full stack &amp; WordPress developer</span></h1>
         <p class="hero__lead">
-          I'm {PROFILE.firstName}, a WordPress developer with 6+ years of experience and {FREELANCE.delivered}+ websites
-          delivered, working with businesses in the US, UK, Australia and New Zealand. Custom themes, plugins, Gutenberg
-          blocks, WordPress VIP, WooCommerce, speed optimisation, bug fixing and ongoing WordPress support, from one developer who owns the
-          work end to end.
+          I'm {PROFILE.firstName}, a full stack and AI developer with 6+ years of experience and {FREELANCE.delivered}+ websites
+          delivered for businesses in the US, UK, Australia and New Zealand. WordPress and WooCommerce, Laravel and PHP apps,
+          React, Next.js, Angular and Astro front ends, and AI features, from one developer who owns the work end to end.
         </p>
         <ul class="hero__chips mono" aria-label="At a glance">
           <li class="hero__price"><strong>${FREELANCE.rate}</strong>/hour (USD)</li>
@@ -215,7 +214,7 @@ const proof = [
 
       <section class="part" id="process" aria-labelledby="process-title">
         <p class="part__eyebrow mono">// how it works</p>
-        <h2 class="part__title" id="process-title">How hiring a freelance WordPress developer works</h2>
+        <h2 class="part__title" id="process-title">How hiring a freelance developer works</h2>
         <ol class="steps">
           {
             FREELANCE.process.map((step, i) => (

@@ -2,9 +2,9 @@
 export const SITE = {
   name: 'Maneesh Singh Dhanik',
   shortName: 'Maneesh',
-  title: 'Maneesh Singh Dhanik (Manish Dhanik) — Freelance WordPress Developer',
+  title: 'Maneesh Singh Dhanik (Manish Dhanik) — Full Stack & AI Developer, WordPress Expert',
   description:
-    'Maneesh (Manish) Dhanik, freelance WordPress developer for US, UK, Australian and NZ businesses. 100+ sites, 6+ years, from $10/hour. Free consultation.',
+    'Maneesh (Manish) Dhanik, freelance full stack & AI developer: WordPress, Laravel, PHP, React, Next.js, Angular, Astro. 100+ sites, 6+ years, from $10/hour.',
   locale: 'en_GB',
   lang: 'en',
   twitterHandle: '',

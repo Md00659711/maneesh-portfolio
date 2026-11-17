@@ -3,9 +3,9 @@ export const PROFILE = {
   firstName: 'Maneesh',
   // Other spellings people search for. Used in structured data, the footer and llms.txt.
   alternateNames: ['Manish Dhanik', 'Maneesh Dhanik', 'Manish Singh Dhanik', 'Manish', 'Maneesh', 'Dhanik'],
-  role: 'Software Engineer',
-  speciality: 'WordPress Developer',
-  tagline: 'WordPress · PHP · React · AI-assisted engineering',
+  role: 'Full Stack & AI Developer',
+  speciality: 'WordPress Expert',
+  tagline: 'PHP · Laravel · WordPress · React · Next.js · Angular · Astro · AI',
   location: 'Noida, Uttar Pradesh, India',
   roots: 'Kumaon, Uttarakhand',
   available: true,
@@ -17,9 +17,9 @@ export const PROFILE = {
     booking: 'https://calendly.com/manishdhanik786/30min',
   },
   summary: [
-    'I am Maneesh Singh Dhanik, a software engineer and freelance WordPress developer based in Noida, India. I build WordPress the way engineers build software: Bedrock and Composer for structure, custom plugins instead of plugin soup, Gutenberg blocks written in React, and caching that holds up when traffic spikes.',
+    'I am Maneesh Singh Dhanik, a full stack and AI developer based in Noida, India. I build web apps with PHP, Laravel and CodeIgniter, front ends with React, Next.js, Angular and Astro, and AI features on top. WordPress is my deepest speciality, and I build it the way engineers build software: Bedrock and Composer for structure, custom plugins instead of plugin soup, Gutenberg blocks written in React, and caching that holds up when traffic spikes.',
     'Over 6+ years I have shipped custom plugins, WordPress VIP enterprise projects, deep WooCommerce and payment-gateway work, multilingual WPML networks and API integrations, including codebases larger than 50GB. I take ownership end to end: requirements, estimates, code review, CI/CD and production.',
-    'AI is part of my daily workflow: I use it to explore ideas, scaffold code and review changes faster, and every line is still read and owned by me before it ships. I am also deepening my Generative AI skills through the Namaste AI program.',
+    'AI is both something I build and how I work: I add AI features such as LLM-powered assistants, content tools and smart search to web apps, and I use AI daily to explore ideas, scaffold code and review changes faster. Every line is still read and owned by me before it ships. I am also deepening my Generative AI skills through the Namaste AI program.',
   ],
 };
 
@@ -199,6 +199,60 @@ export const FREELANCE = {
         'A slow WordPress site loses visitors and Google rankings. I audit Core Web Vitals (LCP, INP, CLS), slow database queries, caching, images and heavy scripts, fix the real bottleneck, and show you the before and after numbers.',
     },
     {
+      icon: '🛠️',
+      title: 'Laravel & PHP apps',
+      heading: 'Laravel and CodeIgniter web app development',
+      slug: 'laravel-apps',
+      text: 'Custom web apps, dashboards and APIs in Laravel, CodeIgniter or plain PHP, built to grow with your business.',
+      detail:
+        'Custom web applications in Laravel, CodeIgniter and modern PHP: admin dashboards, customer portals, booking and order systems, REST APIs and integrations with your CRM, payments or ERP. Clean architecture, tests where they matter, and deployments you can repeat.',
+    },
+    {
+      icon: '⚛️',
+      title: 'React, Next.js & Angular',
+      heading: 'React, Next.js and Angular front-end development',
+      slug: 'frontend-apps',
+      text: 'Fast, modern front ends and single-page apps, including headless WordPress with Next.js.',
+      detail:
+        'Front ends and single-page apps in React, Next.js and Angular: interactive dashboards, customer portals and marketing sites, plus headless WordPress with a Next.js front end. Component-based, accessible and built for Core Web Vitals.',
+    },
+    {
+      icon: '🚀',
+      title: 'Astro sites',
+      heading: 'Astro website development',
+      slug: 'astro-sites',
+      text: 'Very fast static and content sites with Astro, like this portfolio: great scores, low hosting costs.',
+      detail:
+        'Fast marketing sites, portfolios, docs and blogs with Astro: static HTML by default, only the JavaScript you need, content in Markdown or a headless CMS, and hosting on Vercel or Netlify for almost nothing. This site is built with Astro.',
+    },
+    {
+      icon: '🤖',
+      title: 'AI features',
+      heading: 'AI integration and chatbot development',
+      slug: 'ai-integration',
+      text: 'Add AI to your site or app: chat assistants, content tools, smart search and automation using LLM APIs.',
+      detail:
+        'AI features for websites and web apps: chat assistants that answer from your own content, AI writing and summarising tools inside WordPress or Laravel admin panels, smart search and workflow automation using LLM APIs. Built with sensible limits on cost, privacy and accuracy.',
+    },
+    {
+      icon: '💬',
+      title: 'AI chatbot for WordPress',
+      heading: 'AI chatbot for WordPress and WooCommerce',
+      slug: 'wordpress-ai-chatbot',
+      text: 'A chat assistant on your site that answers from your own pages, products and FAQs, and hands over to you when it should.',
+      detail:
+        'An AI chat assistant for your WordPress or WooCommerce site that answers visitors from your own pages, products and FAQs instead of guessing. Built as a small custom plugin: your API key stays on the server, questions are rate-limited to control cost, and anything it cannot answer is passed to your contact form or inbox.',
+    },
+    {
+      icon: '🔎',
+      title: 'AI search visibility (GEO)',
+      heading: 'AI search optimisation (GEO) for ChatGPT, Gemini and AI Overviews',
+      slug: 'ai-search-geo',
+      text: 'Make your site easy for ChatGPT, Gemini, Perplexity and Google AI Overviews to read, understand and cite.',
+      detail:
+        'Generative engine optimisation (GEO) for WordPress and Astro sites: structured data (schema), clear answer-first content, FAQ markup, an llms.txt summary, clean sitemaps and crawler access for AI search bots, so ChatGPT, Gemini, Perplexity and Google AI Overviews can read and cite your site. This site is set up the same way. No one can guarantee a citation, but these are the foundations AI search relies on.',
+    },
+    {
       icon: '🌐',
       title: 'Multisite',
       heading: 'WordPress Multisite development',
@@ -265,6 +319,18 @@ export const FREELANCE = {
   ],
   // Common questions from freelance clients, shown as resolved support-forum threads.
   faq: [
+    {
+      q: 'Do you only work with WordPress?',
+      a: 'No. WordPress is my deepest speciality, but I am a full stack developer: Laravel, CodeIgniter and PHP on the back end, React, Next.js, Angular and Astro on the front end, and AI features using LLM APIs. I recommend whichever fits your project, not whatever I happen to like.',
+    },
+    {
+      q: 'Can you add an AI chatbot to my WordPress site?',
+      a: 'Yes. I build chat assistants that answer from your own pages, products and FAQs using an LLM API. The API key stays on your server, usage is rate-limited so costs stay predictable, and questions it cannot answer are handed to you.',
+    },
+    {
+      q: 'Can you help my site show up in ChatGPT and Google AI answers?',
+      a: 'I can set up the foundations AI search relies on: structured data, clear answer-first content, FAQ markup, an llms.txt file and access for AI crawlers. Nobody can honestly guarantee a citation, but a site that is easy to read and trust is far more likely to be used as a source.',
+    },
     {
       q: 'Do you take small jobs, or only full websites?',
       a: 'Both. A single bug fix, one new feature or a full build: tell me what you need and I will say honestly whether I am the right fit.',

@@ -29,7 +29,7 @@ const blog = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     // The first category is the main one: it sets the card colour and the related posts.
-    category: z.enum(['Performance', 'Troubleshooting', 'Security', 'WooCommerce', 'Hiring', 'Development']),
+    category: z.enum(['Performance', 'Troubleshooting', 'Security', 'WooCommerce', 'Hiring', 'Development', 'AI']),
     tags: z.array(z.string()).default([]),
     // Questions shown at the end of the post and sent to Google as FAQ structured data.
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
