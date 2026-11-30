@@ -1,0 +1,395 @@
+---
+// Live AI receptionist demo: visitors chat with Claude playing the receptionist of a fictional dental clinic.
+// Talks to /api/receptionist. The "actions" panel shows the automation behind each reply (diary check, booking,
+// hand-off), which is the part clinics are really buying.
+import { DEMO_CLINIC, LIMITS } from '@/lib/receptionist';
+import { PROFILE } from '@/data/profile';
+
+const suggestions = [
+  'Do you do teeth whitening? How much?',
+  'Can I book a check-up on Saturday morning?',
+  'I have bad toothache since last night',
+  'Are you open on Sunday?',
+];
+---
+
+<div class="rx" data-rx data-max-chars={LIMITS.maxChars} data-max-turns={LIMITS.maxTurns} data-reveal>
+  <div class="rx__chat">
+    <div class="rx__bar mono">
+      <span class="rx__avatar" aria-hidden="true">AI</span>
+      <span>
+        <b>{DEMO_CLINIC.name} · AI receptionist</b>
+        <small><span class="live-dot"></span> live demo · powered by Claude</small>
+      </span>
+      <button type="button" class="rx__reset" data-rx-reset title="Start again">↺ Restart</button>
+    </div>
+
+    <ol class="rx__log" data-rx-log aria-live="polite" aria-label="Conversation">
+      <li class="rx__msg rx__msg--ai">
+        Hi, welcome to {DEMO_CLINIC.name}! I can answer questions, check free times and book you in. How can I help? (This is a
+        demo clinic, so made-up details are fine.)
+      </li>
+    </ol>
+
+    <div class="rx__chips" data-rx-chips>
+      {suggestions.map((s) => <button type="button" class="rx__chip" data-rx-chip>{s}</button>)}
+    </div>
+
+    <form class="rx__form" data-rx-form>
+      <label class="sr-only" for="rx-input">Message the AI receptionist</label>
+      <input id="rx-input" class="rx__input" name="q" autocomplete="off" maxlength={LIMITS.maxChars} placeholder="Ask about prices, hours or booking…" required />
+      <button class="btn btn--primary rx__send" type="submit">Send</button>
+    </form>
+  </div>
+
+  <aside class="rx__side" aria-label="What the AI did behind the scenes">
+    <p class="rx__side-title mono">// behind the scenes</p>
+    <ul class="rx__actions mono" data-rx-actions>
+      <li class="rx__empty">Each step the AI takes (checking the diary, booking, handing over to staff) appears here.</li>
+    </ul>
+    <p class="rx__note">
+      {DEMO_CLINIC.label}. Nothing is stored or sent. In a real build these steps connect to your booking system, SMS and
+      inbox, with GDPR-aware hosting and your team in control.
+    </p>
+    <a href={PROFILE.links.booking} target="_blank" rel="noopener" class="btn rx__cta">📅 Get one for your clinic</a>
+  </aside>
+</div>
+
+<script>
+  type Turn = { role: 'user' | 'assistant'; content: string };
+  type Action = { tool: 'availability' | 'booking' | 'handoff'; label: string };
+
+  const ICONS: Record<Action['tool'], string> = { availability: '📅', booking: '✅', handoff: '🙋' };
+  const ERRORS: Record<string, string> = {
+    offline: 'The live demo is offline right now. Book a free call and I will show it to you live.',
+    rate_limited: 'You have reached the demo limit for now. Book a free call to see more.',
+    busy: 'The demo is busy. Please try again in a few seconds.',
+  };
+
+  function init() {
+    const root = document.querySelector<HTMLElement>('[data-rx]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+
+    const log = root.querySelector<HTMLOListElement>('[data-rx-log]')!;
+    const form = root.querySelector<HTMLFormElement>('[data-rx-form]')!;
+    const input = form.querySelector<HTMLInputElement>('input')!;
+    const send = form.querySelector<HTMLButtonElement>('button')!;
+    const chips = root.querySelector<HTMLElement>('[data-rx-chips]')!;
+    const actionsEl = root.querySelector<HTMLUListElement>('[data-rx-actions]')!;
+    const maxTurns = Number(root.dataset.maxTurns);
+    const firstLog = log.innerHTML;
+    const firstActions = actionsEl.innerHTML;
+    let history: Turn[] = [];
+    let busy = false;
+
+    const add = (cls: string, text: string) => {
+      const li = document.createElement('li');
+      li.className = `rx__msg ${cls}`;
+      li.textContent = text; // never innerHTML: replies are model output
+      log.append(li);
+      log.scrollTop = log.scrollHeight;
+      return li;
+    };
+
+    const addAction = (a: Action) => {
+      actionsEl.querySelector('.rx__empty')?.remove();
+      const li = document.createElement('li');
+      li.className = `rx__action rx__action--${a.tool}`;
+      li.textContent = `${ICONS[a.tool] ?? '•'} ${a.label}`;
+      actionsEl.append(li);
+    };
+
+    async function ask(text: string) {
+      text = text.trim();
+      if (!text || busy) return;
+      if (history.length + 1 > maxTurns) {
+        add('rx__msg--note', 'That is the end of this demo conversation. Press Restart to try again.');
+        return;
+      }
+      busy = true;
+      send.disabled = true;
+      chips.hidden = true;
+      add('rx__msg--user', text);
+      history.push({ role: 'user', content: text });
+      const typing = add('rx__msg--ai rx__msg--typing', '…');
+
+      try {
+        const res = await fetch('/api/receptionist/', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ messages: history }),
+        });
+        const data = await res.json().catch(() => ({}));
+        typing.remove();
+        if (!res.ok) {
+          history.pop();
+          add('rx__msg--note', ERRORS[data.error] ?? 'Something went wrong. Please try again.');
+          return;
+        }
+        (data.actions as Action[] | undefined)?.forEach(addAction);
+        add('rx__msg--ai', data.reply);
+        history.push({ role: 'assistant', content: data.reply });
+        if (data.actions?.some((a: Action) => a.tool === 'booking') && 'gtag' in window) {
+          (window as unknown as { gtag: (...a: unknown[]) => void }).gtag('event', 'demo_booking');
+        }
+      } catch {
+        typing.remove();
+        history.pop();
+        add('rx__msg--note', 'Network error. Please try again.');
+      } finally {
+        busy = false;
+        send.disabled = false;
+        input.focus({ preventScroll: true });
+      }
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = input.value;
+      input.value = '';
+      ask(text);
+    });
+    chips.addEventListener('click', (e) => {
+      const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-rx-chip]');
+      if (chip) ask(chip.textContent ?? '');
+    });
+    root.querySelector('[data-rx-reset]')!.addEventListener('click', () => {
+      if (busy) return;
+      history = [];
+      log.innerHTML = firstLog;
+      actionsEl.innerHTML = firstActions;
+      chips.hidden = false;
+    });
+  }
+
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style>
+  .rx {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 28px;
+  }
+  .rx__chat {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid #343947;
+    border-radius: calc(var(--radius-lg) + 4px);
+    background: var(--grad-ink);
+    color: #eef0f5;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .rx__bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid #23262f;
+    font-size: 12px;
+  }
+  .rx__bar b {
+    display: block;
+    font-weight: 600;
+  }
+  .rx__bar small {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #3ddc97;
+  }
+  .rx__avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--grad-btn);
+    font-weight: 700;
+    color: #fff;
+  }
+  .rx__reset {
+    margin-left: auto;
+    padding: 4px 10px;
+    border: 1px solid #343947;
+    border-radius: 999px;
+    background: none;
+    color: #9aa1b3;
+    font: inherit;
+    cursor: pointer;
+  }
+  .rx__reset:hover {
+    color: #eef0f5;
+  }
+  .rx__log {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 360px;
+    margin: 0;
+    padding: 18px;
+    overflow-y: auto;
+    list-style: none;
+    overscroll-behavior: contain;
+  }
+  .rx__msg {
+    max-width: 86%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 14.5px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .rx__msg--user {
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    background: #2a2f3d;
+  }
+  .rx__msg--ai {
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    background: linear-gradient(120deg, #3d48d6, #6f35d6);
+  }
+  .rx__msg--typing {
+    animation: rx-pulse 1s ease-in-out infinite;
+  }
+  .rx__msg--note {
+    align-self: center;
+    max-width: 100%;
+    background: none;
+    color: #ffb547;
+    font-size: 13px;
+    text-align: center;
+  }
+  @keyframes rx-pulse {
+    50% {
+      opacity: 0.4;
+    }
+  }
+  .rx__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 18px 12px;
+  }
+  .rx__chips[hidden] {
+    display: none;
+  }
+  .rx__chip {
+    padding: 6px 12px;
+    border: 1px solid #343947;
+    border-radius: 999px;
+    background: #171a23;
+    color: #c9cedb;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .rx__chip:hover {
+    border-color: #6f7bff;
+    color: #fff;
+  }
+  .rx__form {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid #23262f;
+  }
+  .rx__input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 14px;
+    border: 1px solid #343947;
+    border-radius: 999px;
+    background: #0f1117;
+    color: #eef0f5;
+    font: inherit;
+    font-size: 15px;
+  }
+  .rx__input:focus {
+    outline: 2px solid #6f7bff;
+    outline-offset: 1px;
+  }
+  .rx__send[disabled] {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .rx__side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--bg-elev);
+  }
+  .rx__side-title {
+    margin: 0;
+    font-size: 12px;
+    color: var(--accent);
+  }
+  .rx__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 12.5px;
+  }
+  .rx__empty {
+    color: var(--text-faint);
+  }
+  .rx__action {
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--bg-elev-2);
+    color: var(--text);
+    overflow-wrap: anywhere;
+    animation: rx-in 0.4s var(--ease-out) both;
+  }
+  .rx__action--booking {
+    border-color: color-mix(in srgb, var(--ok) 50%, var(--line));
+  }
+  .rx__action--handoff {
+    border-color: color-mix(in srgb, var(--hot) 50%, var(--line));
+  }
+  @keyframes rx-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  .rx__note {
+    margin: auto 0 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .rx__cta {
+    align-self: flex-start;
+  }
+
+  @media (max-width: 860px) {
+    .rx {
+      grid-template-columns: 1fr;
+    }
+    .rx__log {
+      height: 320px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rx__msg--typing,
+    .rx__action {
+      animation: none;
+    }
+  }
+</style>

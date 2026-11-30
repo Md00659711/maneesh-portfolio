@@ -7,6 +7,7 @@ import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import { PROFILE, FREELANCE } from '@/data/profile';
 import { CLINICS } from '@/data/clinics';
 import { mailLink } from '@/lib/mail';
+import ReceptionistDemo from '@/components/clinics/ReceptionistDemo.astro';
 
 const pageUrl = new URL(`/${CLINICS.slug}/`, Astro.site).href;
 
@@ -91,7 +92,7 @@ const chat = [
           <div class="hero__cta">
             <a href={PROFILE.links.booking} target="_blank" rel="noopener" class="btn btn--primary" data-magnetic>📅 Book a free AI audit</a>
             <a {...mailLink('AI automation for my clinic')} class="btn" data-magnetic>Email me →</a>
-            <a href="#process" class="btn" data-magnetic>See the process</a>
+            <a href="#try" class="btn" data-magnetic>💬 Try the live demo</a>
           </div>
         </div>
 
@@ -112,10 +113,21 @@ const chat = [
             ))}
           </ol>
           <figcaption class="demo__foot mono">
-            <span>✓ booked</span><span>✓ form sent</span><span>✓ logged to calendar</span><span class="demo__ex">example conversation</span>
+            <span>✓ booked</span><span>✓ form sent</span><span>✓ logged to calendar</span><a class="demo__ex" href="#try">example · try it live ↓</a>
           </figcaption>
         </figure>
       </header>
+
+      <section class="part" id="try" aria-labelledby="try-title">
+        <p class="part__eyebrow mono">// live demo</p>
+        <h2 class="part__title" id="try-title">Try a real AI receptionist</h2>
+        <p class="part__lead">
+          This is not a recording. Ask about prices or opening hours, book an appointment, or describe a toothache, and watch
+          what the AI does behind the scenes. It runs on Claude with the same guardrails a real clinic build has: no medical
+          advice, no invented prices, and a hand-off to people when it matters.
+        </p>
+        <ReceptionistDemo />
+      </section>
 
       <section class="part" id="market" aria-labelledby="market-title">
         <p class="part__eyebrow mono">// the problem</p>
