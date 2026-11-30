@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import { SITE } from '@/config/site';
 import { PROFILE, FREELANCE } from '@/data/profile';
 import { getPosts } from '@/lib/blog';
+import { CLINICS } from '@/data/clinics';
 
 export type OgPage = { slug: string; eyebrow: string; title: string; subtitle: string; tags: string[] };
 
@@ -14,6 +15,7 @@ export async function getOgPages(): Promise<OgPage[]> {
     { slug: 'home', eyebrow: `${PROFILE.role} · ${PROFILE.speciality}`, title: PROFILE.name, subtitle: SITE.description, tags: ['WordPress', 'Laravel', 'React', 'Next.js', 'AI'] },
     { slug: 'projects', eyebrow: 'Projects', title: 'Projects & case studies', subtitle: 'WordPress, WooCommerce and Gutenberg platforms I have built.', tags: [] },
     { slug: 'hire', eyebrow: `Freelance · $${FREELANCE.rate}/hour`, title: 'Hire a full stack & WordPress developer', subtitle: `${FREELANCE.delivered}+ websites delivered for US, UK, AU and NZ businesses. Free estimate and 7 days free support.`, tags: ['WordPress', 'WooCommerce', 'Gutenberg', 'Support'] },
+    { slug: CLINICS.slug, eyebrow: 'AI for clinics · US · UK · Europe', title: 'AI automation for clinics', subtitle: 'A 24/7 AI receptionist, booking, no-show reminders and patient intake for dental, physio and private clinics.', tags: ['AI receptionist', 'GDPR', 'HIPAA-aware', 'Free audit'] },
     { slug: 'free-wordpress-speed-test', eyebrow: 'Free tool', title: 'Free WordPress speed test', subtitle: 'Check Core Web Vitals and see what slows your WordPress site down, in plain English.', tags: ['Core Web Vitals', 'PageSpeed', 'WordPress'] },
     { slug: 'cv', eyebrow: 'CV / Résumé', title: PROFILE.name, subtitle: `${PROFILE.role} · ${PROFILE.speciality} · 6+ years · ${PROFILE.location}`, tags: ['Download PDF'] },
     { slug: 'blog', eyebrow: 'Blog', title: 'Notes from the WordPress trenches', subtitle: 'Plain-English guides on speed, fixes, security and WooCommerce.', tags: ['Performance', 'Security', 'WooCommerce'] },

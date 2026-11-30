@@ -1,0 +1,1016 @@
+---
+// Niche landing page: AI automation for clinics (dental, physio, aesthetic, private medical) in the US, UK and Europe.
+// Targets "ai automation for clinics", "ai receptionist for clinics/dental practices" and related long-tail searches.
+// All copy lives in src/data/clinics.ts.
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import { PROFILE, FREELANCE } from '@/data/profile';
+import { CLINICS } from '@/data/clinics';
+import { mailLink } from '@/lib/mail';
+
+const pageUrl = new URL(`/${CLINICS.slug}/`, Astro.site).href;
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${pageUrl}#service`,
+  name: 'AI automation for clinics',
+  alternateName: ['AI receptionist for clinics', 'Clinic AI automation', 'AI receptionist for dental practices'],
+  description: CLINICS.description,
+  url: pageUrl,
+  serviceType: CLINICS.services.map((s) => s.title),
+  audience: {
+    '@type': 'BusinessAudience',
+    audienceType: 'Dental practices, physiotherapy clinics, aesthetic clinics, private medical clinics, therapy practices and veterinary practices',
+  },
+  areaServed: [
+    { '@type': 'Country', name: 'United States' },
+    { '@type': 'Country', name: 'United Kingdom' },
+    { '@type': 'Country', name: 'Ireland' },
+    { '@type': 'Place', name: 'European Union' },
+  ],
+  offers: { '@type': 'Offer', name: 'Free AI audit for clinics', price: '0', priceCurrency: 'USD' },
+  provider: {
+    '@type': 'Person',
+    name: PROFILE.name,
+    alternateName: PROFILE.alternateNames,
+    jobTitle: 'Freelance Full Stack & AI Developer',
+    url: Astro.site?.href,
+    sameAs: [PROFILE.links.linkedin, PROFILE.links.github, PROFILE.links.wporg],
+  },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'AI automation services for clinics',
+    itemListElement: CLINICS.services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.title, description: s.text, url: `${pageUrl}#${s.slug}` },
+    })),
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: CLINICS.faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+// A short, realistic after-hours conversation for the hero demo.
+const chat = [
+  { from: 'patient', text: 'Hi, do you do Invisalign? How much is it?' },
+  { from: 'ai', text: 'Yes, we do! Invisalign starts from £2,950, and the first consultation is free. Would you like to book one?' },
+  { from: 'patient', text: 'Yes please, Saturday morning?' },
+  { from: 'ai', text: 'Saturday 10:30 with Dr. Patel is free. I have sent a confirmation and a short new-patient form to your phone. ✓' },
+];
+---
+
+<BaseLayout title={CLINICS.title} description={CLINICS.description} jsonLd={[serviceSchema, faqSchema]}>
+  <section class="section page">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Services', href: '/hire/' }, { label: 'AI automation for clinics', href: `/${CLINICS.slug}/` }]} />
+
+      <header class="hero">
+        <div class="hero__copy" data-reveal>
+          <p class="hero__status mono"><span class="live-dot"></span> For clinics in the US, UK &amp; Europe</p>
+          <h1 class="hero__title">AI automation <span>for clinics</span></h1>
+          <p class="hero__lead">
+            A 24/7 <strong>AI receptionist</strong>, online booking, no-show reminders and patient intake for dental, physio,
+            aesthetic and private clinics in the US, UK and Europe. Designed, built and connected to your existing website and
+            booking system by one full stack developer, so your front desk stops missing patients.
+          </p>
+          <ul class="hero__chips mono" aria-label="At a glance">
+            <li class="hero__price"><strong>Free</strong> AI audit</li>
+            <li>✓ GDPR &amp; HIPAA-aware</li>
+            <li>✓ No medical advice from AI</li>
+            <li>✓ Live in 2–4 weeks</li>
+            <li class="hero__flags" aria-label="Clinics in the United States, United Kingdom and European Union">🇺🇸 🇬🇧 🇪🇺</li>
+          </ul>
+          <div class="hero__cta">
+            <a href={PROFILE.links.booking} target="_blank" rel="noopener" class="btn btn--primary" data-magnetic>📅 Book a free AI audit</a>
+            <a {...mailLink('AI automation for my clinic')} class="btn" data-magnetic>Email me →</a>
+            <a href="#process" class="btn" data-magnetic>See the process</a>
+          </div>
+        </div>
+
+        <figure class="demo" data-reveal aria-label="Example: an AI receptionist answering a patient at 9:42pm">
+          <div class="demo__bar mono">
+            <span class="demo__avatar" aria-hidden="true">AI</span>
+            <span>
+              <b>Smile Dental · AI receptionist</b>
+              <small><span class="live-dot"></span> online · 9:42 pm, clinic closed</small>
+            </span>
+          </div>
+          <ol class="demo__chat">
+            {chat.map((m, i) => (
+              <li class={`msg msg--${m.from}`} style={`--d:${i}`}>
+                <span class="sr-only">{m.from === 'ai' ? 'AI receptionist:' : 'Patient:'}</span>
+                {m.text}
+              </li>
+            ))}
+          </ol>
+          <figcaption class="demo__foot mono">
+            <span>✓ booked</span><span>✓ form sent</span><span>✓ logged to calendar</span><span class="demo__ex">example conversation</span>
+          </figcaption>
+        </figure>
+      </header>
+
+      <section class="part" id="market" aria-labelledby="market-title">
+        <p class="part__eyebrow mono">// the problem</p>
+        <h2 class="part__title" id="market-title">Your clinic is losing patients at the front desk</h2>
+        <p class="part__lead">
+          Clinics are busy, reception teams are stretched and patients expect an answer now, often after you have closed.
+          Every unanswered call, slow reply and forgotten appointment is revenue that walks to the clinic down the road.
+        </p>
+        <ul class="facts" data-reveal>
+          {CLINICS.facts.map((f) => (
+            <li>
+              <span class="facts__value">{f.value}</span>
+              <p class="facts__text">{f.text}</p>
+              <a class="facts__src mono" href={f.source.href} target="_blank" rel="noopener nofollow">Source: {f.source.label} ↗</a>
+            </li>
+          ))}
+        </ul>
+
+        <div class="log" data-reveal>
+          <div class="log__bar mono">
+            <span class="log__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            front-desk.log
+            <span class="log__count">{CLINICS.problems.length} issues · automated</span>
+          </div>
+          <ul class="log__list mono">
+            {CLINICS.problems.map((p) => (
+              <li>
+                <span class="log__error"><b>[missed]</b> {p.error}</span>
+                <span class="log__fix">✓ {p.fix}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="part" id="services" aria-labelledby="services-title">
+        <p class="part__eyebrow mono">// what I automate</p>
+        <h2 class="part__title" id="services-title">AI automation services for clinics</h2>
+        <p class="part__lead">
+          Start with the one task that costs you the most, then add more. Each automation is built around how your clinic
+          already works, with your team in control.
+        </p>
+        <ul class="cards">
+          {CLINICS.services.map((s, i) => (
+            <li class="card" id={s.slug} data-reveal style={`--d:${i}`}>
+              <span class="card__icon" aria-hidden="true">{s.icon}</span>
+              <h3 class="card__title">{s.title}</h3>
+              <p class="card__text">{s.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="part" id="clinics" aria-labelledby="clinics-title">
+        <p class="part__eyebrow mono">// who it is for</p>
+        <h2 class="part__title" id="clinics-title">Built for dental, physio, aesthetic and private clinics</h2>
+        <ul class="types">
+          {CLINICS.clinicTypes.map((t, i) => (
+            <li data-reveal style={`--d:${i}`}>
+              <span class="types__icon" aria-hidden="true">{t.icon}</span>
+              <div>
+                <h3 class="types__title">{t.title}</h3>
+                <p class="types__text">{t.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="part" id="process" aria-labelledby="process-title">
+        <p class="part__eyebrow mono">// ai implementation process</p>
+        <h2 class="part__title" id="process-title">How I implement AI in your clinic, step by step</h2>
+        <p class="part__lead">
+          No big-bang software change and no jargon. A clear, six-step process from a free call to a working system that
+          gets better every month.
+        </p>
+        <ol class="steps">
+          {CLINICS.process.map((step, i) => (
+            <li class="step" data-reveal style={`--d:${i}`}>
+              <div class="step__head">
+                <span class="step__num mono">{String(i + 1).padStart(2, '0')}</span>
+                <span class="step__time mono">{step.time}</span>
+              </div>
+              <h3 class="step__title">{step.title}</h3>
+              <p class="step__text">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="part" id="full-stack" aria-labelledby="stack-title">
+        <p class="part__eyebrow mono">// why a full stack developer</p>
+        <h2 class="part__title" id="stack-title">Custom AI automation vs another monthly SaaS tool</h2>
+        <p class="part__lead">
+          Most AI receptionist tools are a widget plus a monthly fee. As a full stack and AI developer with 6+ years and
+          {FREELANCE.delivered}+ websites delivered, I build the AI, the website and the integrations as one system that
+          you own. An off-the-shelf tool can still be the right choice, and I will tell you if it is.
+        </p>
+        <div class="table-wrap" data-reveal>
+          <table class="compare">
+            <thead>
+              <tr><th scope="col"></th><th scope="col">Typical SaaS tool</th><th scope="col">Custom build with me</th></tr>
+            </thead>
+            <tbody>
+              {CLINICS.compare.map((c) => (
+                <tr><th scope="row">{c.point}</th><td>{c.saas}</td><td>✓ {c.custom}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="stack mono" data-reveal>
+          <span>WordPress</span><span>Laravel / PHP</span><span>React · Next.js</span><span>LLM APIs</span><span>WhatsApp &amp; SMS</span><span>Calendars &amp; CRMs</span><span>Webhooks &amp; REST APIs</span>
+        </p>
+      </section>
+
+      <section class="part" id="privacy" aria-labelledby="privacy-title">
+        <p class="part__eyebrow mono">// patient safety &amp; privacy</p>
+        <h2 class="part__title" id="privacy-title">Safe, GDPR and HIPAA-aware AI for patient data</h2>
+        <p class="part__lead">
+          Healthcare is not a place for a careless chatbot. Every build follows the same rules, written into the workflow
+          before a line of code is written.
+        </p>
+        <ul class="trust">
+          {CLINICS.privacy.map((t, i) => (
+            <li class="trust__item" data-reveal style={`--d:${i}`}>
+              <span class="trust__icon" aria-hidden="true">{t.icon}</span>
+              <h3 class="trust__title">{t.title}</h3>
+              <p class="trust__text">{t.text}</p>
+            </li>
+          ))}
+        </ul>
+        <ul class="markets mono" data-reveal aria-label="Clinics I work with">
+          {CLINICS.markets.map((m) => (
+            <li><span aria-hidden="true">{m.flag}</span> {m.country} <small>· {m.note}</small></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="part" id="pricing" aria-labelledby="pricing-title">
+        <p class="part__eyebrow mono">// pricing</p>
+        <h2 class="part__title" id="pricing-title">Start free, then pay a fixed price</h2>
+        <p class="part__lead">No per-seat fees and no surprise invoices. You know the price before any work starts.</p>
+        <ul class="packages">
+          {CLINICS.packages.map((p, i) => (
+            <li class:list={['package', { 'package--primary': p.primary }]} data-reveal style={`--d:${i}`}>
+              <p class="package__tag mono">{p.tag}</p>
+              <h3 class="package__title">{p.title}</h3>
+              <p class="package__price">{p.price}</p>
+              <p class="package__note">{p.note}</p>
+              <ul class="package__items">
+                {p.items.map((item) => <li>{item}</li>)}
+              </ul>
+              {p.primary ? (
+                <a href={PROFILE.links.booking} target="_blank" rel="noopener" class="btn btn--primary">Book the free audit</a>
+              ) : (
+                <a {...mailLink(`AI for my clinic: ${p.title}`)} class="btn">Ask for a quote →</a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="part" id="faq" aria-labelledby="faq-title">
+        <p class="part__eyebrow mono">// faq</p>
+        <h2 class="part__title" id="faq-title">AI for clinics: frequently asked questions</h2>
+        <div class="faq">
+          {CLINICS.faq.map((item) => (
+            <details>
+              <summary><h3>{item.q}</h3></summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+        <p class="part__note">
+          Further reading: <a href="/blog/ai-receptionist-for-dental-practices/">AI receptionist for dental practices</a> ·
+          <a href="/blog/reduce-patient-no-shows/">how to reduce patient no-shows</a> ·
+          <a href="/blog/ai-for-physiotherapy-clinics/">AI for physiotherapy clinics</a> ·
+          <a href="/blog/gdpr-compliant-ai-receptionist-clinics/">GDPR checklist for AI receptionists</a> ·
+          <a href="/free-wordpress-speed-test/">free website speed test</a>
+        </p>
+      </section>
+
+      <section class="final" id="start" data-reveal aria-labelledby="start-title">
+        <p class="final__status mono"><span class="live-dot"></span> Free AI audit · 30 minutes · your time zone</p>
+        <h2 class="final__title" id="start-title">Stop missing patients. Let AI handle the front desk.</h2>
+        <p class="final__lead">
+          Book a free call. You will leave with the 3 automations that would save your clinic the most time, whether you
+          work with me or not.
+        </p>
+        <div class="final__cta">
+          <a href={PROFILE.links.booking} target="_blank" rel="noopener" class="btn btn--primary" data-magnetic>📅 Book a free AI audit</a>
+          <a {...mailLink('AI automation for my clinic')} class="btn">Email me</a>
+          <a href={PROFILE.links.linkedin} class="btn" target="_blank" rel="noopener">Message on LinkedIn ↗</a>
+        </div>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-top: 140px;
+  }
+  a:not(.btn) {
+    color: var(--accent);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+    margin-top: 24px;
+  }
+  .hero__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border: 1px solid color-mix(in srgb, var(--ok) 35%, var(--line));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ok) 8%, transparent);
+    font-size: 12.5px;
+    color: var(--ok);
+  }
+  .hero__title {
+    margin-top: 20px;
+    font-size: clamp(42px, 7vw, 88px);
+  }
+  .hero__title span {
+    background: var(--grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero__lead {
+    margin-top: 22px;
+    max-width: 640px;
+    font-size: clamp(17px, 1.7vw, 20px);
+    color: var(--text-muted);
+  }
+  .hero__lead strong {
+    color: var(--text);
+  }
+  .hero__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+  }
+  .hero__chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg-elev);
+    color: var(--text-muted);
+  }
+  .hero__price {
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--line)) !important;
+    background: var(--accent-soft) !important;
+    color: var(--text) !important;
+  }
+  .hero__price strong {
+    color: var(--accent);
+  }
+  .hero__flags {
+    font-size: 17px;
+    letter-spacing: 2px;
+  }
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  /* Chat demo */
+  .demo {
+    margin: 0;
+    border: 1px solid #343947;
+    border-radius: calc(var(--radius-lg) + 4px);
+    background: var(--grad-ink);
+    color: #eef0f5;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .demo__bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid #23262f;
+    font-size: 12px;
+  }
+  .demo__bar b {
+    display: block;
+    font-weight: 600;
+    color: #eef0f5;
+  }
+  .demo__bar small {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #3ddc97;
+  }
+  .demo__avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--grad-btn);
+    font-weight: 700;
+    color: #fff;
+  }
+  .demo__chat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 18px;
+    list-style: none;
+  }
+  .msg {
+    max-width: 86%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 14.5px;
+    line-height: 1.45;
+    animation: pop 0.5s var(--ease-out) both;
+    animation-delay: calc(var(--d) * 0.6s + 0.4s);
+  }
+  .msg--patient {
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    background: #2a2f3d;
+  }
+  .msg--ai {
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    background: linear-gradient(120deg, #3d48d6, #6f35d6);
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .msg {
+      animation: none;
+    }
+  }
+  .demo__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 0;
+    padding: 12px 18px;
+    border-top: 1px solid #23262f;
+    font-size: 12px;
+    color: #3ddc97;
+  }
+  .demo__ex {
+    margin-left: auto;
+    color: #6b7285;
+  }
+
+  /* Sections */
+  .part {
+    margin-top: clamp(72px, 10vw, 120px);
+    scroll-margin-top: 100px;
+  }
+  .part__eyebrow {
+    font-size: 13px;
+    color: var(--accent);
+  }
+  .part__title {
+    margin-top: 12px;
+    max-width: 860px;
+    font-size: clamp(30px, 4.6vw, 52px);
+  }
+  .part__lead {
+    margin-top: 16px;
+    max-width: 700px;
+    color: var(--text-muted);
+  }
+  .part__note {
+    margin-top: 24px;
+    color: var(--text-muted);
+  }
+
+  /* Facts */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+    margin-top: 32px;
+    padding: 0;
+    list-style: none;
+  }
+  .facts li {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .facts__value {
+    font-size: clamp(34px, 4.2vw, 48px);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .facts__text {
+    flex: 1;
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+  .facts__src {
+    font-size: 11.5px;
+    color: var(--text-faint) !important;
+  }
+
+  /* Log */
+  .log {
+    margin-top: 24px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    background: var(--grad-ink);
+    color: #c9cfdb;
+    overflow: hidden;
+  }
+  .log__bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px;
+    border-bottom: 1px solid #23262f;
+    font-size: 12px;
+    color: #a1a8b8;
+  }
+  .log__dots {
+    display: flex;
+    gap: 6px;
+  }
+  .log__dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #343947;
+  }
+  .log__count {
+    margin-left: auto;
+    color: #3ddc97;
+  }
+  .log__list {
+    list-style: none;
+    padding: 10px 0;
+    font-size: clamp(12px, 1.2vw, 13.5px);
+  }
+  .log__list li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 24px;
+    padding: 10px 18px;
+    border-left: 2px solid transparent;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .log__list li:hover {
+    background: rgb(255 255 255 / 0.04);
+    border-left-color: #3ddc97;
+  }
+  .log__error b {
+    font-weight: 500;
+    color: #ffb547;
+  }
+  .log__fix {
+    color: #3ddc97;
+  }
+
+  /* Service cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+    margin-top: 32px;
+    padding: 0;
+    list-style: none;
+  }
+  .card {
+    padding: 26px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    scroll-margin-top: 110px;
+    transition: border-color 0.25s, transform 0.25s var(--ease-out);
+  }
+  .card:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    transform: translateY(-3px);
+  }
+  .card__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    font-size: 24px;
+  }
+  .card__title {
+    margin-top: 16px;
+    font-size: 20px;
+  }
+  .card__text {
+    margin-top: 8px;
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+
+  /* Clinic types */
+  .types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 12px;
+    margin-top: 32px;
+    padding: 0;
+    list-style: none;
+  }
+  .types li {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--bg-elev);
+  }
+  .types__icon {
+    font-size: 28px;
+    line-height: 1;
+  }
+  .types__title {
+    font-size: 18px;
+  }
+  .types__text {
+    margin-top: 4px;
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+
+  /* Process */
+  .steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+    margin-top: 32px;
+    padding: 0;
+  }
+  .step {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--bg-elev);
+  }
+  .step__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .step__num {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--grad-btn);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .step__time {
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .step__title {
+    margin-top: 18px;
+    font-size: 20px;
+  }
+  .step__text {
+    margin-top: 8px;
+    font-size: 15.5px;
+    color: var(--text-muted);
+  }
+
+  /* Compare table */
+  .table-wrap {
+    margin-top: 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow-x: auto;
+  }
+  .compare {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  .compare th,
+  .compare td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .compare tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .compare thead th {
+    background: var(--bg-elev);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .compare thead th:last-child {
+    color: var(--accent);
+  }
+  .compare tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .compare td {
+    color: var(--text-muted);
+  }
+  .compare td:last-child {
+    background: var(--accent-soft);
+    color: var(--text);
+  }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+    font-size: 12.5px;
+  }
+  .stack span {
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg-elev);
+    color: var(--text-muted);
+  }
+
+  /* Privacy */
+  .trust {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 16px;
+    margin-top: 32px;
+    padding: 0;
+    list-style: none;
+  }
+  .trust__item {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .trust__icon {
+    font-size: 28px;
+  }
+  .trust__title {
+    margin-top: 12px;
+    font-size: 19px;
+  }
+  .trust__text {
+    margin-top: 8px;
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+  .markets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+    padding: 0;
+    list-style: none;
+    font-size: 13.5px;
+  }
+  .markets li {
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg-elev);
+  }
+  .markets small {
+    color: var(--text-faint);
+  }
+
+  /* Packages */
+  .packages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+    margin-top: 32px;
+    padding: 0;
+    list-style: none;
+  }
+  .package {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: clamp(24px, 3vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .package--primary {
+    border-color: #343947;
+    background: var(--grad-ink);
+    color: #eef0f5;
+    --text: #eef0f5;
+    --text-muted: #a1a8b8;
+    --line: #23262f;
+    --btn-surface: linear-gradient(180deg, #252935 0%, #12141b 100%);
+    color-scheme: dark;
+  }
+  .package__tag {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .package--primary .package__tag {
+    color: #3ddc97;
+  }
+  .package__title {
+    font-size: 22px;
+  }
+  .package__price {
+    font-size: clamp(36px, 4vw, 46px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .package--primary .package__price {
+    background: linear-gradient(100deg, #f1f2f7 0%, #9aa6ff 50%, #ff7aa8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .package__note {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .package__items {
+    flex: 1;
+    display: grid;
+    gap: 8px;
+    margin: 12px 0 20px;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+  }
+  .package__items li::before {
+    content: '✓ ';
+    color: #3ddc97;
+  }
+  .package .btn {
+    align-self: flex-start;
+  }
+
+  /* FAQ */
+  .faq {
+    display: grid;
+    gap: 10px;
+    margin-top: 32px;
+    max-width: 900px;
+  }
+  .faq details {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+  }
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 20px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: '+';
+    flex-shrink: 0;
+    font-size: 22px;
+    color: var(--accent);
+    transition: transform 0.2s;
+  }
+  .faq details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  .faq summary h3 {
+    font-size: 17.5px;
+    font-weight: 600;
+  }
+  .faq details p {
+    padding: 0 20px 20px;
+    color: var(--text-muted);
+  }
+
+  /* Final CTA */
+  .final {
+    position: relative;
+    margin-top: clamp(72px, 10vw, 120px);
+    padding: clamp(32px, 6vw, 72px);
+    border: 1px solid #343947;
+    border-radius: calc(var(--radius-lg) + 8px);
+    background: var(--grad-ink);
+    color: #eef0f5;
+    text-align: center;
+    overflow: hidden;
+    isolation: isolate;
+    scroll-margin-top: 100px;
+    --text: #eef0f5;
+    --btn-surface: linear-gradient(180deg, #252935 0%, #12141b 100%);
+    --btn-highlight: inset 0 1px 0 rgb(255 255 255 / 0.08);
+    --line: #23262f;
+    color-scheme: dark;
+  }
+  .final::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(600px circle at 50% 0%, rgb(143 156 255 / 0.2), transparent 65%);
+  }
+  .final__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: #3ddc97;
+  }
+  .final__title {
+    margin: 18px auto 0;
+    max-width: 780px;
+    font-size: clamp(30px, 5vw, 58px);
+  }
+  .final__lead {
+    margin: 18px auto 0;
+    max-width: 580px;
+    color: #a1a8b8;
+  }
+  .final__cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  @media (max-width: 960px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+    .demo {
+      max-width: 520px;
+    }
+  }
+</style>
