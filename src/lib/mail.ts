@@ -2,6 +2,10 @@
 // Links carry it encoded (reversed, then base64) in `data-mail`, and initMailLinks() decodes it only on click.
 export const EMAIL_CODE = 'bW9jLmxpYW1nQDY4N2tpbmFoZGhzaW5hbQ==';
 
+// Web3Forms access key for the chat, encoded the same way. It only ever reaches the browser encoded and is
+// decoded at the moment a message is sent. A PUBLIC_WEB3FORMS_KEY set in the environment (Vercel) wins.
+export const LEAD_KEY_CODE = 'MzkyYTc3MDYyNDAxLWI4NzgtYWY0NC0yYzBhLWY5OTExMzY1';
+
 export const decodeMail = (code: string) => atob(code).split('').reverse().join('');
 
 // Spread onto an <a>: {...mailLink('Free consultation')}. Without JavaScript the link falls back to the contact section.

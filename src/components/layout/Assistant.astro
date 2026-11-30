@@ -5,7 +5,7 @@
 // Web3Forms (set PUBLIC_WEB3FORMS_KEY). Without a key it falls back to a prefilled email the visitor sends.
 import { getCollection } from 'astro:content';
 import { PROFILE, TEAMS, INTERESTS, STATS } from '@/data/profile';
-import { EMAIL_CODE } from '@/lib/mail';
+import { EMAIL_CODE, LEAD_KEY_CODE } from '@/lib/mail';
 import { SKILL_GROUPS } from '@/data/skills';
 import { EXPERIENCE, EDUCATION } from '@/data/experience';
 
@@ -102,7 +102,10 @@ const chatData = {
   leadKeys,
   // Web3Forms access keys are public by design (they only allow sending to the owner's inbox), so the key is
   // kept here as the default. PUBLIC_WEB3FORMS_KEY overrides it if it ever changes.
-  leadKey: import.meta.env.PUBLIC_WEB3FORMS_KEY || '5631199f-a0c2-44fa-878b-10426077a293',
+  // Encoded (reversed + base64) so the raw key never appears in the HTML; decoded only when a message is sent.
+  leadKey: import.meta.env.PUBLIC_WEB3FORMS_KEY
+    ? Buffer.from([...import.meta.env.PUBLIC_WEB3FORMS_KEY].reverse().join('')).toString('base64')
+    : LEAD_KEY_CODE,
   mailCode: EMAIL_CODE,
   booking: PROFILE.links.booking,
   name: PROFILE.firstName,
@@ -443,6 +446,7 @@ const chatData = {
 </style>
 
 <script>
+  import { decodeMail } from '@/lib/mail';
   type Topic = { keys: string[]; text: string; lead?: string; link?: { label: string; href: string; mail?: string } };
   type Data = {
     topics: Topic[];
@@ -600,7 +604,7 @@ const chatData = {
           // FormData (not JSON) keeps this a "simple" CORS request, so the browser sends no preflight.
           const body = new FormData();
           const fields: Record<string, string> = {
-            access_key: data.leadKey,
+            access_key: decodeMail(data.leadKey),
             subject,
             from_name: 'Website chat',
             email: lead.email,
