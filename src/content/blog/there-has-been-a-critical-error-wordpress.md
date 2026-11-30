@@ -2,6 +2,7 @@
 title: "\"There Has Been a Critical Error on This Website\": How to Fix It Step by Step"
 description: Seeing the WordPress critical error message? Your content is safe. Here is how to find the cause in minutes and get the site back, with or without admin access.
 date: 2026-10-28
+updated: 2026-11-30
 category: Troubleshooting
 tags: [critical error, white screen, wordpress errors, debug, php]
 faq:
@@ -135,6 +136,19 @@ If instead you see "Briefly unavailable for scheduled maintenance", that is a di
 | `syntax error, unexpected` | Typo in edited PHP code | Undo the last edit |
 | `Class not found` | Missing files after a failed update | Reinstall the plugin or theme |
 
+## Every version of the message
+
+WordPress shows slightly different wording depending on version and context. All of these mean the same thing, and the steps above fix them:
+
+- "There has been a critical error on this website."
+- "There has been a critical error on this website. Please check your site admin email inbox for instructions."
+- "There has been a critical error on your website."
+- "There has been a critical error on this website. Learn more about troubleshooting WordPress."
+- "There has been a critical error on your website. Learn more about debugging in WordPress."
+- "…If you continue to have problems, please try the support forums."
+
+If the error appeared together with strange new files, unknown admin users or spam redirects, the site may be hacked: read [what to do when WordPress is hacked](/blog/wordpress-site-hacked-what-to-do/).
+
 ## How to stop it happening again
 
 - Test updates on a **staging** copy first. Most good hosts offer one-click staging.
@@ -146,4 +160,4 @@ I cover the full routine in my [WordPress maintenance checklist](/blog/wordpress
 
 ## Still stuck?
 
-Sometimes the log points somewhere confusing, the error only happens on checkout, or you simply do not have file access. If your site is down and losing money, email me the error message and the site link, or book a free call. Fixing broken WordPress sites is a big part of what I do, and most critical errors take less than an hour to resolve.
+Sometimes the log points somewhere confusing, the error only happens on checkout, or you simply do not have file access. If your site is down and losing money, email me the error message and the site link through my [24/7 WordPress emergency support](/hacked-wordpress-repair/#errors), or book a free call. Fixing broken WordPress sites is a big part of what I do, and most critical errors take less than an hour to resolve.

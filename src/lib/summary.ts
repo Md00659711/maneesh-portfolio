@@ -4,6 +4,7 @@ import { PROFILE, STATS, FREELANCE } from '@/data/profile';
 import { EXPERIENCE } from '@/data/experience';
 import { getPosts } from '@/lib/blog';
 import { CLINICS } from '@/data/clinics';
+import { HACKED } from '@/data/hacked';
 
 // A plain-text summary of the whole site, built from the same data as the pages so it never drifts
 // out of date. Used by /llms.txt.
@@ -37,6 +38,14 @@ ${CLINICS.services.map((s) => `- [${s.title}](${url(`/${CLINICS.slug}/#${s.slug}
 
 Implementation process: ${CLINICS.process.map((p, i) => `${i + 1}. ${p.title} (${p.time})`).join('; ')}.
 
+## Hacked WordPress repair (24/7)
+
+${HACKED.description} Page: ${url(`/${HACKED.slug}/`)}
+
+${HACKED.included.map((i) => `- ${i.title}: ${i.text}`).join('\n')}
+
+Also fixed 24/7: ${HACKED.errors.map((e) => e.error).join('; ')}.
+
 ## Projects
 
 ${projects.map((p) => `- [${p.data.title}](${url(`/projects/${p.id}/`)}): ${p.data.summary}`).join('\n')}
@@ -58,6 +67,7 @@ ${FREELANCE.faq.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}
 - [Home](${url('/')}): ${SITE.description}
 - [Hire a freelance full stack & WordPress developer](${url('/hire/')})
 - [AI automation for clinics](${url(`/${CLINICS.slug}/`)})
+- [Hacked WordPress repair, 24/7](${url(`/${HACKED.slug}/`)})
 - [Free WordPress speed test](${url('/free-wordpress-speed-test/')})
 - [Projects and case studies](${url('/projects/')})
 - [Blog](${url('/blog/')})

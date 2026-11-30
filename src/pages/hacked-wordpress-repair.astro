@@ -1,0 +1,846 @@
+---
+// Emergency service page: hacked WordPress repair, 24/7. Targets "fix hacked wordpress site (uk)",
+// "hacked wordpress repair", "wordpress malware removal" and related searches. Copy lives in src/data/hacked.ts.
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import { PROFILE } from '@/data/profile';
+import { HACKED } from '@/data/hacked';
+import { EMAIL_CODE } from '@/lib/mail';
+
+const pageUrl = new URL(`/${HACKED.slug}/`, Astro.site).href;
+
+// Emergency email link: subject + a body with the questions already filled in.
+const emergency = { href: '/#contact', 'data-mail': EMAIL_CODE, 'data-subject': HACKED.emailSubject, 'data-body': HACKED.emailBody };
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${pageUrl}#service`,
+  name: 'Hacked WordPress repair and malware removal',
+  alternateName: ['Fix hacked WordPress site', 'WordPress malware removal', '24/7 emergency WordPress support'],
+  description: HACKED.description,
+  url: pageUrl,
+  serviceType: HACKED.included.map((i) => i.title),
+  areaServed: [
+    { '@type': 'Country', name: 'United Kingdom' },
+    { '@type': 'Country', name: 'United States' },
+    { '@type': 'Country', name: 'Ireland' },
+    { '@type': 'Place', name: 'Europe' },
+  ],
+  availableChannel: { '@type': 'ServiceChannel', serviceUrl: pageUrl, availableLanguage: 'English' },
+  hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' },
+  offers: { '@type': 'Offer', name: 'Free hacked site diagnosis', price: '0', priceCurrency: 'GBP' },
+  provider: {
+    '@type': 'Person',
+    name: PROFILE.name,
+    alternateName: PROFILE.alternateNames,
+    jobTitle: 'Freelance Full Stack & WordPress Developer',
+    url: Astro.site?.href,
+    sameAs: [PROFILE.links.linkedin, PROFILE.links.github, PROFILE.links.wporg],
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: HACKED.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+const clocks = [
+  { city: 'London', tz: 'Europe/London' },
+  { city: 'New York', tz: 'America/New_York' },
+  { city: 'Me (India)', tz: 'Asia/Kolkata', me: true },
+];
+---
+
+<BaseLayout title={HACKED.title} description={HACKED.description} jsonLd={[serviceSchema, faqSchema]}>
+  <section class="section page">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Services', href: '/hire/' }, { label: 'Hacked WordPress repair', href: `/${HACKED.slug}/` }]} />
+
+      <header class="top">
+        <div class="top__copy" data-reveal>
+          <p class="alert mono"><span class="alert__dot"></span> Emergency inbox open 24/7 · UK · US · EU</p>
+          <h1 class="top__title">Hacked WordPress site? <span>Fixed fast, 24/7.</span></h1>
+          <p class="top__lead">
+            Spam redirects, a Google "This site may be hacked" warning, Japanese spam pages or a suspended hosting account?
+            I clean hacked WordPress sites by hand: <strong>malware and back doors removed, the hole closed, Google warning
+            lifted</strong>, and your content kept safe. Fixed price, agreed before I start.
+          </p>
+          <ul class="chips mono" aria-label="At a glance">
+            <li class="chips__hot"><strong>24/7</strong> emergency requests</li>
+            <li>✓ No fix, no fee</li>
+            <li>✓ Fixed price</li>
+            <li>✓ 30-day guarantee</li>
+            <li>✓ Content kept safe</li>
+            <li>✓ Free diagnosis</li>
+          </ul>
+          <div class="cta">
+            <a {...emergency} class="btn btn--primary btn--sos" data-magnetic>🚨 Send me your site now</a>
+            <a href={PROFILE.links.booking} target="_blank" rel="noopener" class="btn" data-magnetic>📅 Book a call</a>
+            <a href="#process" class="btn" data-magnetic>How it works</a>
+          </div>
+          <p class="cta__note">The button opens an email with the questions already filled in. Takes 2 minutes.</p>
+        </div>
+
+        <aside class="clock-card" data-reveal aria-labelledby="tz-title">
+          <p class="clock-card__eyebrow mono" id="tz-title">// why 24/7 actually works</p>
+          <ul class="clocks mono">
+            {clocks.map((c) => (
+              <li class:list={[{ 'clocks--me': c.me }]}>
+                <span class="clocks__city">{c.city}</span>
+                <time class="clocks__time" data-tz={c.tz}>--:--</time>
+              </li>
+            ))}
+          </ul>
+          <p class="clock-card__text">
+            Most hacks are noticed in the evening or overnight. When it is late night in London or New York, it is my
+            working day in India, so your site gets fixed while you sleep.
+          </p>
+        </aside>
+      </header>
+
+      <section class="part" id="symptoms" aria-labelledby="symptoms-title">
+        <p class="part__eyebrow mono">// signs of a hacked site</p>
+        <h2 class="part__title" id="symptoms-title">Is your WordPress site hacked? Common signs</h2>
+        <p class="part__lead">If you see any of these, act today. The longer malware stays, the more damage it does to your Google rankings, emails and customers' trust.</p>
+        <div class="scan" data-reveal>
+          <div class="scan__bar mono">
+            <span class="scan__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            malware-scan.log
+            <span class="scan__count">{HACKED.symptoms.length} threats · all fixable</span>
+          </div>
+          <ul class="scan__list mono">
+            {HACKED.symptoms.map((s) => (
+              <li>
+                <span class="scan__sign"><b>[infected]</b> {s.sign}</span>
+                <span class="scan__fix">✓ {s.fix}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p class="part__note">
+          Want to try it yourself first? Read <a href="/blog/wordpress-site-hacked-what-to-do/">what to do in the first hour after a hack</a>,
+          <a href="/blog/wordpress-redirect-hack-fix/">how to fix a WordPress redirect hack</a> or
+          <a href="/blog/remove-this-site-may-be-hacked-warning/">how to remove the "This site may be hacked" warning</a>.
+        </p>
+      </section>
+
+      <section class="part" id="included" aria-labelledby="included-title">
+        <p class="part__eyebrow mono">// what's included</p>
+        <h2 class="part__title" id="included-title">Complete hacked WordPress repair, not just a scan</h2>
+        <p class="part__lead">Security plugins find some malware. Attackers hide the rest. Every clean-up includes all of this, at one fixed price.</p>
+        <ul class="tiles">
+          {HACKED.included.map((t, i) => (
+            <li class="tile" data-reveal style={`--d:${i}`}>
+              <span class="tile__icon" aria-hidden="true">{t.icon}</span>
+              <h3 class="tile__title">{t.title}</h3>
+              <p class="tile__text">{t.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="part" id="errors" aria-labelledby="errors-title">
+        <p class="part__eyebrow mono">// 24/7 wordpress emergency support</p>
+        <h2 class="part__title" id="errors-title">Not hacked, but broken? I fix these 24/7 too</h2>
+        <p class="part__lead">
+          The same emergency inbox covers every WordPress error that takes a site down. Paste the exact message into the
+          email and I will tell you what it means and what it costs to fix. No fix, no fee.
+        </p>
+        <ul class="errors mono" data-reveal>
+          {HACKED.errors.map((e) => (
+            <li>{e.href ? <a href={e.href}>{e.error}</a> : <span>{e.error}</span>}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="part" id="response" aria-labelledby="response-title">
+        <p class="part__eyebrow mono">// 24/7 emergency support</p>
+        <h2 class="part__title" id="response-title">How fast I respond</h2>
+        <div class="table-wrap" data-reveal>
+          <table class="times">
+            <thead><tr><th scope="col">Level</th><th scope="col">When</th><th scope="col">Response</th></tr></thead>
+            <tbody>
+              {HACKED.responseTimes.map((r, i) => (
+                <tr class:list={[{ 'times--hot': i === 0 }]}><th scope="row">{r.level}</th><td>{r.when}</td><td>{r.time}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="part" id="process" aria-labelledby="process-title">
+        <p class="part__eyebrow mono">// how it works</p>
+        <h2 class="part__title" id="process-title">How I fix a hacked WordPress site, step by step</h2>
+        <ol class="steps">
+          {HACKED.process.map((s, i) => (
+            <li class="step" data-reveal style={`--d:${i}`}>
+              <div class="step__head">
+                <span class="step__num mono">{String(i + 1).padStart(2, '0')}</span>
+                <span class="step__time mono">{s.time}</span>
+              </div>
+              <h3 class="step__title">{s.title}</h3>
+              <p class="step__text">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="part" id="why" aria-labelledby="why-title">
+        <p class="part__eyebrow mono">// why me</p>
+        <h2 class="part__title" id="why-title">A WordPress developer, not a scanner</h2>
+        <p class="part__lead">
+          Many "malware removal" services run a plugin and hope. I read the code. Six years of building custom plugins,
+          WooCommerce stores and enterprise WordPress means I know what belongs in a WordPress install, and what does not.
+        </p>
+        <ul class="proof" data-reveal>
+          {HACKED.whyMe.map((p) => (
+            <li><span class="proof__value">{p.value}</span><span class="proof__text">{p.text}</span></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="part" id="pricing" aria-labelledby="pricing-title">
+        <p class="part__eyebrow mono">// pricing</p>
+        <h2 class="part__title" id="pricing-title">Fixed price. Free diagnosis. No surprises.</h2>
+        <div class="price-row" data-reveal>
+          <div class="price-box">
+            <p class="price-box__tag mono">How pricing works</p>
+            <p class="price-box__value">Fixed<span> price</span></p>
+            <p class="price-box__note">Free diagnosis first · price agreed in writing · no fix, no fee · 30-day reinfection guarantee · GBP, USD or EUR</p>
+            <a {...emergency} class="btn btn--primary">🚨 Get a fixed price now</a>
+          </div>
+          <ul class="price-list">
+            <li><b>Single WordPress site</b><span>Clean-up, hardening, Google review, report</span></li>
+            <li><b>WooCommerce store</b><span>Plus checkout, payment and customer-data checks</span></li>
+            <li><b>Several sites on one host</b><span>All sites cleaned together, so they cannot reinfect each other</span></li>
+            <li><b>Monthly care (optional)</b><span>Updates, backups, monitoring and fixes after the clean-up</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="part" id="faq" aria-labelledby="faq-title">
+        <p class="part__eyebrow mono">// faq</p>
+        <h2 class="part__title" id="faq-title">Hacked WordPress repair: questions</h2>
+        <div class="faq">
+          {HACKED.faq.map((f) => (
+            <details>
+              <summary><h3>{f.q}</h3></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+        <p class="part__note">
+          Other WordPress emergencies: <a href="/blog/there-has-been-a-critical-error-wordpress/">"There has been a critical error"</a> ·
+          <a href="/blog/why-is-my-wordpress-site-slow/">site suddenly slow</a> ·
+          <a href="/blog/wordpress-not-sending-emails/">emails not sending</a> · <a href="/hire/">all services</a>
+        </p>
+      </section>
+
+      <section class="final" id="start" data-reveal aria-labelledby="start-title">
+        <p class="final__status mono"><span class="alert__dot"></span> Emergency inbox open now</p>
+        <h2 class="final__title" id="start-title">Every hour hacked costs you traffic and trust.</h2>
+        <p class="final__lead">Send me the site address and what you are seeing. You will get a free diagnosis and a fixed price, usually within a few hours, any day of the week.</p>
+        <div class="final__cta">
+          <a {...emergency} class="btn btn--primary btn--sos" data-magnetic>🚨 Send me your site now</a>
+          <a href={PROFILE.links.booking} target="_blank" rel="noopener" class="btn">📅 Book a call</a>
+          <a href={PROFILE.links.linkedin} class="btn" target="_blank" rel="noopener">Message on LinkedIn ↗</a>
+        </div>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Live clocks for the 24/7 card. Re-run after client-side navigation.
+  function tick() {
+    document.querySelectorAll<HTMLTimeElement>('.clocks__time[data-tz]').forEach((el) => {
+      el.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: el.dataset.tz }).format(new Date());
+    });
+  }
+  let timer: number | undefined;
+  document.addEventListener('astro:page-load', () => {
+    clearInterval(timer);
+    if (!document.querySelector('.clocks')) return;
+    tick();
+    timer = window.setInterval(tick, 30_000);
+  });
+</script>
+
+<style>
+  .page {
+    padding-top: 140px;
+    --sos: #ff4d5e;
+  }
+  a:not(.btn) {
+    color: var(--accent);
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+    margin-top: 24px;
+  }
+  .alert {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border: 1px solid color-mix(in srgb, var(--sos) 40%, var(--line));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--sos) 9%, transparent);
+    font-size: 12.5px;
+    color: var(--sos);
+  }
+  .alert__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sos, #ff4d5e);
+    box-shadow: 0 0 0 0 rgb(255 77 94 / 0.6);
+    animation: sos 1.6s infinite;
+  }
+  @keyframes sos {
+    70% {
+      box-shadow: 0 0 0 10px rgb(255 77 94 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(255 77 94 / 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .alert__dot {
+      animation: none;
+    }
+  }
+  .top__title {
+    margin-top: 20px;
+    font-size: clamp(40px, 6.4vw, 80px);
+  }
+  .top__title span {
+    display: block;
+    background: linear-gradient(100deg, #ff4d5e 0%, #ff7aa8 45%, #ffb547 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .top__lead {
+    margin-top: 22px;
+    max-width: 660px;
+    font-size: clamp(17px, 1.7vw, 20px);
+    color: var(--text-muted);
+  }
+  .top__lead strong {
+    color: var(--text);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+  }
+  .chips li {
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg-elev);
+    color: var(--text-muted);
+  }
+  .chips .chips__hot {
+    border-color: color-mix(in srgb, var(--sos) 50%, var(--line));
+    background: color-mix(in srgb, var(--sos) 10%, transparent);
+    color: var(--text);
+  }
+  .chips__hot strong {
+    color: var(--sos);
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .cta__note {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--text-faint);
+  }
+  .btn--sos {
+    background: linear-gradient(120deg, #e5344a 0%, #c2366b 60%, #8b3dff 100%) !important;
+  }
+
+  .clock-card {
+    padding: clamp(24px, 3vw, 32px);
+    border: 1px solid #343947;
+    border-radius: calc(var(--radius-lg) + 4px);
+    background: var(--grad-ink);
+    color: #eef0f5;
+    box-shadow: var(--shadow);
+  }
+  .clock-card__eyebrow {
+    font-size: 12px;
+    color: #ff7a85;
+  }
+  .clocks {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0;
+    padding: 0;
+    list-style: none;
+  }
+  .clocks li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border: 1px solid #23262f;
+    border-radius: 12px;
+    background: rgb(255 255 255 / 0.03);
+  }
+  .clocks__city {
+    font-size: 13px;
+    color: #a1a8b8;
+  }
+  .clocks__time {
+    font-size: 26px;
+    font-weight: 600;
+    color: #eef0f5;
+  }
+  .clocks--me {
+    border-color: rgb(61 220 151 / 0.4) !important;
+    background: rgb(61 220 151 / 0.08) !important;
+  }
+  .clocks--me .clocks__time,
+  .clocks--me .clocks__city {
+    color: #3ddc97;
+  }
+  .clock-card__text {
+    font-size: 15px;
+    color: #a1a8b8;
+  }
+
+  .part {
+    margin-top: clamp(72px, 10vw, 120px);
+    scroll-margin-top: 100px;
+  }
+  .part__eyebrow {
+    font-size: 13px;
+    color: var(--accent);
+  }
+  .part__title {
+    margin-top: 12px;
+    max-width: 860px;
+    font-size: clamp(30px, 4.6vw, 52px);
+  }
+  .part__lead {
+    margin-top: 16px;
+    max-width: 700px;
+    color: var(--text-muted);
+  }
+  .part__note {
+    margin-top: 24px;
+    color: var(--text-muted);
+  }
+
+  .scan {
+    margin-top: 32px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    background: var(--grad-ink);
+    color: #c9cfdb;
+    overflow: hidden;
+  }
+  .scan__bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px;
+    border-bottom: 1px solid #23262f;
+    font-size: 12px;
+    color: #a1a8b8;
+  }
+  .scan__dots {
+    display: flex;
+    gap: 6px;
+  }
+  .scan__dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #343947;
+  }
+  .scan__count {
+    margin-left: auto;
+    color: #3ddc97;
+  }
+  .scan__list {
+    list-style: none;
+    padding: 10px 0;
+    margin: 0;
+    font-size: clamp(12px, 1.2vw, 13.5px);
+  }
+  .scan__list li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 24px;
+    padding: 10px 18px;
+    border-left: 2px solid transparent;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .scan__list li:hover {
+    background: rgb(255 255 255 / 0.04);
+    border-left-color: #ff4d5e;
+  }
+  .scan__sign b {
+    font-weight: 500;
+    color: #ff7a85;
+  }
+  .scan__fix {
+    color: #3ddc97;
+  }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+    margin-top: 32px;
+    padding: 0;
+    list-style: none;
+  }
+  .tile {
+    padding: 26px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .tile__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--sos) 12%, transparent);
+    font-size: 24px;
+  }
+  .tile__title {
+    margin-top: 16px;
+    font-size: 20px;
+  }
+  .tile__text {
+    margin-top: 8px;
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+
+  .errors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 0;
+    list-style: none;
+    font-size: 13.5px;
+  }
+  .errors li > * {
+    display: inline-block;
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg-elev);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .errors a::before,
+  .errors span::before {
+    content: '⚠ ';
+    color: var(--sos);
+  }
+  .errors a:hover {
+    border-color: color-mix(in srgb, var(--sos) 50%, var(--line));
+  }
+
+  .table-wrap {
+    margin-top: 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow-x: auto;
+  }
+  .times {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  .times th,
+  .times td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  .times tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .times thead th {
+    background: var(--bg-elev);
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .times td {
+    color: var(--text-muted);
+  }
+  .times--hot > * {
+    background: color-mix(in srgb, var(--sos) 8%, transparent);
+  }
+  .times--hot th {
+    color: var(--sos);
+  }
+
+  .steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+    margin-top: 32px;
+    padding: 0;
+  }
+  .step {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--bg-elev);
+  }
+  .step__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .step__num {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--grad-btn);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .step__time {
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .step__title {
+    margin-top: 18px;
+    font-size: 20px;
+  }
+  .step__text {
+    margin-top: 8px;
+    font-size: 15.5px;
+    color: var(--text-muted);
+  }
+
+  .proof {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 16px;
+    margin-top: 32px;
+    padding: 0;
+  }
+  .proof li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .proof__value {
+    font-size: clamp(34px, 4.4vw, 48px);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .proof__text {
+    color: var(--text-muted);
+  }
+
+  .price-row {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .price-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: clamp(24px, 4vw, 36px);
+    border: 1px solid #343947;
+    border-radius: var(--radius-lg);
+    background: var(--grad-ink);
+    color: #eef0f5;
+  }
+  .price-box__tag {
+    font-size: 12px;
+    color: #a1a8b8;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .price-box__value {
+    font-size: clamp(52px, 7vw, 80px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    background: linear-gradient(100deg, #f1f2f7 0%, #ff7aa8 60%, #ffb547 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .price-box__value span {
+    font-size: 20px;
+    letter-spacing: 0;
+  }
+  .price-box__note {
+    margin-bottom: 10px;
+    font-size: 14.5px;
+    color: #a1a8b8;
+  }
+  .price-list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .price-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .price-list b {
+    font-size: 17px;
+  }
+  .price-list span {
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+
+  .faq {
+    display: grid;
+    gap: 10px;
+    margin-top: 32px;
+    max-width: 900px;
+  }
+  .faq details {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+  }
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 20px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: '+';
+    flex-shrink: 0;
+    font-size: 22px;
+    color: var(--accent);
+    transition: transform 0.2s;
+  }
+  .faq details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  .faq summary h3 {
+    font-size: 17.5px;
+    font-weight: 600;
+  }
+  .faq details p {
+    padding: 0 20px 20px;
+    color: var(--text-muted);
+  }
+
+  .final {
+    position: relative;
+    margin-top: clamp(72px, 10vw, 120px);
+    padding: clamp(32px, 6vw, 72px);
+    border: 1px solid #343947;
+    border-radius: calc(var(--radius-lg) + 8px);
+    background: var(--grad-ink);
+    color: #eef0f5;
+    text-align: center;
+    overflow: hidden;
+    isolation: isolate;
+    scroll-margin-top: 100px;
+    --text: #eef0f5;
+    --btn-surface: linear-gradient(180deg, #252935 0%, #12141b 100%);
+    --btn-highlight: inset 0 1px 0 rgb(255 255 255 / 0.08);
+    --line: #23262f;
+    color-scheme: dark;
+  }
+  .final::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(600px circle at 50% 0%, rgb(255 77 94 / 0.2), transparent 65%);
+  }
+  .final__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: #ff7a85;
+  }
+  .final__title {
+    margin: 18px auto 0;
+    max-width: 780px;
+    font-size: clamp(30px, 5vw, 58px);
+  }
+  .final__lead {
+    margin: 18px auto 0;
+    max-width: 580px;
+    color: #a1a8b8;
+  }
+  .final__cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  @media (max-width: 960px) {
+    .top,
+    .price-row {
+      grid-template-columns: 1fr;
+    }
+    .clock-card {
+      max-width: 520px;
+    }
+  }
+</style>

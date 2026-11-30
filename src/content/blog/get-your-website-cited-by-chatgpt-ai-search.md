@@ -2,6 +2,7 @@
 title: "How to Get Your Website Cited by ChatGPT, Gemini and AI Search (GEO Basics)"
 description: More people now ask AI instead of searching. Here is what generative engine optimisation (GEO) is, what actually helps AI tools cite your site, and what is hype.
 date: 2026-11-17
+updated: 2026-11-30
 category: AI
 tags: [geo, ai search, chatgpt, seo, structured data, llms.txt]
 faq:
@@ -14,6 +15,8 @@ faq:
   - q: "Is GEO different from SEO?"
     a: "Mostly it is the same foundation: a fast, crawlable site with clear, trustworthy content. GEO adds more focus on direct answers, structured data, and being mentioned on other sites that AI tools read."
 ---
+
+**Quick answer:** to get your website cited by ChatGPT, Gemini, Perplexity and Google AI Overviews, let their crawlers in (robots.txt), make sure your content is in the HTML, answer questions directly at the top of each page, add structured data (FAQ, Organization or Person, Service), show who is behind the site, and get mentioned on other trusted sites. Nobody can guarantee a citation, but these steps remove what stops AI tools from using you.
 
 A growing number of your customers no longer type a search and scan ten blue links. They ask ChatGPT, Gemini or Perplexity, or they read the AI summary at the top of Google, and they act on what it says.
 
@@ -103,6 +106,10 @@ AI answers are built from many sources. If your business is named consistently o
 `llms.txt` is a proposed standard: a plain-text file at the root of your site that summarises who you are and lists your key pages for AI tools. This site has one at [/llms.txt](/llms.txt).
 
 Be clear about what it is: the major AI companies have not confirmed they use it. It takes little effort and does no harm, so I add it, but it comes after everything above.
+
+## Does this work for Gemini and Perplexity too?
+
+Yes. **Gemini** and Google AI Overviews draw on Google's own index, so normal Google SEO and structured data matter most. **Perplexity** and **ChatGPT search** run their own crawlers (PerplexityBot, OAI-SearchBot) and also use search partners such as Bing, so allow those bots and make sure your site is in Bing Webmaster Tools. The same clear, answer-first content works for all of them.
 
 ## How to measure it
 

@@ -2,6 +2,7 @@
 title: "How One Query Fix Made WordPress Pages 65% Faster (the N+1 Problem)"
 description: How I found repeated database lookups with Query Monitor on a high-traffic WordPress site and batched them into one cached query, cutting load time by ~65%.
 date: 2026-09-03
+updated: 2026-11-30
 category: Development
 tags: [database queries, query monitor, wpdb, object cache, php, performance]
 faq:
@@ -14,6 +15,8 @@ faq:
   - q: "Should I use WP_Query or $wpdb?"
     a: "Use WP_Query and the core functions first, because they handle caching and filters for you. Reach for $wpdb when you need one small, specific query that WP_Query would make much heavier."
 ---
+
+**Quick answer:** to reduce database queries in WordPress, measure first with Query Monitor, then fix the biggest offenders: batch repeated lookups into one query (the N+1 problem below), add a persistent object cache such as Redis, cache expensive results in transients, and clean up autoloaded options. On one high-traffic site, fixing a single N+1 pattern cut page load time by about 65%.
 
 One of my favourite fixes was also one of the smallest. On a large multilingual WordPress platform I work on, one that handles around 3 million visits on its busiest Mondays, a single change to how we looked up data cut real-world page load time by around 65%.
 
@@ -137,6 +140,18 @@ Cached data can go stale. A short expiry (five minutes here) was acceptable beca
 After the change, Query Monitor showed far fewer queries on the affected pages, the duplicate-query warnings were gone, and real-world page load time on those pages dropped by about **65%**. Editors noticed straight away, and so did the servers on busy Mondays.
 
 The lesson I keep coming back to: **measure first**. I could have spent days tuning the server or adding another caching layer. Ten minutes with Query Monitor pointed straight at the real bottleneck.
+
+## Other ways to reduce database queries in WordPress
+
+| Fix | When it helps |
+| --- | --- |
+| Persistent object cache (Redis or Memcached) | Same data loaded on every request |
+| Transients for expensive results | Slow reports, API data, complex queries |
+| `no_found_rows => true` in `WP_Query` | Lists that do not need pagination totals |
+| `update_post_meta_cache` / `update_post_term_cache` set to false | Loops that never read meta or terms |
+| Fewer, smaller autoloaded options | Every page loads all autoloaded options |
+| Avoid heavy `meta_query` on large sites | Filtering thousands of posts by custom fields |
+| Remove unused plugins | Each plugin can add its own queries |
 
 ## Check your own site
 

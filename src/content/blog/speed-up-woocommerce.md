@@ -2,9 +2,16 @@
 title: "WooCommerce Slow? 9 Fixes for Faster Product Pages and Checkout"
 description: Why WooCommerce stores slow down as they grow, and the fixes that make the biggest difference for product pages, cart and checkout, in plain English.
 date: 2026-10-08
+updated: 2026-11-30
 category: WooCommerce
 tags: [woocommerce speed, woocommerce slow, checkout, redis, hpos]
 faq:
+  - q: "Why is my WooCommerce checkout so slow?"
+    a: "The usual causes are live shipping-rate lookups from carrier APIs, several payment gateways loading their scripts at once, extra checkout-field and validation plugins, slow tax or address services, and hosting without an object cache. Watch the browser's network tab on checkout to see which request takes longest."
+  - q: "Why is WooCommerce add to cart slow?"
+    a: "Add to cart runs uncached on every click. It is slowed by the cart fragments request, a bloated sessions table, dynamic pricing or discount plugins recalculating the cart, and no object cache. Each of these can be measured and fixed."
+  - q: "Why is the WooCommerce admin (backend) so slow?"
+    a: "Common causes are a huge Action Scheduler table, orders still stored in the old posts table instead of HPOS, heavy analytics, too many plugins adding admin notices and checks, and too few PHP workers on the hosting plan."
   - q: "Why is my WooCommerce site slower than my old WordPress blog?"
     a: "A blog can be page cached almost completely. A store cannot: the cart, checkout and account pages are different for every shopper, so WordPress has to build them on every request. That makes server speed, database queries and object caching far more important."
   - q: "What is HPOS and should I turn it on?"
@@ -65,7 +72,7 @@ Many stores load WooCommerce and payment gateway scripts on pages that do not ne
 
 Check what loads on a blog post. If it includes checkout scripts, payment SDKs and cart refresh calls, they can usually be limited to shop, cart and checkout pages.
 
-## 8. A slow checkout
+## 8. WooCommerce checkout slow? The usual causes
 
 When checkout itself is slow, the usual suspects are:
 
@@ -75,6 +82,25 @@ When checkout itself is slow, the usual suspects are:
 - **Tax and address validation services** responding slowly.
 
 Use your browser's network tab on checkout and watch which requests take the longest. Often it is one third-party call that can be cached or simplified.
+
+### WooCommerce add to cart slow
+
+Add to cart is never page cached, so every click hits PHP and the database. The usual causes:
+
+- **Cart fragments:** the `wc-ajax=get_refreshed_fragments` request refreshing the mini cart on every page. Limit it to pages that show the cart.
+- **A bloated sessions table:** `wp_woocommerce_sessions` growing to hundreds of thousands of rows. Clear expired sessions.
+- **Pricing and discount plugins** recalculating the whole cart on every change.
+- **No object cache**, so the same product and settings data is loaded from the database again and again.
+
+### WooCommerce admin (backend) slow
+
+If the dashboard, orders screen or product editor drags:
+
+- **Turn on HPOS** (see section 3) so orders get their own tables.
+- **Clean the Action Scheduler** table (section 4).
+- **Check WooCommerce Analytics** imports and other reporting plugins.
+- **Limit the Heartbeat API** on admin screens that do not need it.
+- Check your plan's **PHP workers**: one slow admin request can block shoppers too.
 
 ## 9. Images and the theme
 
@@ -89,3 +115,5 @@ Before changing anything, time these pages: home, a category page, a product pag
 ## Need your store faster before a sale?
 
 WooCommerce performance is a mix of hosting, database and code, and it is easy to waste money on the wrong fix. I work on WooCommerce checkouts, payment gateways and store performance regularly. Book a free call, show me the store, and I will tell you where the time is going and what is worth fixing first.
+
+Checkout completely broken, not just slow? That is an emergency: [WordPress and WooCommerce emergency support, 24/7](/hacked-wordpress-repair/#errors).

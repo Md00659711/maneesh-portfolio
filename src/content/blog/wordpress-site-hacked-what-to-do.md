@@ -2,9 +2,12 @@
 title: "WordPress Site Hacked? What to Do in the First Hour (and After)"
 description: Spam redirects, a Google warning or unknown admin users? A calm, step-by-step guide to cleaning a hacked WordPress site and stopping it from happening again.
 date: 2026-10-22
+updated: 2026-11-30
 category: Security
 tags: [hacked wordpress, malware removal, wordpress security, redirects]
 faq:
+  - q: "Can someone fix my hacked WordPress site urgently?"
+    a: "Yes. A WordPress specialist can usually clean a single hacked site within 24 hours of getting access, including removing back doors and requesting a Google review. Look for a fixed price, a reinfection guarantee and someone who closes the entry point, not just runs a scan."
   - q: "How did my WordPress site get hacked?"
     a: "Most often through an outdated plugin or theme with a known vulnerability. Weak or reused passwords, 'nulled' (pirated) premium plugins and other infected sites on the same shared hosting account are the next most common causes."
   - q: "Can I clean a hacked site with a security plugin alone?"
@@ -124,3 +127,5 @@ My [WordPress maintenance checklist](/blog/wordpress-maintenance-checklist/) has
 ## When to get a professional
 
 If the infection keeps coming back, if your host has suspended you, or if it is a WooCommerce store handling customer data, get help from someone who cleans sites regularly. Reinfections almost always mean a back door was missed. Book a free call and tell me what you are seeing. I will tell you honestly whether it is something you can clean yourself.
+
+Need it fixed urgently, in the UK, US or Europe? I offer [hacked WordPress repair with 24/7 emergency requests](/hacked-wordpress-repair/): fixed price, no fix no fee, and a 30-day reinfection guarantee. Related guides: [fixing a redirect hack](/blog/wordpress-redirect-hack-fix/) and [removing the "This site may be hacked" warning](/blog/remove-this-site-may-be-hacked-warning/).

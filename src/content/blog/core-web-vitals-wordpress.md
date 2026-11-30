@@ -2,9 +2,14 @@
 title: "Core Web Vitals for WordPress: How to Pass LCP, INP and CLS"
 description: What Google's Core Web Vitals mean, how to read your scores, and the specific WordPress fixes for slow LCP, poor INP and layout shift (CLS).
 date: 2026-10-01
+updated: 2026-11-30
 category: Performance
 tags: [core web vitals, lcp, inp, cls, pagespeed, seo]
 faq:
+  - q: "What does 'Core Web Vitals assessment: Failed' mean in WordPress?"
+    a: "It means that, for real Chrome visitors over the last 28 days, at least one of LCP, INP or CLS was worse than Google's 'good' threshold for more than 25% of visits. It is based on field data, so a perfect lab score can still show 'Failed'."
+  - q: "Is there a WordPress plugin that fixes Core Web Vitals?"
+    a: "Caching and optimisation plugins help with LCP and some INP problems by caching pages, compressing files and delaying scripts. They cannot fix a slow server, an oversized hero image, layout shift from your theme or heavy page builder output on their own."
   - q: "What are good Core Web Vitals scores?"
     a: "Largest Contentful Paint (LCP) of 2.5 seconds or less, Interaction to Next Paint (INP) of 200 milliseconds or less, and Cumulative Layout Shift (CLS) of 0.1 or less, measured for at least 75% of real visits."
   - q: "Why does my PageSpeed score change every time I test?"
@@ -82,6 +87,29 @@ CLS is the annoying jump when you are about to tap a button and the page moves. 
 - **Cookie banners and promo bars** that push content down instead of overlaying it.
 - **Web fonts swapping in** with very different sizes from the fallback font. Choosing a similar fallback, or using `size-adjust`, reduces the jump.
 - **Content injected by JavaScript** above existing content, like "related posts" or a notice bar added after load.
+
+## "Core Web Vitals assessment: Failed" in WordPress
+
+At the top of PageSpeed Insights you may see **Core Web Vitals Assessment: Failed**. It means that over the last 28 days, real Chrome users had a "poor" or "needs improvement" experience on **at least one** metric for more than 25% of visits.
+
+- Look at which metric is red or orange. That is the one to fix first.
+- The assessment uses **field data**, so it does not change the moment you fix something. Expect up to 28 days.
+- A lab score of 95 with a failed assessment usually means real visitors are on slower phones and networks than the lab test, or a script misbehaves only for some users.
+
+## Elementor and Core Web Vitals
+
+Page builders such as Elementor add extra HTML, CSS and JavaScript, which mainly hurts **LCP** and **INP**. You can still pass:
+
+- Turn on Elementor's **performance features** (optimised DOM output, improved asset loading, inline font icons).
+- Avoid sliders, animations and background videos above the fold.
+- Use fewer widgets per page and fewer third-party add-on packs.
+- Set the hero image as a normal image, not a CSS background, so it can load early.
+
+If a builder site still cannot pass on mobile, rebuilding key templates with the block editor is often faster. See [Gutenberg vs Elementor](/blog/gutenberg-vs-elementor/).
+
+## Do Core Web Vitals plugins fix it?
+
+Caching and optimisation plugins (page caching, CSS/JS optimisation, delaying scripts, image compression) **help a lot** with LCP and some INP issues. They **do not** fix a slow server, an oversized hero image, layout shift built into the theme, or heavy builder markup. Use a plugin for the easy wins, then fix the causes it cannot reach.
 
 ## A sensible order of work
 
