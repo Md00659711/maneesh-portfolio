@@ -12,6 +12,13 @@ import GoogleAnalytics from '@/components/layout/GoogleAnalytics.astro';
 import ConsentBanner from '@/components/layout/ConsentBanner.astro';
 import { SITE } from '@/config/site';
 import type { Props as SEOProps } from '@/components/seo/SEO.astro';
+import '@fontsource/space-grotesk/latin-400.css';
+import '@fontsource/space-grotesk/latin-500.css';
+import '@fontsource/space-grotesk/latin-600.css';
+import '@fontsource/space-grotesk/latin-700.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-700.css';
 import '@/styles/global.css';
 
 type Props = SEOProps;
@@ -29,11 +36,14 @@ const seo = Astro.props;
     <meta name="theme-color" content="#0b0d12" />
     <meta name="google-site-verification" content="ZPzlepytqDhJeAlLjhB3pjfky-noo6Movxs7busi2Gs" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <!-- Main fonts are self-hosted (imported in the frontmatter), so they ship with the CSS and block nothing.
+         The Devanagari font is only used far below the fold, so it loads without blocking the first paint. -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
 
     <SEO {...seo} />
@@ -101,12 +111,21 @@ const seo = Astro.props;
       }
       document.addEventListener('astro:page-load', initReveal);
 
-      // GSAP is loaded only after the page is idle, so it never slows down the first paint.
+      // GSAP (~120 KB) only drives scroll and pointer effects, so it loads on the visitor's first
+      // scroll, tap, key press or mouse move. That keeps it off the initial load entirely
+      // (faster first paint, less main-thread work on phones). Once loaded, later pages start it at once.
+      let interacted = false;
+      const INTENT = ['scroll', 'pointerdown', 'pointermove', 'touchstart', 'keydown', 'wheel'] as const;
       document.addEventListener('astro:page-load', () => {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const start = () => import('@/scripts/motion').then((m) => m.initMotion());
-        if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
-        else setTimeout(start, 300);
+        if (interacted) return void start();
+        const onIntent = () => {
+          INTENT.forEach((t) => removeEventListener(t, onIntent));
+          interacted = true;
+          start();
+        };
+        INTENT.forEach((t) => addEventListener(t, onIntent, { once: true, passive: true }));
       });
       document.addEventListener('astro:before-swap', () => {
         import('@/scripts/motion').then((m) => m.destroyMotion());

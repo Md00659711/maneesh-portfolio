@@ -159,6 +159,10 @@ import { PROFILE, STATS, TEAMS } from '@/data/profile';
   .clock--home .clock__code {
     color: var(--accent);
   }
+  /* The light accent is too faint on the tinted card at 11px; a deeper blue keeps AA contrast. */
+  :global([data-theme='light']) .clock--home .clock__code {
+    color: #2a43c4;
+  }
   .clock__time {
     font-size: 19px;
     font-weight: 500;

@@ -34,7 +34,7 @@
   --line-strong: #363d4f;
   --text: #e8eaf0;
   --text-muted: #9198a8;
-  --text-faint: #5f6678;
+  --text-faint: #868d9f;
   --accent: #7b8cff;
   --accent-ink: #0b0d12;
   --accent-soft: rgb(123 140 255 / 0.12);
@@ -58,13 +58,13 @@
   --line-strong: #cbc8bf;
   --text: #14161c;
   --text-muted: #555b69;
-  --text-faint: #8b909c;
+  --text-faint: #626773;
   --accent: #3858e9;
   --accent-ink: #ffffff;
   --accent-soft: rgb(56 88 233 / 0.1);
   --grad-text: linear-gradient(100deg, #14161c 0%, #2a3fc4 30%, #3858e9 42%, #7a2ff0 62%, #c2366b 82%, #b35c00 100%);
-  --hot: #c26a00;
-  --ok: #138a55;
+  --hot: #9a5300;
+  --ok: #0d7346;
   --shadow: 0 20px 50px -24px rgb(20 22 28 / 0.25);
   --surface: linear-gradient(180deg, #ffffff 0%, #fbfaf7 100%);
   --btn-surface: linear-gradient(180deg, #ffffff 0%, #efeee9 100%);
