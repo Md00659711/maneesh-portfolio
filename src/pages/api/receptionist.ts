@@ -63,7 +63,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     if (error instanceof Anthropic.RateLimitError) return json({ error: 'busy' }, 429);
     if (error instanceof Anthropic.AuthenticationError) {
       console.error('receptionist: invalid ANTHROPIC_API_KEY');
-      return json({ error: 'offline' }, 503);
+      // Distinct from 'offline' (no key at all) so a rejected key is easy to diagnose; the UI shows the same message.
+      return json({ error: 'key_rejected' }, 503);
     }
     if (error instanceof Anthropic.APIError) console.error(`receptionist: API error ${error.status}`, error.message);
     else console.error('receptionist: unexpected error', error);
