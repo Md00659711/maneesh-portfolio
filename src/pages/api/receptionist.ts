@@ -36,10 +36,12 @@ function parseHistory(body: unknown): DemoTurn[] | null {
   return turns.at(-1)?.role === 'user' ? turns : null;
 }
 
-export const POST: APIRoute = async ({ request, clientAddress, url }) => {
-  // Only this site's pages may call the endpoint.
+export const POST: APIRoute = async ({ request, clientAddress }) => {
+  // Only this site's pages may call the endpoint. Compare with the Host the browser used: on Vercel the
+  // function's own URL is an internal deployment host, not the public domain.
   const origin = request.headers.get('origin');
-  if (origin && new URL(origin).host !== url.host) return json({ error: 'forbidden' }, 403);
+  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host');
+  if (origin && host && new URL(origin).host !== host) return json({ error: 'forbidden' }, 403);
 
   if (!process.env.ANTHROPIC_API_KEY) return json({ error: 'offline' }, 503);
 
