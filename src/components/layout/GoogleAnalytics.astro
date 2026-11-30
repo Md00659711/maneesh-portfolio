@@ -1,0 +1,70 @@
+---
+// Google Analytics 4, loaded only after the visitor accepts (UK GDPR / PECR and EU ePrivacy need opt-in for
+// analytics cookies). Until then nothing from Google is requested. Set PUBLIC_GA_ID (e.g. G-XXXXXXXXXX) in
+// .env and in Vercel → Settings → Environment Variables; without it this component renders nothing.
+//
+// Page views on client-side navigation are tracked by GA4's "page changes based on browser history events"
+// (Enhanced measurement, on by default). Bookings and email clicks are sent as events, so they can be marked as
+// key events (conversions) in GA4.
+const GA_ID = import.meta.env.PUBLIC_GA_ID;
+---
+
+{
+  GA_ID && (
+    <>
+      <script is:inline define:vars={{ GA_ID }}>
+        (function () {
+          if (window.__gaInit) return;
+          window.__gaInit = true;
+          var KEY = 'analytics-consent';
+          var get = function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+          var set = function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} };
+
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+
+          function load() {
+            if (window.__gaLoaded) return;
+            window.__gaLoaded = true;
+            gtag('js', new Date());
+            gtag('config', GA_ID);
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+            document.head.appendChild(s);
+          }
+
+          function banner() { return document.getElementById('consent'); }
+          function show() { var b = banner(); if (b) b.hidden = false; }
+          function hide() { var b = banner(); if (b) b.hidden = true; }
+
+          function choose(v) {
+            var was = get();
+            set(v);
+            hide();
+            if (v === 'granted') load();
+            // Withdrawing consent: reload so the already-loaded tag stops running.
+            else if (was === 'granted' && window.__gaLoaded) location.reload();
+          }
+
+          if (get() === 'granted') load();
+
+          document.addEventListener('click', function (e) {
+            var t = e.target.closest && e.target.closest('[data-consent], [data-consent-open], a');
+            if (!t) return;
+            if (t.dataset.consent) return choose(t.dataset.consent);
+            if (t.hasAttribute('data-consent-open')) { e.preventDefault(); return show(); }
+            // Conversion events (sent only if GA has loaded, i.e. after consent).
+            if (!window.__gaLoaded) return;
+            var href = t.getAttribute('href') || '';
+            if (href.indexOf('calendly.com') !== -1) gtag('event', 'book_call', { link_url: href, page_path: location.pathname });
+            else if (t.hasAttribute('data-mail')) gtag('event', 'contact_email', { subject: t.dataset.subject || '', page_path: location.pathname });
+            else if (href.indexOf('linkedin.com') !== -1) gtag('event', 'contact_linkedin', { page_path: location.pathname });
+          }, true);
+
+          document.addEventListener('astro:page-load', function () { if (!get()) show(); });
+        })();
+      </script>
+    </>
+  )
+}

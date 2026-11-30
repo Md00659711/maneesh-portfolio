@@ -29,7 +29,7 @@ Treat these as ballpark figures for 2026, not a price list. Your quotes may be h
 | Small agency | ~$75–$150 | Design plus development plus project management |
 | Large or enterprise agency | $150+ | Big redesigns, enterprise platforms |
 
-The biggest factor is where the developer lives, not how good they are. A senior developer in India and a senior developer in London can have the same skills and very different living costs. That is why I can charge $10 an hour while working on the same kind of enterprise WordPress code as agencies abroad.
+The biggest factor is where the developer lives, not how good they are. A senior developer in India and a senior developer in London can have the same skills and very different living costs. That is why my fixed-price quotes are often well below agency prices, for the same kind of enterprise WordPress code agencies abroad work on.
 
 Experience matters too. A developer with six years of production experience usually fixes a problem in a fraction of the time a beginner needs. A higher rate can still mean a lower bill.
 

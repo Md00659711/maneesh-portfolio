@@ -20,7 +20,7 @@ export async function siteSummary(site: URL | undefined): Promise<string> {
 - Current role: ${EXPERIENCE[0].role} at ${EXPERIENCE[0].company}
 - Available for: freelance WordPress projects, WordPress bug fixing and ongoing support
 - Clients: mainly businesses in ${FREELANCE.markets.map((m) => m.country).join(', ')}
-- Rate: $${FREELANCE.rate} USD per hour. Free: ${FREELANCE.offers.map((o) => o.title.toLowerCase()).join('; ')}
+- Pricing: ${FREELANCE.pricing}. Free: ${FREELANCE.offers.map((o) => o.title.toLowerCase()).join('; ')}
 - Free tool: [WordPress speed test](${url('/free-wordpress-speed-test/')})
 - Contact: ${url('/#contact')}
 - Hire page: ${url('/hire/')}

@@ -14,13 +14,13 @@ const pageUrl = new URL('/hire/', Astro.site).href;
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'Freelance WordPress development and support',
+  name: 'Freelance AI automation, full stack and WordPress development',
   url: pageUrl,
   serviceType: FREELANCE.services.map((s) => s.heading),
   areaServed: FREELANCE.markets.map((m) => ({ '@type': 'Country', name: m.country })),
   offers: {
     '@type': 'Offer',
-    priceSpecification: { '@type': 'UnitPriceSpecification', price: FREELANCE.rate, priceCurrency: 'USD', unitText: 'HOUR' },
+    description: `${FREELANCE.pricing}, based on a free written estimate.`,
   },
   provider: {
     '@type': 'Person',
@@ -32,7 +32,7 @@ const serviceSchema = {
   },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'WordPress services',
+    name: 'AI, full stack and WordPress services',
     itemListElement: FREELANCE.services.map((s) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: s.heading, description: s.detail },
@@ -57,8 +57,8 @@ const proof = [
 ---
 
 <BaseLayout
-  title={`Hire a Freelance Full Stack & WordPress Developer from $${FREELANCE.rate}/hour`}
-  description={`Hire a freelance full stack & WordPress developer for your US, UK, Australian or NZ business. WordPress, Laravel, React, Next.js, Angular, Astro and AI. $${FREELANCE.rate}/hour, free estimate.`}
+  title="Hire a Freelance AI Automation & Full Stack Developer (US, UK, Europe)"
+  description="Hire a freelance AI automation and full stack developer for your US, UK or European business: AI workflows, Laravel, React, Next.js and WordPress. Fixed prices, free estimate."
   jsonLd={[serviceSchema, faqSchema]}
 >
   <section class="section page">
@@ -67,14 +67,15 @@ const proof = [
 
       <header class="hero" data-reveal>
         <p class="hero__status mono"><span class="live-dot"></span> Available for freelance projects</p>
-        <h1 class="hero__title">Hire a freelance <span>full stack &amp; WordPress developer</span></h1>
+        <h1 class="hero__title">Hire a freelance <span>AI &amp; full stack developer</span></h1>
         <p class="hero__lead">
-          I'm {PROFILE.firstName}, a full stack and AI developer with 6+ years of experience and {FREELANCE.delivered}+ websites
-          delivered for businesses in the US, UK, Australia and New Zealand. WordPress and WooCommerce, Laravel and PHP apps,
-          React, Next.js, Angular and Astro front ends, and AI features, from one developer who owns the work end to end.
+          I'm {PROFILE.firstName}, an AI automation and full stack developer with 6+ years of experience and {FREELANCE.delivered}+
+          projects delivered for businesses in the US, UK, Europe and New Zealand. I automate the repetitive work that slows your
+          team down, and build the web apps and sites around it: Laravel and PHP, React, Next.js and Astro, WordPress and
+          WooCommerce, from one developer who owns the work end to end.
         </p>
         <ul class="hero__chips mono" aria-label="At a glance">
-          <li class="hero__price"><strong>${FREELANCE.rate}</strong>/hour (USD)</li>
+          <li class="hero__price"><strong>Fixed-price</strong> quotes</li>
           <li>✓ Free consultation</li>
           <li>✓ Free estimate</li>
           <li>✓ 7 days free support</li>
@@ -84,7 +85,8 @@ const proof = [
         </ul>
         <div class="hero__cta">
           <a href={PROFILE.links.booking} target="_blank" rel="noopener" class="btn btn--primary" data-magnetic>📅 Book a free 30-min call</a>
-          <a {...mailLink('Freelance WordPress project')} class="btn" data-magnetic>Start a project →</a>
+          <a {...mailLink('Freelance project')} class="btn" data-magnetic>Start a project →</a>
+          <a href="/ai-automation-for-clinics/" class="btn" data-magnetic>🩺 AI for clinics</a>
           <a href="/free-wordpress-speed-test/" class="btn" data-magnetic>⚡ Free speed test</a>
           <a {...mailLink('WordPress bug fix')} class="btn" data-magnetic>🐞 Fix a bug</a>
         </div>
@@ -94,17 +96,17 @@ const proof = [
 
       <section class="part" id="pricing" aria-labelledby="pricing-title">
         <p class="part__eyebrow mono">// pricing</p>
-        <h2 class="part__title" id="pricing-title">Simple pricing: ${FREELANCE.rate}/hour, with free extras</h2>
+        <h2 class="part__title" id="pricing-title">Simple pricing: a fixed price, with free extras</h2>
         <p class="part__lead">
-          Senior-level WordPress work at a rate that fits small businesses and agencies in the US, UK, Australia and New
-          Zealand. Hourly for fixes and support, a fixed quote for bigger projects. No retainers, no lock-in.
+          Senior-level engineering for small businesses, clinics and agencies in the US, UK and Europe. Every job, from one
+          bug fix to a full AI automation, gets a fixed price agreed in writing before work starts. No surprises, no lock-in.
         </p>
         <div class="pricing" data-reveal>
           <div class="price">
-            <p class="price__tag mono">Hourly rate</p>
-            <p class="price__value">${FREELANCE.rate}<span>/hour</span></p>
-            <p class="price__note">USD · billed for actual time · bug fixes, changes and support</p>
-            <a {...mailLink(`WordPress work at $${FREELANCE.rate}/hour`)} class="btn btn--primary" data-magnetic>Hire me →</a>
+            <p class="price__tag mono">How pricing works</p>
+            <p class="price__value">Fixed<span> price</span></p>
+            <p class="price__note">{FREELANCE.pricing} · USD, GBP or EUR · monthly plans for ongoing support</p>
+            <a {...mailLink('Request a fixed-price quote')} class="btn btn--primary" data-magnetic>Get a quote →</a>
           </div>
           <ul class="offers">
             {
@@ -238,9 +240,9 @@ const proof = [
 
       <section class="final" id="start" data-reveal aria-labelledby="start-title">
         <p class="final__status mono"><span class="live-dot"></span> Taking new projects now</p>
-        <h2 class="final__title" id="start-title">Have a WordPress project or a bug to fix?</h2>
+        <h2 class="final__title" id="start-title">Have a process to automate, a project, or a bug to fix?</h2>
         <p class="final__lead">
-          Tell me what you need. You'll get a reply within a day and a free written estimate before any work starts. ${FREELANCE.rate}/hour, 7 days of free support included.
+          Tell me what you need. You'll get a reply within a day and a free written estimate before any work starts. Fixed price, 7 days of free support included.
         </p>
         <div class="final__cta">
           <a {...mailLink('Freelance WordPress project')} class="btn btn--primary" data-magnetic>Hire me →</a>

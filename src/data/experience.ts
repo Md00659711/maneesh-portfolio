@@ -86,6 +86,6 @@ export const EXPERIENCE: Job[] = [
 export const EDUCATION = [
   { title: 'Diploma in Information Technology', org: 'Uttarakhand Board of Technical Education', period: '2016 – 2019', note: "Dean's List / Honors" },
   { title: 'Bachelor of Arts (BA)', org: 'Kumaun University', period: '2015 – 2018', note: '' },
-  { title: 'AI / Generative AI Certification', org: 'Namaste AI (NamasteDev)', period: 'In progress', note: '' },
+  { title: 'Namaste AI: Generative AI, RAG, AI Agents & MCP', org: 'NamasteDev (Akshay Saini)', period: '2026 · In progress', note: 'Hands-on: LLM apps, RAG, agents & MCP' },
   { title: 'PHP Training', org: 'One-month intensive program', period: '', note: '' },
 ];

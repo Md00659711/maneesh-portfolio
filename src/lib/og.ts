@@ -12,9 +12,9 @@ export async function getOgPages(): Promise<OgPage[]> {
   const projects = await getCollection('projects');
   const posts = await getPosts();
   return [
-    { slug: 'home', eyebrow: `${PROFILE.role} · ${PROFILE.speciality}`, title: PROFILE.name, subtitle: SITE.description, tags: ['WordPress', 'Laravel', 'React', 'Next.js', 'AI'] },
+    { slug: 'home', eyebrow: `${PROFILE.role} · ${PROFILE.speciality}`, title: PROFILE.name, subtitle: SITE.description, tags: ['AI automation', 'Clinics', 'Laravel', 'React', 'WordPress'] },
     { slug: 'projects', eyebrow: 'Projects', title: 'Projects & case studies', subtitle: 'WordPress, WooCommerce and Gutenberg platforms I have built.', tags: [] },
-    { slug: 'hire', eyebrow: `Freelance · $${FREELANCE.rate}/hour`, title: 'Hire a full stack & WordPress developer', subtitle: `${FREELANCE.delivered}+ websites delivered for US, UK, AU and NZ businesses. Free estimate and 7 days free support.`, tags: ['WordPress', 'WooCommerce', 'Gutenberg', 'Support'] },
+    { slug: 'hire', eyebrow: 'Freelance · fixed-price quotes', title: 'Hire an AI & full stack developer', subtitle: `${FREELANCE.delivered}+ projects delivered for US, UK and European businesses. Free estimate and 7 days free support.`, tags: ['AI automation', 'Laravel', 'React', 'WordPress'] },
     { slug: CLINICS.slug, eyebrow: 'AI for clinics · US · UK · Europe', title: 'AI automation for clinics', subtitle: 'A 24/7 AI receptionist, booking, no-show reminders and patient intake for dental, physio and private clinics.', tags: ['AI receptionist', 'GDPR', 'HIPAA-aware', 'Free audit'] },
     { slug: 'free-wordpress-speed-test', eyebrow: 'Free tool', title: 'Free WordPress speed test', subtitle: 'Check Core Web Vitals and see what slows your WordPress site down, in plain English.', tags: ['Core Web Vitals', 'PageSpeed', 'WordPress'] },
     { slug: 'cv', eyebrow: 'CV / Résumé', title: PROFILE.name, subtitle: `${PROFILE.role} · ${PROFILE.speciality} · 6+ years · ${PROFILE.location}`, tags: ['Download PDF'] },

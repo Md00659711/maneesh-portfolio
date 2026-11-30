@@ -28,7 +28,14 @@ const personSchema = {
   url: Astro.site?.href,
   address: { '@type': 'PostalAddress', addressLocality: 'Noida', addressRegion: 'Uttar Pradesh', addressCountry: 'IN' },
   worksFor: { '@type': 'Organization', name: EXPERIENCE[0].company },
-  knowsAbout: [...FREELANCE.services.map((s) => s.heading), ...SKILL_GROUPS.flatMap((g) => g.items)].slice(0, 35),
+  // AI skills go first so the 35-item cap never cuts them off.
+  knowsAbout: [
+    ...new Set([
+      ...FREELANCE.services.map((s) => s.heading),
+      ...(SKILL_GROUPS.find((g) => g.slug === 'ai')?.items ?? []),
+      ...SKILL_GROUPS.flatMap((g) => g.items),
+    ]),
+  ].slice(0, 35),
   homeLocation: { '@type': 'Place', name: `${PROFILE.roots}, India` },
   knowsLanguage: ['English', 'Hindi', 'Kumaoni'],
   sameAs: [PROFILE.links.linkedin, PROFILE.links.github, PROFILE.links.wporg],

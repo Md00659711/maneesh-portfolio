@@ -41,7 +41,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     slug: 'ai',
     name: 'AI Development',
     description: 'AI features in products, and AI-assisted engineering with human review.',
-    items: ['LLM API Integration', 'AI Chatbots & Assistants', 'Prompt Engineering', 'Generative AI', 'AI Pair Programming', 'AI Code Review'],
+    items: ['LLM API Integration', 'AI Chatbots & Assistants', 'RAG (Retrieval-Augmented Generation)', 'AI Agents', 'MCP (Model Context Protocol)', 'Prompt Engineering', 'Generative AI', 'AI Pair Programming', 'AI Code Review'],
   },
   {
     slug: 'quality',

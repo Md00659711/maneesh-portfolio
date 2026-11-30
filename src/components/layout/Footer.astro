@@ -9,7 +9,7 @@ const year = new Date().getFullYear();
     <p class="mono footer__code">
       <span class="c-fn">wp_footer</span>(); <span class="c-comment">// © {year} {PROFILE.name}</span>
     </p>
-    <p class="footer__aka">Also known as {PROFILE.alternateNames.slice(0, 3).join(', ')}. Freelance full stack, AI and WordPress developer.</p>
+    <p class="footer__aka">Also known as {PROFILE.alternateNames.slice(0, 3).join(', ')}. Freelance AI automation and full stack developer.</p>
     <ul class="footer__links">
       <li><a href="/hire/">Hire me</a></li>
       <li><a href="/ai-automation-for-clinics/">AI for clinics</a></li>
@@ -19,6 +19,7 @@ const year = new Date().getFullYear();
       <li><a href={PROFILE.links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
       <li><a href={PROFILE.links.github} target="_blank" rel="noopener">GitHub</a></li>
       <li><a href={PROFILE.links.wporg} target="_blank" rel="noopener">WordPress.org</a></li>
+      {import.meta.env.PUBLIC_GA_ID && <li><a href="#consent" data-consent-open>Cookie settings</a></li>}
     </ul>
     <p class="mono footer__built">
       Built with Astro · Press <kbd>/</kbd> to jump anywhere · Press <kbd>`</kbd> or

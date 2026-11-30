@@ -96,4 +96,4 @@ If the worst does happen, here is [what to do when a WordPress site is hacked](/
 
 ## Do it yourself, or hand it off?
 
-For a small site, this checklist takes a couple of hours a month once you get used to it. If you would rather spend that time on your business, or the site is too important to risk, I offer ongoing WordPress support at $10 an hour, billed only for actual time. Book a free call and we can work out what your site really needs.
+For a small site, this checklist takes a couple of hours a month once you get used to it. If you would rather spend that time on your business, or the site is too important to risk, I offer ongoing WordPress support as a small fixed monthly plan. Book a free call and we can work out what your site really needs.

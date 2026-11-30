@@ -22,7 +22,7 @@ const faq = [
   },
   {
     q: 'Can you fix the problems this test finds?',
-    a: `Yes. Speed optimisation is one of my main services. Send me the results and I will reply with a free written estimate. I charge $${FREELANCE.rate}/hour and include 7 days of free support after the fix.`,
+    a: `Yes. Speed optimisation is one of my main services. Send me the results and I will reply with a free written estimate. The fix is a fixed price agreed before I start, with 7 days of free support after it.`,
   },
 ];
 
@@ -99,7 +99,7 @@ const schema = [
             <p class="fix__eyebrow mono"><span class="live-dot"></span> Available to fix this</p>
             <h2 class="fix__title">Want these problems fixed?</h2>
             <p class="fix__text">
-              Send me this report and I'll reply with a free written estimate. ${FREELANCE.rate}/hour, with 7 days of free
+              Send me this report and I'll reply with a free, fixed-price estimate, with 7 days of free
               support after the fix.
             </p>
           </div>
@@ -610,7 +610,7 @@ const schema = [
 
       const body = [`Hi ${PROFILE.firstName},`, '', `I ran your free speed test on ${target} (${strategy}):`, ...summary.map((s) => `- ${s}`), '', ...(issues.length ? ['Top issues:', ...issues.map((a) => `- ${a.title}`), ''] : []), 'Could you send me an estimate to fix this?'].join('\n');
       const cta = document.querySelector<HTMLAnchorElement>('[data-r-cta]')!;
-      cta.dataset.subject = `Speed fix for ${new URL(target).hostname} ($${FREELANCE.rate}/h)`;
+      cta.dataset.subject = `Speed fix for ${new URL(target).hostname}`;
       cta.dataset.body = body;
 
       report.hidden = false;

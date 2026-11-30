@@ -3,7 +3,7 @@ export const PROFILE = {
   firstName: 'Maneesh',
   // Other spellings people search for. Used in structured data, the footer and llms.txt.
   alternateNames: ['Manish Dhanik', 'Maneesh Dhanik', 'Manish Singh Dhanik', 'Manish', 'Maneesh', 'Dhanik'],
-  role: 'Full Stack & AI Developer',
+  role: 'AI Automation & Full Stack Developer',
   speciality: 'WordPress Expert',
   tagline: 'PHP · Laravel · WordPress · React · Next.js · Angular · Astro · AI',
   location: 'Noida, Uttar Pradesh, India',
@@ -17,9 +17,9 @@ export const PROFILE = {
     booking: 'https://calendly.com/manishdhanik786/30min',
   },
   summary: [
-    'I am Maneesh Singh Dhanik, a full stack and AI developer based in Noida, India. I build web apps with PHP, Laravel and CodeIgniter, front ends with React, Next.js, Angular and Astro, and AI features on top. WordPress is my deepest speciality, and I build it the way engineers build software: Bedrock and Composer for structure, custom plugins instead of plugin soup, Gutenberg blocks written in React, and caching that holds up when traffic spikes.',
+    'I am Maneesh Singh Dhanik, an AI automation and full stack developer based in Noida, India. I help clinics and growing businesses in the US, UK and Europe take repetitive work off their team with AI: receptionists that answer every call and chat, automated booking and follow-ups, and tools that connect the systems they already use. I build web apps with PHP, Laravel and CodeIgniter, front ends with React, Next.js, Angular and Astro, and AI features on top. WordPress is my deepest speciality, and I build it the way engineers build software: Bedrock and Composer for structure, custom plugins instead of plugin soup, Gutenberg blocks written in React, and caching that holds up when traffic spikes.',
     'Over 6+ years I have shipped custom plugins, WordPress VIP enterprise projects, deep WooCommerce and payment-gateway work, multilingual WPML networks and API integrations, including codebases larger than 50GB. I take ownership end to end: requirements, estimates, code review, CI/CD and production.',
-    'AI is both something I build and how I work: I add AI features such as LLM-powered assistants, content tools and smart search to web apps, and I use AI daily to explore ideas, scaffold code and review changes faster. Every line is still read and owned by me before it ships. I am also deepening my Generative AI skills through the Namaste AI program.',
+    'AI is both something I build and how I work: I add AI features such as LLM-powered assistants, content tools and smart search to web apps, and I use AI daily to explore ideas, scaffold code and review changes faster. Every line is still read and owned by me before it ships. I am also deepening my Generative AI skills through Namaste AI by Akshay Saini (NamasteDev), a hands-on program covering LLM fundamentals, prompting, RAG, AI agents and MCP, and applying each part straight to client work.',
   ],
 };
 
@@ -73,6 +73,9 @@ export const INTERESTS = [
 
 // The "hook" lines typed out in the hero. Feel free to add your own.
 export const HOOKS = [
+  "add_action( 'missed_call', 'ai_receptionist_answers' );",
+  "add_filter( 'no_shows', 'send_smart_reminders' );",
+  "add_action( 'new_lead', 'reply_within_a_minute' );",
   "add_action( 'init', 'build_fast_websites' );",
   "add_filter( 'the_content', 'make_it_multilingual' );",
   "register_block_type( 'maneesh/react-blocks' );",
@@ -130,17 +133,19 @@ export const MINDSET = [
 // `heading` and `detail` are the search-friendly versions used on /hire/; `title` and `text` are the short card versions.
 export const FREELANCE = {
   delivered: 100,
-  rate: 10, // USD per hour
+  // No hourly rate is published: work is quoted as a fixed price, agreed in writing before it starts.
+  pricing: 'Fixed price, agreed in writing before any work starts',
   // The markets the freelance pages are written for. `code` matches TEAMS.
   markets: [
     { country: 'United States', code: 'US', flag: '🇺🇸' },
     { country: 'United Kingdom', code: 'UK', flag: '🇬🇧' },
+    { country: 'Europe', code: 'EU', flag: '🇪🇺' },
     { country: 'Australia', code: 'AU', flag: '🇦🇺' },
     { country: 'New Zealand', code: 'NZ', flag: '🇳🇿' },
   ],
   // Free extras, chosen from what the top-ranking agencies and freelancers offer.
   offers: [
-    { icon: '💬', title: 'Free consultation', text: 'Tell me about your WordPress project or problem and get honest advice on the best way to solve it. No obligation.' },
+    { icon: '💬', title: 'Free consultation', text: 'Tell me about your project, or the process that eats your team\'s time, and get honest advice on the best way to solve it. No obligation.' },
     { icon: '⚡', title: 'Free speed & health check', text: 'Run the free WordPress speed test, or send me your link and I will review the site and list what to fix.' },
     { icon: '📝', title: 'Free written estimate', text: 'A clear scope, price and timeline before any work starts. No call needed, no obligation.' },
     { icon: '🛟', title: '7 days of free support', text: 'After every fix or launch, I fix anything related that comes up in the next 7 days at no cost.' },
@@ -150,9 +155,54 @@ export const FREELANCE = {
     { icon: '🔁', title: 'Clients come back', text: 'Most clients return with their next project, and many have given me several. Repeat work is how most of my projects start.' },
     { icon: '🎨', title: 'Work clients are proud of', text: 'Clients regularly tell me they love the design and how the site works. That is the standard I hold every project to.' },
     { icon: '🧭', title: 'Easy to manage', text: 'I build sites your team can update on their own, and I keep you posted in writing, so working with me is simple.' },
-    { icon: '🤝', title: 'Trusted long term', text: 'Clients in the US, UK and New Zealand trust me with live sites, logins and launches, and keep working with me.' },
+    { icon: '🤝', title: 'Trusted long term', text: 'Clients in the US, UK, Europe and New Zealand trust me with live sites, logins and launches, and keep working with me.' },
   ],
   services: [
+    {
+      icon: '🤖',
+      title: 'AI process automation',
+      heading: 'AI workflow automation and integration for businesses',
+      slug: 'ai-integration',
+      text: 'Hand repetitive work to AI: answering enquiries, booking, follow-ups, data entry and reports, connected to the tools you already use.',
+      detail:
+        'I find the repetitive work slowing your team down, then automate it with AI: enquiries answered in seconds, appointments booked and reminded, leads followed up, documents summarised and data moved between your CRM, inbox, calendar and spreadsheets. Built as a custom solution you own, not another per-seat subscription, with sensible limits on cost, privacy (GDPR-aware) and accuracy, and a person always in the loop where it matters.',
+    },
+    {
+      icon: '💬',
+      title: 'AI chatbot for WordPress',
+      heading: 'AI chatbot for WordPress and WooCommerce',
+      slug: 'wordpress-ai-chatbot',
+      text: 'A chat assistant on your site that answers from your own pages, products and FAQs, and hands over to you when it should.',
+      detail:
+        'An AI chat assistant for your WordPress or WooCommerce site that answers visitors from your own pages, products and FAQs instead of guessing. Built as a small custom plugin: your API key stays on the server, questions are rate-limited to control cost, and anything it cannot answer is passed to your contact form or inbox.',
+    },
+    {
+      icon: '🔎',
+      title: 'AI search visibility (GEO)',
+      heading: 'AI search optimisation (GEO) for ChatGPT, Gemini and AI Overviews',
+      slug: 'ai-search-geo',
+      text: 'Make your site easy for ChatGPT, Gemini, Perplexity and Google AI Overviews to read, understand and cite.',
+      detail:
+        'Generative engine optimisation (GEO) for WordPress and Astro sites: structured data (schema), clear answer-first content, FAQ markup, an llms.txt summary, clean sitemaps and crawler access for AI search bots, so ChatGPT, Gemini, Perplexity and Google AI Overviews can read and cite your site. This site is set up the same way. No one can guarantee a citation, but these are the foundations AI search relies on.',
+    },
+    {
+      icon: '🛠️',
+      title: 'Laravel & PHP apps',
+      heading: 'Laravel and CodeIgniter web app development',
+      slug: 'laravel-apps',
+      text: 'Custom web apps, dashboards and APIs in Laravel, CodeIgniter or plain PHP, built to grow with your business.',
+      detail:
+        'Custom web applications in Laravel, CodeIgniter and modern PHP: admin dashboards, customer portals, booking and order systems, REST APIs and integrations with your CRM, payments or ERP. Clean architecture, tests where they matter, and deployments you can repeat.',
+    },
+    {
+      icon: '⚛️',
+      title: 'React, Next.js & Angular',
+      heading: 'React, Next.js and Angular front-end development',
+      slug: 'frontend-apps',
+      text: 'Fast, modern front ends and single-page apps, including headless WordPress with Next.js.',
+      detail:
+        'Front ends and single-page apps in React, Next.js and Angular: interactive dashboards, customer portals and marketing sites, plus headless WordPress with a Next.js front end. Component-based, accessible and built for Core Web Vitals.',
+    },
     {
       icon: '🎨',
       title: 'Theme development',
@@ -199,24 +249,6 @@ export const FREELANCE = {
         'A slow WordPress site loses visitors and Google rankings. I audit Core Web Vitals (LCP, INP, CLS), slow database queries, caching, images and heavy scripts, fix the real bottleneck, and show you the before and after numbers.',
     },
     {
-      icon: '🛠️',
-      title: 'Laravel & PHP apps',
-      heading: 'Laravel and CodeIgniter web app development',
-      slug: 'laravel-apps',
-      text: 'Custom web apps, dashboards and APIs in Laravel, CodeIgniter or plain PHP, built to grow with your business.',
-      detail:
-        'Custom web applications in Laravel, CodeIgniter and modern PHP: admin dashboards, customer portals, booking and order systems, REST APIs and integrations with your CRM, payments or ERP. Clean architecture, tests where they matter, and deployments you can repeat.',
-    },
-    {
-      icon: '⚛️',
-      title: 'React, Next.js & Angular',
-      heading: 'React, Next.js and Angular front-end development',
-      slug: 'frontend-apps',
-      text: 'Fast, modern front ends and single-page apps, including headless WordPress with Next.js.',
-      detail:
-        'Front ends and single-page apps in React, Next.js and Angular: interactive dashboards, customer portals and marketing sites, plus headless WordPress with a Next.js front end. Component-based, accessible and built for Core Web Vitals.',
-    },
-    {
       icon: '🚀',
       title: 'Astro sites',
       heading: 'Astro website development',
@@ -224,33 +256,6 @@ export const FREELANCE = {
       text: 'Very fast static and content sites with Astro, like this portfolio: great scores, low hosting costs.',
       detail:
         'Fast marketing sites, portfolios, docs and blogs with Astro: static HTML by default, only the JavaScript you need, content in Markdown or a headless CMS, and hosting on Vercel or Netlify for almost nothing. This site is built with Astro.',
-    },
-    {
-      icon: '🤖',
-      title: 'AI features',
-      heading: 'AI integration and chatbot development',
-      slug: 'ai-integration',
-      text: 'Add AI to your site or app: chat assistants, content tools, smart search and automation using LLM APIs.',
-      detail:
-        'AI features for websites and web apps: chat assistants that answer from your own content, AI writing and summarising tools inside WordPress or Laravel admin panels, smart search and workflow automation using LLM APIs. Built with sensible limits on cost, privacy and accuracy.',
-    },
-    {
-      icon: '💬',
-      title: 'AI chatbot for WordPress',
-      heading: 'AI chatbot for WordPress and WooCommerce',
-      slug: 'wordpress-ai-chatbot',
-      text: 'A chat assistant on your site that answers from your own pages, products and FAQs, and hands over to you when it should.',
-      detail:
-        'An AI chat assistant for your WordPress or WooCommerce site that answers visitors from your own pages, products and FAQs instead of guessing. Built as a small custom plugin: your API key stays on the server, questions are rate-limited to control cost, and anything it cannot answer is passed to your contact form or inbox.',
-    },
-    {
-      icon: '🔎',
-      title: 'AI search visibility (GEO)',
-      heading: 'AI search optimisation (GEO) for ChatGPT, Gemini and AI Overviews',
-      slug: 'ai-search-geo',
-      text: 'Make your site easy for ChatGPT, Gemini, Perplexity and Google AI Overviews to read, understand and cite.',
-      detail:
-        'Generative engine optimisation (GEO) for WordPress and Astro sites: structured data (schema), clear answer-first content, FAQ markup, an llms.txt summary, clean sitemaps and crawler access for AI search bots, so ChatGPT, Gemini, Perplexity and Google AI Overviews can read and cite your site. This site is set up the same way. No one can guarantee a citation, but these are the foundations AI search relies on.',
     },
     {
       icon: '🌐',
@@ -320,6 +325,10 @@ export const FREELANCE = {
   // Common questions from freelance clients, shown as resolved support-forum threads.
   faq: [
     {
+      q: 'Can you automate my business processes with AI?',
+      a: 'Yes, that is my main focus. We start with a free call to map where your team loses time (calls, enquiries, booking, follow-ups, data entry), pick the one or two tasks worth automating first, and I build it as a fixed-price project connected to the tools you already use. Clinics are my main niche, but the same approach works for most service businesses.',
+    },
+    {
       q: 'Do you only work with WordPress?',
       a: 'No. WordPress is my deepest speciality, but I am a full stack developer: Laravel, CodeIgniter and PHP on the back end, React, Next.js, Angular and Astro on the front end, and AI features using LLM APIs. I recommend whichever fits your project, not whatever I happen to like.',
     },
@@ -353,15 +362,15 @@ export const FREELANCE = {
     },
     {
       q: 'How much do you charge?',
-      a: '$10 per hour (USD). Bug fixes and small changes are billed by the hour, and larger projects get a fixed price based on a free written estimate, so you know the cost before I start.',
+      a: 'Every job gets a fixed price, agreed in writing before work starts, based on a free estimate. That goes for a single bug fix, an AI automation or a full build, so you always know the cost up front. Ongoing support can be a small monthly plan.',
     },
     {
       q: 'Do you offer ongoing WordPress support and maintenance?',
       a: 'Yes. Updates, backups, security checks, small changes and fixes, so your site keeps running while you focus on your business.',
     },
     {
-      q: 'Do you work with clients in the US, UK, Australia and New Zealand?',
-      a: 'Yes, most of my clients are in the US, UK and New Zealand. From India (UTC+5:30) my working day overlaps with UK mornings, US East Coast mornings and Australian and NZ afternoons, and work often moves forward while you sleep.',
+      q: 'Do you work with clients in the US, UK and Europe?',
+      a: 'Yes, most of my clients are in the US, UK, Europe and New Zealand. From India (UTC+5:30) my working day overlaps with UK and European business hours and US East Coast mornings, and work often moves forward while you sleep. For UK and EU clients I build with GDPR in mind, including EU or UK hosting where needed.',
     },
     {
       q: 'Is anything free?',
