@@ -72,23 +72,23 @@ const chat = [
     <div class="container">
       <Breadcrumbs items={[{ label: 'Services', href: '/hire/' }, { label: 'AI automation for clinics', href: `/${CLINICS.slug}/` }]} />
 
-      <header class="hero">
-        <div class="hero__copy" data-reveal>
-          <p class="hero__status mono"><span class="live-dot"></span> For clinics in the US, UK &amp; Europe</p>
-          <h1 class="hero__title">AI automation <span>for clinics</span></h1>
-          <p class="hero__lead">
+      <header class="intro">
+        <div class="intro__copy" data-reveal>
+          <p class="intro__status mono"><span class="live-dot"></span> For clinics in the US, UK &amp; Europe</p>
+          <h1 class="intro__title">AI automation <span>for clinics</span></h1>
+          <p class="intro__lead">
             A 24/7 <strong>AI receptionist</strong>, online booking, no-show reminders and patient intake for dental, physio,
             aesthetic and private clinics in the US, UK and Europe. Designed, built and connected to your existing website and
             booking system by one full stack developer, so your front desk stops missing patients.
           </p>
-          <ul class="hero__chips mono" aria-label="At a glance">
-            <li class="hero__price"><strong>Free</strong> AI audit</li>
+          <ul class="intro__chips mono" aria-label="At a glance">
+            <li class="intro__price"><strong>Free</strong> AI audit</li>
             <li>✓ GDPR &amp; HIPAA-aware</li>
             <li>✓ No medical advice from AI</li>
             <li>✓ Live in 2–4 weeks</li>
-            <li class="hero__flags" aria-label="Clinics in the United States, United Kingdom and European Union">🇺🇸 🇬🇧 🇪🇺</li>
+            <li class="intro__flags" aria-label="Clinics in the United States, United Kingdom and European Union">🇺🇸 🇬🇧 🇪🇺</li>
           </ul>
-          <div class="hero__cta">
+          <div class="intro__cta">
             <a href={PROFILE.links.booking} target="_blank" rel="noopener" class="btn btn--primary" data-magnetic>📅 Book a free AI audit</a>
             <a {...mailLink('AI automation for my clinic')} class="btn" data-magnetic>Email me →</a>
             <a href="#process" class="btn" data-magnetic>See the process</a>
@@ -160,10 +160,10 @@ const chat = [
         </p>
         <ul class="cards">
           {CLINICS.services.map((s, i) => (
-            <li class="card" id={s.slug} data-reveal style={`--d:${i}`}>
-              <span class="card__icon" aria-hidden="true">{s.icon}</span>
-              <h3 class="card__title">{s.title}</h3>
-              <p class="card__text">{s.text}</p>
+            <li class="svc" id={s.slug} data-reveal style={`--d:${i}`}>
+              <span class="svc__icon" aria-hidden="true">{s.icon}</span>
+              <h3 class="svc__title">{s.title}</h3>
+              <p class="svc__text">{s.text}</p>
             </li>
           ))}
         </ul>
@@ -332,14 +332,14 @@ const chat = [
   }
 
   /* Hero */
-  .hero {
+  .intro {
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
     gap: clamp(32px, 5vw, 64px);
     align-items: center;
     margin-top: 24px;
   }
-  .hero__status {
+  .intro__status {
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -350,26 +350,26 @@ const chat = [
     font-size: 12.5px;
     color: var(--ok);
   }
-  .hero__title {
+  .intro__title {
     margin-top: 20px;
     font-size: clamp(42px, 7vw, 88px);
   }
-  .hero__title span {
+  .intro__title span {
     background: var(--grad-text);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
-  .hero__lead {
+  .intro__lead {
     margin-top: 22px;
     max-width: 640px;
     font-size: clamp(17px, 1.7vw, 20px);
     color: var(--text-muted);
   }
-  .hero__lead strong {
+  .intro__lead strong {
     color: var(--text);
   }
-  .hero__chips {
+  .intro__chips {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
@@ -378,7 +378,7 @@ const chat = [
     list-style: none;
     font-size: 13px;
   }
-  .hero__chips li {
+  .intro__chips li {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -388,19 +388,19 @@ const chat = [
     background: var(--bg-elev);
     color: var(--text-muted);
   }
-  .hero__price {
+  .intro__price {
     border-color: color-mix(in srgb, var(--accent) 50%, var(--line)) !important;
     background: var(--accent-soft) !important;
     color: var(--text) !important;
   }
-  .hero__price strong {
+  .intro__price strong {
     color: var(--accent);
   }
-  .hero__flags {
+  .intro__flags {
     font-size: 17px;
     letter-spacing: 2px;
   }
-  .hero__cta {
+  .intro__cta {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
@@ -625,7 +625,7 @@ const chat = [
     padding: 0;
     list-style: none;
   }
-  .card {
+  .svc {
     padding: 26px;
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
@@ -633,11 +633,11 @@ const chat = [
     scroll-margin-top: 110px;
     transition: border-color 0.25s, transform 0.25s var(--ease-out);
   }
-  .card:hover {
+  .svc:hover {
     border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
     transform: translateY(-3px);
   }
-  .card__icon {
+  .svc__icon {
     display: grid;
     place-items: center;
     width: 48px;
@@ -646,11 +646,11 @@ const chat = [
     background: var(--accent-soft);
     font-size: 24px;
   }
-  .card__title {
+  .svc__title {
     margin-top: 16px;
     font-size: 20px;
   }
-  .card__text {
+  .svc__text {
     margin-top: 8px;
     font-size: 15px;
     color: var(--text-muted);
@@ -1006,7 +1006,7 @@ const chat = [
   }
 
   @media (max-width: 960px) {
-    .hero {
+    .intro {
       grid-template-columns: 1fr;
     }
     .demo {

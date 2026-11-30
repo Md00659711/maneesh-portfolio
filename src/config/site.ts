@@ -13,13 +13,10 @@ export const SITE = {
 // Main navigation. `href` values starting with "/#" are sections on the home page;
 // real pages (like /projects/) work the same way, so adding a page is just adding a line here.
 export const NAV = [
-  // Client-facing pages first; the job-hunting pages (Experience, CV) stay, further along.
+  // Kept to five so it fits on one line. "Hire me" (header button) covers contact; Experience and CV live in the footer.
   { label: 'AI for Clinics', href: '/ai-automation-for-clinics/' },
   { label: 'Services', href: '/hire/' },
   { label: 'Projects', href: '/projects/' },
   { label: 'Blog', href: '/blog/' },
   { label: 'About', href: '/#about' },
-  { label: 'Experience', href: '/#experience' },
-  { label: 'CV', href: '/cv/' },
-  { label: 'Contact', href: '/#contact' },
 ];
