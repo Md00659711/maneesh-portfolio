@@ -6,6 +6,7 @@
 import { getCollection } from 'astro:content';
 import { PROFILE, TEAMS, INTERESTS, STATS } from '@/data/profile';
 import { EMAIL_CODE, LEAD_KEY_CODE } from '@/lib/mail';
+import { WHATSAPP_NUMBER, whatsappLink } from '@/lib/whatsapp';
 import { SKILL_GROUPS } from '@/data/skills';
 import { EXPERIENCE, EDUCATION } from '@/data/experience';
 
@@ -109,6 +110,9 @@ const chatData = {
   mailCode: EMAIL_CODE,
   booking: PROFILE.links.booking,
   name: PROFILE.firstName,
+  whatsapp: WHATSAPP_NUMBER,
+  // Words that mean "this is an emergency": the chat then offers WhatsApp straight away, with the problem prefilled.
+  urgentKeys: ['urgent', 'emergency', 'asap', 'now', 'hacked', 'hack', 'malware', 'virus', 'down', 'crashed', 'broken', 'critical', 'suspended', 'blacklisted', 'redirect', 'redirecting', 'spam', 'white', 'blank', '500', 'locked'],
 };
 ---
 
@@ -117,6 +121,10 @@ const chatData = {
     <button type="button" class="ask__teaser-text" data-ask-teaser-open>👋 Website problem or an AI idea? Tell me, and {PROFILE.firstName} will email you back.</button>
     <button type="button" class="ask__teaser-x" data-ask-teaser-close aria-label="Dismiss">×</button>
   </div>
+
+  <a href={whatsappLink(`Hi ${PROFILE.firstName}, I found your website and need help with: `)} target="_blank" rel="noopener" class="ask__wa" data-wa="floating" aria-label="WhatsApp Maneesh (urgent help)" title="WhatsApp me (urgent help)">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" /></svg>
+  </a>
 
   <button type="button" class="ask__fab" data-ask-toggle aria-expanded="false" aria-controls="ask-panel">
     <span class="ask__spark" aria-hidden="true">✦</span>
@@ -128,18 +136,18 @@ const chatData = {
       <span class="ask__avatar" aria-hidden="true">M/</span>
       <div>
         <p class="ask__name">Chat with {PROFILE.firstName}</p>
-        <p class="ask__sub mono"><span class="ask__dot"></span> replies by email · usually within a few hours</p>
+        <p class="ask__sub mono"><span class="ask__dot"></span> replies by email · urgent? <a href={whatsappLink(`Hi ${PROFILE.firstName}, urgent: `)} target="_blank" rel="noopener" data-wa="chat-header">WhatsApp</a></p>
       </div>
       <button type="button" class="ask__x" data-ask-toggle aria-label="Close">×</button>
     </header>
 
     <div class="ask__log" data-ask-log aria-live="polite">
-      <p class="msg msg--bot">Hi! 👋 Ask me anything about {PROFILE.firstName}'s work, or tell me what you need help with. He will email you back, usually within a few hours. Emergencies are answered 24/7.</p>
+      <p class="msg msg--bot">Hi! 👋 Ask me anything about {PROFILE.firstName}'s work, or tell me what you need help with. He will email you back, usually within a few hours. Emergencies are answered 24/7, also on WhatsApp.</p>
     </div>
 
     <div class="ask__chips" data-ask-chips>
       {chips.map((c) => (
-        <button type="button" class:list={['ask__chip', { 'ask__chip--hot': c.hot, 'ask__chip--lead': c.lead || c.book }]} data-lead={c.lead} data-book={c.book ? '' : undefined}>
+        <button type="button" class:list={['ask__chip', { 'ask__chip--hot': c.hot, 'ask__chip--lead': c.lead || c.book }]} data-lead={c.lead} data-book={c.book ? '' : undefined} data-urgent={c.hot ? '' : undefined}>
           {c.label}
         </button>
       ))}
@@ -164,6 +172,32 @@ const chatData = {
     flex-direction: column;
     align-items: flex-end;
     gap: 12px;
+  }
+  .ask__wa {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #25d366;
+    color: #fff;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s var(--ease-spring);
+  }
+  .ask__wa:hover {
+    transform: translateY(-3px) scale(1.05);
+  }
+  .ask__wa:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  /* While the chat is open, the WhatsApp link lives in the chat header instead. */
+  .ask:has(.ask__panel:not([hidden])) .ask__wa {
+    display: none;
+  }
+  .ask__sub a {
+    color: #25d366;
+    font-weight: 600;
   }
   .ask__fab {
     display: inline-flex;
@@ -456,6 +490,8 @@ const chatData = {
     mailCode: string;
     booking: string;
     name: string;
+    whatsapp: string;
+    urgentKeys: string[];
   };
   type Step = 'chat' | 'issue' | 'email' | 'site';
 
@@ -485,6 +521,7 @@ const chatData = {
     let step: Step = 'chat';
     let answered = 0;
     let offered = false;
+    let urgentFlow = false;
     const lead = { issue: '', email: '', site: '' };
 
     const toggle = (open = panel.hidden) => {
@@ -552,6 +589,22 @@ const chatData = {
     const bookingButton = (bubble: HTMLElement) =>
       button(bubble, '📅 Pick a call time', { href: data.booking, target: '_blank', rel: 'noopener', 'data-book': '' });
 
+    const waLink = (text: string) => `https://wa.me/${data.whatsapp}?text=${encodeURIComponent(text)}`;
+    const whatsappButton = (bubble: HTMLElement, text: string, place: string, label = '🟢 WhatsApp me now') =>
+      button(bubble, label, { href: waLink(text), target: '_blank', rel: 'noopener', 'data-wa': place });
+    const isUrgent = (q: string) => {
+      const words = q.toLowerCase();
+      return data.urgentKeys.some((k) => new RegExp(`\\b${k}\\b`).test(words));
+    };
+    let waOffered = false;
+    // Offered once per chat: an urgent visitor can skip the email wait and message directly, problem prefilled.
+    const offerWhatsapp = async (issue: string) => {
+      if (waOffered) return;
+      waOffered = true;
+      const b = await say(`If it's urgent, you can also message ${data.name} on WhatsApp right now. Your problem is already filled in.`);
+      whatsappButton(b, `Hi ${data.name}, urgent website help needed:\n${issue}`, 'chat-urgent');
+    };
+
     const setInput = (mode: 'text' | 'email' | 'url') => {
       // Plain text input with a keyboard hint: a strict type="url" would reject "skip" or "mysite.com".
       input.type = mode === 'email' ? 'email' : 'text';
@@ -583,6 +636,7 @@ const chatData = {
       if (issue) {
         lead.issue = issue;
         step = 'email';
+        if (isUrgent(issue)) await offerWhatsapp(issue);
         await say(`Thanks, ${data.name} can help with that. What's your email address, so he can reply?`);
         setInput('email');
       } else {
@@ -628,14 +682,17 @@ const chatData = {
           `Thanks! ${data.name} has your message and will email you at ${lead.email}, usually within a few hours (emergencies 24/7). Want to choose a call time now?`,
         );
         bookingButton(done);
+        whatsappButton(done, `Hi ${data.name}, I just sent you a message from your website chat (${lead.email}):\n${lead.issue}`, 'chat-sent', '🟢 Or WhatsApp now');
       } else {
         // No key, or the service failed: hand the visitor a prefilled email instead, so the lead is not lost.
         track('generate_lead', { method: 'chat_mailto' });
         const done = await say(`Almost done. Tap below to send it from your email app. Everything is already filled in.`);
         button(done, '✉️ Send my message', { href: '/#contact', 'data-mail': data.mailCode, 'data-subject': subject, 'data-body': body });
+        whatsappButton(done, `Hi ${data.name}, website help needed:\n${lead.issue}\n\nWebsite: ${lead.site || '-'}`, 'chat-fallback', '🟢 Send on WhatsApp');
         bookingButton(done);
       }
       lead.issue = lead.email = lead.site = '';
+      urgentFlow = false;
       step = 'chat';
       setInput('text');
     };
@@ -652,11 +709,15 @@ const chatData = {
           track('book_call_chat');
           return;
         }
-        if (chip?.dataset.lead) return void (await startLead(chip.dataset.lead));
+        if (chip?.dataset.lead) {
+          urgentFlow = chip.hasAttribute('data-urgent');
+          return void (await startLead(chip.dataset.lead));
+        }
 
         if (step === 'issue') {
           lead.issue = q.trim();
           step = 'email';
+          if (urgentFlow || isUrgent(lead.issue)) await offerWhatsapp(lead.issue);
           await say(`Got it. What's your email address, so ${data.name} can reply?`);
           setInput('email');
           return;
@@ -724,6 +785,8 @@ const chatData = {
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      // While the bot is still replying, keep the text in the box instead of silently dropping it.
+      if (busy) return;
       const q = input.value;
       input.value = '';
       handle(q);

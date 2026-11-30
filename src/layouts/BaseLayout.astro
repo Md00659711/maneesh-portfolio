@@ -85,9 +85,11 @@ const seo = Astro.props;
 
     <script>
       import { initMailLinks } from '@/lib/mail';
+      import { initWhatsappTracking } from '@/lib/whatsapp';
 
       // Email links are decoded on click, so the address never sits in the HTML.
       initMailLinks();
+      initWhatsappTracking();
 
       // Reveal-on-scroll for any element with [data-reveal]. Runs again after every page navigation.
       function initReveal() {
