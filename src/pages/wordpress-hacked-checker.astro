@@ -17,7 +17,7 @@ const faq = [
   },
   {
     q: 'What does this hacked site checker look for?',
-    a: 'It loads your page three ways: as a normal visitor, as Googlebot, and as a phone arriving from Google search, because many hacks only show to one of them. It looks for spam text, Japanese keyword spam, obfuscated JavaScript injections, hidden link blocks and unexpected redirects, and checks the Google Safe Browsing blacklist, your SSL certificate and your WordPress version.',
+    a: 'It loads your page three ways: as a normal visitor, as Googlebot, and as a phone arriving from Google search, because many hacks only show to one of them. It looks for spam text, Japanese keyword spam, obfuscated JavaScript injections, hidden link blocks and unexpected redirects, and checks your SSL certificate and your WordPress version.',
   },
   {
     q: 'My site passed. Does that mean it is clean?',
@@ -54,7 +54,7 @@ const schema = [
 
 <BaseLayout
   title="Is My WordPress Site Hacked? Free Hacked Site Checker"
-  description="Free WordPress hacked site checker: scan for spam redirects, Japanese keyword spam, injected malware scripts, hidden links and Google blacklisting in 20 seconds. No sign-up."
+  description="Free WordPress hacked site checker: scan for spam redirects, Japanese keyword spam, injected malware scripts, hidden links and Google cloaking in 20 seconds. No sign-up."
   jsonLd={schema}
 >
   <section class="section page">
@@ -65,7 +65,7 @@ const schema = [
         <p class="head__eyebrow mono">// free tool · no sign-up · read-only</p>
         <h1 class="head__title">Is my WordPress site <span>hacked?</span></h1>
         <p class="head__lead">
-          Check your site for spam redirects, hidden spam shown only to Google, injected scripts and blacklisting.
+          Check your site for spam redirects, hidden spam shown only to Google, injected scripts and redirects.
           It takes about 20 seconds and changes nothing on your site.
         </p>
       </header>
@@ -508,13 +508,12 @@ const schema = [
     title: string;
     wordpress: { isWp: boolean; version: string | null; latest?: string } | null;
     ssl: { ok: boolean; daysLeft: number | null } | null;
-    safeBrowsing: 'skipped' | 'clean' | string[];
     issues: Issue[];
     checks: string[];
   };
 
   const STEPS = ['Loading your site…', 'Loading it again as Googlebot…', 'Loading it as a phone coming from Google…', 'Looking for injected scripts and spam…', 'Checking the certificate and WordPress version…'];
-  const HACK_IDS = new Set(['spam', 'japanese-spam', 'cloaking', 'cloaking-redirect', 'mobile-redirect', 'blacklisted', 'obfuscated-js', 'hidden-links', 'redirect-away']);
+  const HACK_IDS = new Set(['spam', 'japanese-spam', 'cloaking', 'cloaking-redirect', 'mobile-redirect', 'obfuscated-js', 'hidden-links', 'redirect-away']);
   const SEV_LABEL = { critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low' };
 
   const el = (tag: string, cls?: string, text?: string) => {
@@ -602,7 +601,6 @@ const schema = [
       if (r.reachable && !ids.has('obfuscated-js') && !ids.has('hidden-links')) ok.push('No obfuscated scripts or hidden link blocks found.');
       if (r.reachable && !ids.has('cloaking') && !ids.has('cloaking-redirect')) ok.push('Googlebot sees the same page as visitors.');
       if (r.reachable && !ids.has('mobile-redirect') && !ids.has('redirect-away')) ok.push('No redirects to other sites (desktop, or phones from Google).');
-      if (r.safeBrowsing === 'clean') ok.push('Not on the Google Safe Browsing blacklist.');
       if (r.ssl?.ok && !ids.has('ssl-expiring')) ok.push(`Valid SSL certificate${r.ssl.daysLeft != null ? ` (${r.ssl.daysLeft} days left)` : ''}.`);
       if (r.wordpress?.isWp && r.wordpress.version && !ids.has('wp-outdated')) ok.push(`WordPress ${r.wordpress.version} is up to date.`);
       for (const t of ok) passed.append(el('li', '', t));

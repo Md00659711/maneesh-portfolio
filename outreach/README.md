@@ -14,13 +14,13 @@ that has one. **It never sends anything.** You read each draft, confirm the prob
 
 Site down or showing errors (critical error, database error, PHP errors, maintenance mode), hacks (spam text,
 Japanese keyword spam, obfuscated JavaScript, hidden links, spam shown only to Googlebot, phone visitors
-redirected away), Google blacklist, broken or expiring SSL, no HTTPS, outdated WordPress, old PHP, and mobile speed.
+redirected away), broken or expiring SSL, no HTTPS, outdated WordPress, old PHP, and mobile speed.
 
 ## Google API key (free, recommended)
 
-Without a key, the speed check and the Google blacklist check are skipped (Google's shared quota runs out quickly).
+Without a key, the speed check is often skipped (Google's shared quota runs out quickly). The key is free and needs no card.
 
-1. Google Cloud Console → create a project → enable **PageSpeed Insights API** and **Safe Browsing API**.
+1. Google Cloud Console → create a project → enable **PageSpeed Insights API** (free, 25,000 checks a day).
 2. Credentials → Create API key.
 3. Add `GOOGLE_API_KEY=...` to `.env` in the project root.
 
