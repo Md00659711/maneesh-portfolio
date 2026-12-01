@@ -4,7 +4,7 @@ export const SITE = {
   shortName: 'Maneesh',
   title: 'Maneesh Singh Dhanik (Manish Dhanik) — AI Automation & Full Stack Developer',
   description:
-    'AI automation & full stack developer for clinics and businesses in the US, UK and Europe: AI receptionists, workflow automation, web apps. Free AI audit.',
+    'AI automation & full stack developer for businesses of every kind in the US, UK and Europe: AI assistants, workflow automation, web apps. Free AI consultation and audit.',
   locale: 'en_GB',
   lang: 'en',
   twitterHandle: '',
@@ -14,7 +14,7 @@ export const SITE = {
 // real pages (like /projects/) work the same way, so adding a page is just adding a line here.
 export const NAV = [
   // Kept to five so it fits on one line. "Hire me" (header button) covers contact; Experience and CV live in the footer.
-  { label: 'AI for Clinics', href: '/ai-automation-for-clinics/' },
+  { label: 'AI for Business', href: '/ai-automation/' },
   { label: 'Services', href: '/hire/' },
   { label: 'Projects', href: '/projects/' },
   { label: 'Blog', href: '/blog/' },

@@ -17,7 +17,7 @@ export const PROFILE = {
     booking: 'https://calendly.com/manishdhanik786/30min',
   },
   summary: [
-    'I am Maneesh Singh Dhanik, an AI automation and full stack developer based in Noida, India. I help clinics and growing businesses in the US, UK and Europe take repetitive work off their team with AI: receptionists that answer every call and chat, automated booking and follow-ups, and tools that connect the systems they already use. I build web apps with PHP, Laravel and CodeIgniter, front ends with React, Next.js, Angular and Astro, and AI features on top. WordPress is my deepest speciality, and I build it the way engineers build software: Bedrock and Composer for structure, custom plugins instead of plugin soup, Gutenberg blocks written in React, and caching that holds up when traffic spikes.',
+    'I am Maneesh Singh Dhanik, an AI automation and full stack developer based in Noida, India. I help businesses of every kind in the US, UK and Europe take repetitive work off their team with AI, starting with a free AI consultation and audit: assistants that answer every call and chat, automated booking and follow-ups, and tools that connect the systems they already use. I build web apps with PHP, Laravel and CodeIgniter, front ends with React, Next.js, Angular and Astro, and AI features on top. WordPress is my deepest speciality, and I build it the way engineers build software: Bedrock and Composer for structure, custom plugins instead of plugin soup, Gutenberg blocks written in React, and caching that holds up when traffic spikes.',
     'Over 6+ years I have shipped custom plugins, WordPress VIP enterprise projects, deep WooCommerce and payment-gateway work, multilingual WPML networks and API integrations, including codebases larger than 50GB. I take ownership end to end: requirements, estimates, code review, CI/CD and production.',
     'AI is both something I build and how I work: I add AI features such as LLM-powered assistants, content tools and smart search to web apps, and I use AI daily to explore ideas, scaffold code and review changes faster. Every line is still read and owned by me before it ships. I am also deepening my Generative AI skills through Namaste AI by Akshay Saini (NamasteDev), a hands-on program covering LLM fundamentals, prompting, RAG, AI agents and MCP, and applying each part straight to client work.',
   ],
@@ -326,7 +326,7 @@ export const FREELANCE = {
   faq: [
     {
       q: 'Can you automate my business processes with AI?',
-      a: 'Yes, that is my main focus. We start with a free call to map where your team loses time (calls, enquiries, booking, follow-ups, data entry), pick the one or two tasks worth automating first, and I build it as a fixed-price project connected to the tools you already use. Clinics are my main niche, but the same approach works for most service businesses.',
+      a: 'Yes, that is my main focus. We start with a free call to map where your team loses time (calls, enquiries, booking, follow-ups, data entry), pick the one or two tasks worth automating first, and I build it as a fixed-price project connected to the tools you already use. It works for almost any business: clinics, real estate, e-commerce, trades, agencies, professional services and more.',
     },
     {
       q: 'Do you only work with WordPress?',
