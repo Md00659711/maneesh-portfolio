@@ -1,7 +1,7 @@
 ---
 title: "How to Migrate Shopify to WooCommerce Without Losing Sales or SEO"
 description: "How to migrate Shopify to WooCommerce: what moves and what does not, mapping variants, 301 redirects for Shopify URLs, payments, launch and DNS."
-date: 2026-12-01
+date: 2026-12-04
 category: WooCommerce
 tags: [migrate shopify to woocommerce, shopify to woocommerce migration, woocommerce migration, 301 redirects, ecommerce seo, woocommerce]
 faq:

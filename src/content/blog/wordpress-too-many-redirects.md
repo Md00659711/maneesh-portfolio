@@ -1,7 +1,7 @@
 ---
 title: "WordPress Too Many Redirects: How to Fix ERR_TOO_MANY_REDIRECTS"
 description: "WordPress too many redirects error? Fix ERR_TOO_MANY_REDIRECTS step by step: cookies, cache, Site URL, Cloudflare SSL, .htaccess, plugins and wp-admin loops."
-date: 2026-12-01
+date: 2026-12-03
 category: Troubleshooting
 tags: [too many redirects, err_too_many_redirects, redirect loop, wordpress errors, cloudflare ssl, htaccess, wp-config]
 faq:

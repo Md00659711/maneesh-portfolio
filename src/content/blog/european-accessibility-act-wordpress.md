@@ -1,7 +1,7 @@
 ---
 title: "European Accessibility Act WordPress Guide: What Your Site Needs"
 description: "A European Accessibility Act WordPress guide: who is covered, what WCAG 2.1 AA means in practice, and how to run a WordPress accessibility audit."
-date: 2026-12-01
+date: 2026-12-08
 category: Development
 tags: [european accessibility act, eaa compliance, wordpress accessibility, wcag, accessibility audit]
 faq:

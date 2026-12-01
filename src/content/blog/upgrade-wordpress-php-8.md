@@ -1,7 +1,7 @@
 ---
 title: "How to Upgrade WordPress to PHP 8 Safely (Step by Step)"
 description: "How to upgrade WordPress to PHP 8 safely: check your version, back up, test on staging, scan for incompatible code, fix common errors and roll back if needed."
-date: 2026-12-01
+date: 2026-12-06
 category: Troubleshooting
 tags: [php 8, update php version wordpress, php upgrade, staging, wordpress maintenance, php]
 faq:

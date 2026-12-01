@@ -1,7 +1,7 @@
 ---
 title: "WordPress Pages 404 but Homepage Works: How to Fix It"
 description: "WordPress pages 404 but homepage works? Fix permalinks not working: flush rewrite rules, restore .htaccess, enable mod_rewrite or fix Nginx try_files."
-date: 2026-12-01
+date: 2026-12-07
 category: Troubleshooting
 tags: [wordpress pages 404 but homepage works, wordpress permalinks not working, wordpress 404 after migration, htaccess, nginx, rewrite rules]
 faq:

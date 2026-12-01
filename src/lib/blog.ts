@@ -3,9 +3,14 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'blog'>;
 
-// Newest first. Drafts are hidden from the live site but still show in `npm run dev`.
+// A post is live once its `date` has arrived (UTC). Give a post a future date and it is left out of
+// every page, the RSS feed, the sitemap and search until then; the daily rebuild in
+// .github/workflows/daily-publish.yml publishes it on the morning of that date.
+export const isPublished = (p: Post, now = new Date()) => !p.data.draft && p.data.date.valueOf() <= now.valueOf();
+
+// Newest first. Drafts and scheduled posts are hidden from the live site but still show in `npm run dev`.
 export async function getPosts(): Promise<Post[]> {
-  const posts = await getCollection('blog', (p) => import.meta.env.DEV || !p.data.draft);
+  const posts = await getCollection('blog', (p) => import.meta.env.DEV || isPublished(p));
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 

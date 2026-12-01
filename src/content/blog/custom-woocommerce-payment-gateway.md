@@ -1,7 +1,7 @@
 ---
 title: "Custom WooCommerce Payment Gateway: How to Build One That Works"
 description: "When you need a custom WooCommerce payment gateway, how one works (process_payment, webhooks, refunds), and how to support block checkout, HPOS and PCI rules."
-date: 2026-12-01
+date: 2026-12-05
 category: WooCommerce
 tags: [custom woocommerce payment gateway, woocommerce payment gateway integration, woocommerce development, checkout blocks, webhooks, payments]
 faq:

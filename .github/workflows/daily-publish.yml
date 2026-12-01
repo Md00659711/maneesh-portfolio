@@ -1,0 +1,27 @@
+# Publishes scheduled blog posts. A post whose `date` is in the future is left out of the build
+# (see isPublished in src/lib/blog.ts), so rebuilding the site each morning makes that day's post go live.
+#
+# Setup (once):
+#   1. Vercel → Project → Settings → Git → Deploy Hooks: create a hook for the `master` branch.
+#   2. GitHub → repo → Settings → Secrets and variables → Actions: add it as VERCEL_DEPLOY_HOOK.
+name: Daily publish
+
+on:
+  schedule:
+    # 00:30 UTC = 06:00 in India. GitHub may start scheduled runs a little late at busy times.
+    - cron: '30 0 * * *'
+  workflow_dispatch: # "Run workflow" button, to publish without waiting
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger a Vercel production build
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::The VERCEL_DEPLOY_HOOK secret is missing. See the setup notes at the top of this file."
+            exit 1
+          fi
+          curl -fsS -X POST "$HOOK"

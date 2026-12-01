@@ -1,7 +1,7 @@
 ---
 title: "WordPress Multisite vs Multiple Installs: Which Should You Use?"
 description: "WordPress Multisite vs multiple installs compared: shared code and updates vs isolation, plugins, backups, hosting, multilingual sites and when to switch."
-date: 2026-12-01
+date: 2026-12-14
 category: Development
 tags: [wordpress multisite, multisite vs separate sites, wordpress network, multiple wordpress sites, multilingual wordpress]
 faq:
