@@ -1,6 +1,6 @@
 ---
 title: "WooCommerce Subscription Renewal Failed? How to Find the Cause and Fix It"
-description: "WooCommerce subscription renewal failed? Read order notes and scheduled actions, then fix declined cards, missing tokens, WP-Cron, staging mode and stuck renewals."
+description: "WooCommerce subscription renewal failed? Check order notes and scheduled actions, then fix declined cards, missing tokens, WP-Cron and staging mode."
 date: 2026-12-28
 category: WooCommerce
 tags: [woocommerce subscription renewal failed, woocommerce subscriptions not renewing, renewal order pending payment, woocommerce subscriptions, action scheduler, payment gateway]

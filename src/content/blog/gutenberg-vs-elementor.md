@@ -1,6 +1,6 @@
 ---
 title: "Gutenberg vs Elementor in 2026: Which Should You Build Your Site With?"
-description: An honest comparison of the WordPress block editor (Gutenberg) and Elementor for speed, cost, ease of editing and long-term maintenance, from a developer who uses both.
+description: "An honest comparison of Gutenberg and Elementor for speed, cost, ease of editing and long-term maintenance, from a WordPress developer who uses both."
 date: 2026-09-10
 category: Development
 tags: [gutenberg, elementor, page builder, block theme, full site editing]

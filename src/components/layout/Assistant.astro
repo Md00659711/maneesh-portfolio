@@ -190,6 +190,11 @@ const chatData = {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
+  /* Modal dialogs (terminal, / palette) live in the top layer, so z-index can't push these buttons below them.
+     Hide the floating stack while any modal is open instead of letting it show through the backdrop. */
+  :global(html:has(dialog[open])) .ask {
+    display: none;
+  }
   /* While the chat is open, the WhatsApp link lives in the chat header instead. */
   .ask:has(.ask__panel:not([hidden])) .ask__wa {
     display: none;
@@ -550,7 +555,17 @@ const chatData = {
     } catch {}
     if (teaser && !seen) {
       setTimeout(() => {
-        if (panel.hidden) teaser.hidden = false;
+        if (!panel.hidden || document.querySelector('dialog[open]')) return;
+        teaser.hidden = false;
+        // Don't leave the bubble parked over page content: fold it away after a while or once the visitor scrolls on.
+        setTimeout(() => hideTeaser(), 12_000);
+        const startY = scrollY;
+        const onScroll = () => {
+          if (Math.abs(scrollY - startY) < 200) return;
+          hideTeaser();
+          removeEventListener('scroll', onScroll);
+        };
+        addEventListener('scroll', onScroll, { passive: true });
       }, 25_000);
       teaser.querySelector('[data-ask-teaser-open]')?.addEventListener('click', () => toggle(true));
       teaser.querySelector('[data-ask-teaser-close]')?.addEventListener('click', () => hideTeaser());

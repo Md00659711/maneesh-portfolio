@@ -1,6 +1,6 @@
 ---
 title: "WooCommerce No Shipping Options Were Found? How to Fix It"
-description: "WooCommerce no shipping options were found? Check zones, enabled methods, free shipping rules, product data, ship-to countries, the rate cache and carrier plugins."
+description: "WooCommerce says no shipping options were found? Check zones, methods, free shipping rules, product data, ship-to countries, rate cache and carriers."
 date: 2026-12-22
 category: WooCommerce
 tags: [woocommerce no shipping options were found, no shipping methods available woocommerce, woocommerce shipping zones, woocommerce shipping, woocommerce troubleshooting]

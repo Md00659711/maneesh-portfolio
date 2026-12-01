@@ -400,8 +400,31 @@ import { PROFILE } from '@/data/profile';
       burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       list.classList.toggle('is-open', open);
     };
-    burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
-    list.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    const isOpen = () => burger.getAttribute('aria-expanded') === 'true';
+    burger.addEventListener('click', () => setMenu(!isOpen()), { signal });
+    list.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false), { signal }));
+    // Close the mobile menu on Escape, a tap outside it, or a scroll.
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key === 'Escape' && isOpen()) {
+          setMenu(false);
+          burger.focus();
+        }
+      },
+      { signal },
+    );
+    document.addEventListener(
+      'pointerdown',
+      (e) => {
+        const t = e.target as Node;
+        if (isOpen() && !list.contains(t) && !burger.contains(t)) setMenu(false);
+      },
+      { signal },
+    );
+    let openedAt = 0;
+    burger.addEventListener('click', () => (openedAt = scrollY), { signal });
+    window.addEventListener('scroll', () => isOpen() && Math.abs(scrollY - openedAt) > 30 && setMenu(false), { passive: true, signal });
 
     themeBtn.addEventListener('click', () => {
       const root = document.documentElement;

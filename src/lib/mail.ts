@@ -20,7 +20,8 @@ export function initMailLinks() {
   document.addEventListener(
     'click',
     (e) => {
-      const link = (e.target as HTMLElement).closest<HTMLElement>('[data-mail]');
+      // Only links and buttons: a data-mail on any other element (e.g. a form) must never swallow clicks.
+      const link = (e.target as HTMLElement).closest<HTMLElement>('a[data-mail], button[data-mail]');
       if (!link) return;
       e.preventDefault();
       const { mail = '', subject, body } = link.dataset;

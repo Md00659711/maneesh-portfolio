@@ -29,7 +29,7 @@ const year = new Date().getFullYear();
     </ul>
     <p class="mono footer__built">
       Built with Astro · Press <kbd>/</kbd> to jump anywhere · Press <kbd>`</kbd> or
-      <a href="#terminal" data-term-open>open the terminal</a>
+      <button type="button" class="footer__term" data-term-open>open the terminal</button>
     </p>
   </div>
 </footer>
@@ -37,7 +37,8 @@ const year = new Date().getFullYear();
 <style>
   .footer {
     border-top: 1px solid var(--line);
-    padding-block: 40px;
+    /* Extra bottom room so the floating WhatsApp / Ask buttons never sit on top of the last line. */
+    padding-block: 40px 104px;
   }
   .footer__inner {
     display: flex;
@@ -82,8 +83,17 @@ const year = new Date().getFullYear();
     font-size: 12px;
     color: var(--text-faint);
   }
-  .footer__built a {
+  .footer__built a,
+  .footer__term {
     color: var(--accent);
+  }
+  .footer__term {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
   }
   kbd {
     padding: 1px 6px;

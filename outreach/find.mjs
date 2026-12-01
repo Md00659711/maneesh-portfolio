@@ -61,7 +61,7 @@ const DEFAULT_WHAT = 'plumber,electrician,roofer,builder,dentist,physiotherapist
 
 const SOURCE = opt('source', 'osm');
 const WHAT = list(opt('what', DEFAULT_WHAT));
-const WHERE = opt('where', 'Manchester,Birmingham,Leeds,Bristol,Liverpool,Sheffield,Nottingham,Leicester').split(',').map((x) => x.trim()).filter(Boolean);
+const WHERE = opt('where', 'Manchester,Birmingham,Leeds,City of Bristol,Liverpool,Sheffield,Newcastle upon Tyne,Coventry').split(',').map((x) => x.trim()).filter(Boolean);
 const MAX_REVIEWS = Number(opt('max-reviews', 150));
 const PAGES = Math.min(3, Number(opt('pages', 1)));
 
@@ -110,7 +110,7 @@ out tags;`;
       body: new URLSearchParams({ data: query }),
       signal: AbortSignal.timeout(200000),
     });
-    if (res.status === 429 || res.status === 504) {
+    if ([429, 502, 503, 504].includes(res.status)) {
       await sleep(20000 * (attempt + 1)); // the free server is busy: wait and retry
       continue;
     }

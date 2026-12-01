@@ -1,6 +1,6 @@
 ---
 title: "How to Build a Custom Gutenberg Block (React, block.json and Dynamic Blocks)"
-description: "How to build a custom Gutenberg block step by step: scaffold with create-block, block.json, attributes, RichText, controls, InnerBlocks, and static vs dynamic blocks."
+description: "Build a custom Gutenberg block step by step: create-block, block.json, attributes, RichText, controls, InnerBlocks, and static vs dynamic blocks."
 date: 2026-12-05
 category: Development
 tags: [gutenberg, custom gutenberg block, block editor, react, block.json, create-block, wordpress development]

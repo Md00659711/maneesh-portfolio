@@ -1,6 +1,6 @@
 ---
 title: "WooCommerce Search Slow? Why It Happens and How to Fix It"
-description: "WooCommerce search slow or returning poor results? Why default product search struggles, how to measure it, quick wins, and when to use a search plugin or service."
+description: "WooCommerce search slow or giving poor results? Why default product search struggles, how to measure it, quick wins, and when to use a search plugin."
 date: 2026-12-06
 category: WooCommerce
 tags: [woocommerce search slow, woocommerce product search, improve woocommerce search, relevanssi, elasticpress, query monitor]

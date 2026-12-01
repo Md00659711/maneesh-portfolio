@@ -1,6 +1,6 @@
 ---
 title: "How to Get Your Website Cited by ChatGPT, Gemini and AI Search (GEO Basics)"
-description: More people now ask AI instead of searching. Here is what generative engine optimisation (GEO) is, what actually helps AI tools cite your site, and what is hype.
+description: "More people ask AI instead of searching. What generative engine optimisation (GEO) is, what helps AI tools cite your site, and what is just hype."
 date: 2026-11-17
 updated: 2026-11-30
 category: AI

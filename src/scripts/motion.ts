@@ -9,6 +9,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
+// The shared timeline targets home-page elements that most pages don't have; missing targets are expected, not errors.
+gsap.config({ nullTargetWarn: false });
 
 let mm: gsap.MatchMedia | undefined;
 

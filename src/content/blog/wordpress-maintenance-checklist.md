@@ -1,6 +1,6 @@
 ---
 title: "The WordPress Maintenance Checklist: Weekly, Monthly and Yearly Tasks"
-description: A practical WordPress maintenance checklist covering backups, updates, security, speed, forms and SEO, so small problems never turn into a broken or hacked site.
+description: "A practical WordPress maintenance checklist: backups, updates, security, speed, forms and SEO, so small problems never become a broken or hacked site."
 date: 2026-09-17
 category: Security
 tags: [wordpress maintenance, backups, updates, wordpress security, checklist]

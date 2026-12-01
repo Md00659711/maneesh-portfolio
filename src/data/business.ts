@@ -11,7 +11,7 @@ export const BUSINESS = {
   slug: 'ai-automation',
   title: 'AI Automation for Business: Free AI Consultation & Audit',
   description:
-    'AI automation for any business in the US, UK and EU: AI assistants, lead follow-up, booking, admin and workflow automation. Start with a free AI consultation and audit.',
+    'AI automation for businesses in the US, UK and EU: AI assistants, lead follow-up, booking and admin workflows. Start with a free AI consultation and audit.',
 
   markets: [
     { country: 'United States', flag: '🇺🇸', note: 'US time zones' },

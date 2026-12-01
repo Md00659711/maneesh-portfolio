@@ -1,6 +1,6 @@
 ---
 title: "AI Chatbot for Real Estate: Qualify Leads and Book Viewings 24/7"
-description: "AI chatbot for real estate: reply to buyer and renter enquiries 24/7, qualify leads, book viewings and hand over to agents, while staying fair housing and GDPR safe."
+description: "AI chatbot for real estate: answer buyer and renter enquiries 24/7, qualify leads, book viewings and hand over to agents, fair housing and GDPR safe."
 date: 2026-12-23
 category: AI
 tags: [ai chatbot, real estate, estate agents, lead qualification, ai automation]

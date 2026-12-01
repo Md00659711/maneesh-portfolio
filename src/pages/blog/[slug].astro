@@ -451,6 +451,11 @@ if (faq.length) {
     align-self: start;
     position: sticky;
     top: 100px;
+    /* A long table of contents must stay scrollable on short laptop screens. */
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
   }
   .bp__box {
     padding: 20px;
@@ -523,6 +528,8 @@ if (faq.length) {
     }
     .bp__aside {
       position: static;
+      max-height: none;
+      overflow: visible;
       grid-row: 1;
     }
     .bp__box--cta,

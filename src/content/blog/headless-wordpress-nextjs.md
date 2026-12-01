@@ -1,6 +1,6 @@
 ---
 title: "Headless WordPress with Next.js: When It Is Worth It and How to Migrate"
-description: "Headless WordPress with Next.js explained: when it pays off, when it does not, REST vs WPGraphQL, ISR, previews, SEO and how to migrate without losing your URLs."
+description: "Headless WordPress with Next.js: when it pays off and when not, REST vs WPGraphQL, ISR, previews, SEO, and how to migrate without losing URLs."
 date: 2026-12-01
 category: Development
 tags: [headless wordpress, next.js, wpgraphql, rest api, react, migration]

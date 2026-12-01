@@ -20,8 +20,8 @@ const items = [
   { group: 'Pages', label: 'All projects', hint: '/projects/', href: '/projects/' },
   { group: 'Pages', label: 'Blog', hint: '/blog/', href: '/blog/' },
   { group: 'Pages', label: 'CV / Résumé (PDF)', hint: '/cv/', href: '/cv/' },
-  { group: 'Fun', label: 'Open terminal (WP-CLI)', hint: 'press `', href: '#terminal', term: true },
-  { group: 'Fun', label: 'Blueprint mode: see how this page is built', hint: 'press B', href: '#blueprint', blueprint: true },
+  { group: 'Fun', label: 'Open terminal (WP-CLI)', hint: 'press `', term: true },
+  { group: 'Fun', label: 'Blueprint mode: see how this page is built', hint: 'press B', blueprint: true },
   ...projects.map((p) => ({ group: 'Projects', label: p.data.title, hint: `/projects/${p.id}/`, href: `/projects/${p.id}/` })),
   ...posts.map((p) => ({ group: 'Blog', label: p.data.title, hint: p.data.category.toLowerCase(), href: `/blog/${p.id}/` })),
   { group: 'Links', label: 'Book a free 30-min call', hint: 'calendly.com', href: PROFILE.links.booking },
@@ -51,17 +51,27 @@ const items = [
       {
         items.map((item, i) => (
           <li role="option" aria-selected={i === 0 ? 'true' : 'false'} data-label={item.label.toLowerCase()}>
-            <a
-              href={item.href}
-              {...(item.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
-              {...('term' in item ? { 'data-term-open': '' } : {})}
-              {...('blueprint' in item ? { 'data-blueprint-toggle': '' } : {})}
-              {...('mail' in item ? mailLink() : {})}
-            >
-              <span class="palette__group mono">{item.group}</span>
-              <span class="palette__label">{item.label}</span>
-              <span class="palette__hint mono">{item.hint}</span>
-            </a>
+            {item.href ? (
+              <a
+                href={item.href}
+                {...(item.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
+                {...('mail' in item ? mailLink() : {})}
+              >
+                <span class="palette__group mono">{item.group}</span>
+                <span class="palette__label">{item.label}</span>
+                <span class="palette__hint mono">{item.hint}</span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                {...('term' in item ? { 'data-term-open': '' } : {})}
+                {...('blueprint' in item ? { 'data-blueprint-toggle': '' } : {})}
+              >
+                <span class="palette__group mono">{item.group}</span>
+                <span class="palette__label">{item.label}</span>
+                <span class="palette__hint mono">{item.hint}</span>
+              </button>
+            )}
           </li>
         ))
       }
@@ -131,8 +141,16 @@ const items = [
   .palette__list li[hidden] {
     display: none;
   }
-  .palette__list a {
+  .palette__list a,
+  .palette__list button {
     display: grid;
+    width: 100%;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
     grid-template-columns: 86px 1fr auto;
     align-items: center;
     gap: 12px;
@@ -140,7 +158,8 @@ const items = [
     border-radius: var(--radius);
     text-decoration: none;
   }
-  .palette__list li[aria-selected='true'] a {
+  .palette__list li[aria-selected='true'] a,
+  .palette__list li[aria-selected='true'] button {
     background: var(--accent-soft);
   }
   .palette__list li[aria-selected='true'] .palette__label {
@@ -167,7 +186,8 @@ const items = [
     font-size: 14px;
   }
   @media (max-width: 560px) {
-    .palette__list a {
+    .palette__list a,
+    .palette__list button {
       grid-template-columns: 1fr;
       gap: 2px;
     }
@@ -216,11 +236,11 @@ const items = [
       if (e.key === 'ArrowUp') (e.preventDefault(), select(active - 1));
       if (e.key === 'Enter') {
         e.preventDefault();
-        visible()[active]?.querySelector('a')?.click();
+        visible()[active]?.querySelector<HTMLElement>('a, button')?.click();
       }
     });
     list.addEventListener('click', (e) => {
-      if ((e.target as HTMLElement).closest('a')) dialog.close();
+      if ((e.target as HTMLElement).closest('a, button')) dialog.close();
     });
     dialog.addEventListener('click', (e) => {
       if (e.target === dialog) dialog.close();

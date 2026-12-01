@@ -25,11 +25,11 @@ const NEEDS = [
 const BUDGETS = ['Not sure yet', 'Under £500 / $600', '£500 to £2,000 / $600 to $2,500', '£2,000 to £5,000 / $2,500 to $6,000', '£5,000+ / $6,000+'];
 ---
 
-<form class="cf" data-contact-form data-source={source} data-lead={leadKeyCode()} data-mail={EMAIL_CODE} data-booking={PROFILE.links.booking} novalidate>
+<form class="cf" data-contact-form data-source={source} data-lead={leadKeyCode()} data-mail-code={EMAIL_CODE} data-booking={PROFILE.links.booking} novalidate>
   <div class="cf__grid" data-cf-fields>
     <div class="cf__field">
       <label for={`${id}-name`}>Your name</label>
-      <input id={`${id}-name`} name="name" type="text" autocomplete="name" maxlength="80" required />
+      <input id={`${id}-name`} name="name" type="text" autocomplete="name" maxlength="80" placeholder="Jane Smith" required />
     </div>
     <div class="cf__field">
       <label for={`${id}-email`}>Email</label>
@@ -293,7 +293,7 @@ const BUDGETS = ['Not sure yet', 'Under £500 / $600', '£500 to £2,000 / $600 
           track('generate_lead', { method: 'contact_form_fallback', need: v.need, source: form.dataset.source });
           msg.textContent = "Sorry, the form couldn't send just now. Use one of these instead; your message is already filled in.";
           actions.append(
-            link('✉️ Send by email', { href: '/#contact', 'data-mail': form.dataset.mail ?? '', 'data-subject': subject, 'data-body': body }, true),
+            link('✉️ Send by email', { href: '/#contact', 'data-mail': form.dataset.mailCode ?? '', 'data-subject': subject, 'data-body': body }, true),
             link('WhatsApp me', { href: whatsappLink(`${waText}\n\nEmail: ${v.email}`), target: '_blank', rel: 'noopener', 'data-wa': `contact-form-fallback` }),
           );
           done.querySelector('[data-cf-done-text]')!.textContent = '';

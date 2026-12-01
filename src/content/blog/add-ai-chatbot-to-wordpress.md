@@ -1,6 +1,6 @@
 ---
 title: "How to Add an AI Chatbot to WordPress (Without Leaking Your API Key)"
-description: Want an AI chatbot on your WordPress site? Here is how they work, plugin vs custom build, what it costs to run, and how to keep answers accurate and your API key safe.
+description: "Adding an AI chatbot to WordPress: how they work, plugin vs custom build, running costs, and how to keep answers accurate and your API key safe."
 date: 2026-11-17
 category: AI
 tags: [ai chatbot, wordpress ai, llm, woocommerce, customer support]

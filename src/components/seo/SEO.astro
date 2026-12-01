@@ -22,7 +22,17 @@ const {
   jsonLd,
 } = Astro.props;
 
-const fullTitle = title ? `${title} | ${SITE.name}` : SITE.title;
+// Google cuts titles at roughly 60–65 characters. Add the full name only when it fits,
+// fall back to the first name, and drop the suffix for titles that are already long.
+const TITLE_MAX = 65;
+const withSuffix = (suffix: string) => `${title} | ${suffix}`;
+const fullTitle = !title
+  ? SITE.title
+  : withSuffix(SITE.name).length <= TITLE_MAX
+    ? withSuffix(SITE.name)
+    : withSuffix('Maneesh').length <= TITLE_MAX
+      ? withSuffix('Maneesh')
+      : title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Use this page's generated share image if there is one, otherwise the home page's.
 const slug = ogSlugFromPath(Astro.url.pathname);
