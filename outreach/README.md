@@ -26,6 +26,14 @@ Without a key, the speed check and the Google blacklist check are skipped (Googl
 
 ## Where to get site lists
 
+**Automatic and free:** `npm run find` lists UK small businesses from OpenStreetMap (no key, no card) and fills
+`sites.csv`. Businesses with no website of their own go to `no-website.csv` (website-design leads, call them).
+
+- `npm run find -- --what "plumber,dentist" --where "Leeds,Bristol"` to choose types and cities.
+- `npm run find -- --source google` uses Google Maps instead: more businesses, but it needs billing turned on.
+
+By hand:
+
 - Google Maps: search "dentist in Leeds", "physiotherapy Manchester" and so on, and copy the website links.
 - Local business directories, chamber of commerce member lists, industry associations.
 - Sites built with WordPress in a niche: BuiltWith or Wappalyzer lists.
