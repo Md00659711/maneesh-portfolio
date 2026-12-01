@@ -1,5 +1,6 @@
 ---
 title: "How to Add an AI Chatbot to WordPress (Without Leaking Your API Key)"
+seoTitle: "Add an AI Chatbot to WordPress Without Leaking Your Key"
 description: "Adding an AI chatbot to WordPress: how they work, plugin vs custom build, running costs, and how to keep answers accurate and your API key safe."
 date: 2026-11-17
 category: AI

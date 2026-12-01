@@ -1,5 +1,6 @@
 ---
 title: "How to Get Your Website Cited by ChatGPT, Gemini and AI Search (GEO Basics)"
+seoTitle: "How to Get Cited by ChatGPT and AI Search (GEO Basics)"
 description: "More people ask AI instead of searching. What generative engine optimisation (GEO) is, what helps AI tools cite your site, and what is just hype."
 date: 2026-11-17
 updated: 2026-11-30

@@ -1,5 +1,6 @@
 ---
 title: "Error Establishing a Database Connection in WordPress: How to Fix It"
+seoTitle: "Error Establishing a Database Connection: WordPress Fix"
 description: "Seeing 'Error establishing a database connection' in WordPress? The 6 causes, how to check each one in minutes, and how to fix it without losing data."
 date: 2026-11-30
 category: Troubleshooting

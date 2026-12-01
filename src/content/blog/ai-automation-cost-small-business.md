@@ -1,5 +1,6 @@
 ---
 title: "How Much Does AI Automation Cost for a Small Business? (2026 Prices)"
+seoTitle: "AI Automation Cost for Small Business (2026 Prices)"
 description: "2026 costs of AI automation for small businesses: chatbots, WhatsApp bots, AI receptionists, custom builds, running costs and how to avoid overpaying."
 date: 2026-11-30
 category: AI

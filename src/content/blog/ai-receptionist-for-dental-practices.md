@@ -1,5 +1,6 @@
 ---
 title: "AI Receptionist for Dental Practices: What It Does, Costs and Risks (2026)"
+seoTitle: "AI Receptionist for Dental Practices: Costs and Risks"
 description: What an AI receptionist for a dental practice does, what it costs, how it handles NHS, private and emergency calls, and how to set one up safely.
 date: 2026-11-30
 category: AI

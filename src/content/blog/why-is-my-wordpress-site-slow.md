@@ -1,5 +1,6 @@
 ---
 title: Why Is My WordPress Site So Slow? 11 Real Causes and How to Fix Them
+seoTitle: "Why Is My WordPress Site Slow? 11 Causes and Fixes"
 description: A slow WordPress site loses visitors and rankings. Here are the 11 causes I find most often when auditing sites, in the order I check them, with fixes.
 date: 2026-11-02
 category: Performance

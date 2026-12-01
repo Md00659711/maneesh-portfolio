@@ -1,5 +1,6 @@
 ---
 title: How Much Does a WordPress Developer Cost in 2026? Honest Rates and Prices
+seoTitle: "WordPress Developer Cost in 2026: Honest Rates"
 description: Hourly rates, typical project prices and hidden costs for hiring a WordPress developer in 2026, from a freelancer who sends quotes every week.
 date: 2026-10-15
 category: Hiring

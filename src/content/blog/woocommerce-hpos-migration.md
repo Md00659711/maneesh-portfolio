@@ -1,5 +1,6 @@
 ---
 title: "WooCommerce HPOS Migration: How to Enable HPOS Safely (and Fix Problems)"
+seoTitle: "WooCommerce HPOS Migration: Enable HPOS Safely"
 description: "A step-by-step WooCommerce HPOS migration guide: check plugin compatibility, sync orders, verify with WP-CLI, fix custom code and roll back if something breaks."
 date: 2026-12-01
 category: WooCommerce

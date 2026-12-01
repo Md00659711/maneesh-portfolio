@@ -1,5 +1,6 @@
 ---
 title: "Fix \"Call to Undefined Function create_function()\" in WordPress (PHP 8)"
+seoTitle: "Fix create_function() Undefined Error in WordPress (PHP 8)"
 description: "PHP fatal error: Uncaught Error: Call to undefined function create_function()? Here is why it happens after a PHP 8 upgrade and how to fix it safely."
 date: 2026-11-30
 category: Troubleshooting

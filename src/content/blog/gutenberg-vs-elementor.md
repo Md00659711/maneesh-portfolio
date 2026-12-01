@@ -1,5 +1,6 @@
 ---
 title: "Gutenberg vs Elementor in 2026: Which Should You Build Your Site With?"
+seoTitle: "Gutenberg vs Elementor in 2026: Which Should You Use?"
 description: "An honest comparison of Gutenberg and Elementor for speed, cost, ease of editing and long-term maintenance, from a WordPress developer who uses both."
 date: 2026-09-10
 category: Development

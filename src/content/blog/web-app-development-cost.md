@@ -1,5 +1,6 @@
 ---
 title: "Web App Development Cost: How Much Does It Cost to Build a Web App?"
+seoTitle: "Web App Development Cost: How Much to Build a Web App?"
 description: "Web app development cost explained: hours × rate, hour ranges by app type, what drives the price, MVP scoping, ongoing costs and getting a quote."
 date: 2026-12-25
 category: Hiring

@@ -1,5 +1,6 @@
 ---
 title: "WordPress Not Sending Emails? How to Fix Contact Forms and WooCommerce Emails"
+seoTitle: "WordPress Not Sending Emails? Fix Forms and WooCommerce"
 description: "Contact form messages not arriving, or WooCommerce emails in spam? Why WordPress email fails and the reliable fix with SMTP, SPF, DKIM and DMARC."
 date: 2026-10-30
 category: Troubleshooting

@@ -24,6 +24,8 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
+    // Optional shorter title for the browser tab and Google (keep it under 60 characters). The H1 still uses `title`.
+    seoTitle: z.string().max(60).optional(),
     // Shown in search results and on cards. Keep it under ~160 characters.
     description: z.string().max(170),
     date: z.coerce.date(),

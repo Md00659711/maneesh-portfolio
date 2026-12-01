@@ -1,5 +1,6 @@
 ---
 title: "\"There Has Been a Critical Error on This Website\": How to Fix It Step by Step"
+seoTitle: "Fix \"There Has Been a Critical Error\" in WordPress"
 description: Seeing the WordPress critical error message? Your content is safe. Here is how to find the cause in minutes and get the site back, with or without admin access.
 date: 2026-10-28
 updated: 2026-11-30

@@ -1,5 +1,6 @@
 ---
 title: "WordPress Mixed Content Error: How to Fix It After Moving to HTTPS"
+seoTitle: "WordPress Mixed Content Error: How to Fix It"
 description: "WordPress mixed content or Not Secure warning after SSL? Find every http:// resource, fix the database safely with WP-CLI, then force HTTPS properly."
 date: 2026-12-01
 category: Troubleshooting

@@ -1,5 +1,6 @@
 ---
 title: "How to Hire a WordPress Developer: 12 Questions to Ask Before You Pay"
+seoTitle: "How to Hire a WordPress Developer: 12 Questions to Ask"
 description: A practical guide to hiring a freelance WordPress developer, with the questions to ask, the red flags to avoid and how to protect your site and money.
 date: 2026-09-24
 category: Hiring

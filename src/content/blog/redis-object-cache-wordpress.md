@@ -1,5 +1,6 @@
 ---
 title: "Redis Object Cache for WordPress: Setup, Settings and When It Helps"
+seoTitle: "Redis Object Cache for WordPress: Setup and Settings"
 description: "How to set up a Redis object cache in WordPress, fix the Site Health persistent object cache warning, and know when Redis really speeds up your site."
 date: 2026-12-01
 category: Performance

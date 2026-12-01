@@ -59,6 +59,11 @@ const schema = {
         {rest.map((p) => <PostCard post={p} />)}
       </div>
       <p class="empty" data-empty hidden>The newest post in this topic is the one at the top.</p>
+      <div class="more">
+        <button type="button" class="btn more__btn" data-more hidden>
+          Load more posts <span class="more__count mono" data-more-count></span>
+        </button>
+      </div>
 
       <p class="rss mono">
         <a href="/rss.xml">Subscribe via RSS ↗</a>
@@ -137,8 +142,24 @@ const schema = {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
     gap: 20px;
   }
+  /* .post sets display:flex, which would otherwise beat the hidden attribute. */
+  .grid > :global([hidden]) {
+    display: none;
+  }
   .empty {
     color: var(--text-muted);
+  }
+  .more {
+    display: flex;
+    justify-content: center;
+    margin-top: 36px;
+  }
+  .more__btn[hidden] {
+    display: none;
+  }
+  .more__count {
+    color: var(--text-faint);
+    font-size: 13px;
   }
   .rss {
     margin-top: 48px;
@@ -151,28 +172,50 @@ const schema = {
 </style>
 
 <script>
-  // Topic filter: hides cards that don't match. The links stay in the HTML, so crawlers still see every post.
-  function initFilters() {
+  // Topic filter + "Load more". Cards are only hidden, never removed, so crawlers (and visitors without JS) still get every post.
+  const PAGE = 9;
+
+  function initPosts() {
     const bar = document.querySelector<HTMLElement>('[data-filters]');
-    if (!bar) return;
-    const cards = document.querySelectorAll<HTMLElement>('[data-posts] [data-category]');
+    const more = document.querySelector<HTMLButtonElement>('[data-more]');
+    if (!bar || !more) return;
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-posts] [data-category]')];
     const empty = document.querySelector<HTMLElement>('[data-empty]');
+    const count = more.querySelector<HTMLElement>('[data-more-count]');
+    let filter = 'all';
+    let limit = PAGE;
+
+    const render = (revealFrom = -1) => {
+      const matches = cards.filter((c) => filter === 'all' || c.dataset.category === filter);
+      cards.forEach((c) => (c.hidden = true));
+      matches.forEach((c, i) => (c.hidden = i >= limit));
+      const left = matches.length - Math.min(limit, matches.length);
+      more.hidden = left <= 0;
+      if (count) count.textContent = `(${left} left)`;
+      if (empty) empty.hidden = matches.length > 0;
+      // Move keyboard focus to the first newly shown post so "Load more" works without a mouse.
+      if (revealFrom >= 0) matches[revealFrom]?.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
+    };
+
     bar.addEventListener('click', (e) => {
       const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]');
       if (!btn) return;
-      const filter = btn.dataset.filter;
+      filter = btn.dataset.filter ?? 'all';
+      limit = PAGE;
       bar.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => {
         b.classList.toggle('is-active', b === btn);
         b.setAttribute('aria-pressed', String(b === btn));
       });
-      let shown = 0;
-      cards.forEach((card) => {
-        const match = filter === 'all' || card.dataset.category === filter;
-        card.hidden = !match;
-        if (match) shown++;
-      });
-      if (empty) empty.hidden = shown > 0;
+      render();
     });
+
+    more.addEventListener('click', () => {
+      const from = limit;
+      limit += PAGE;
+      render(from);
+    });
+
+    render();
   }
-  document.addEventListener('astro:page-load', initFilters);
+  document.addEventListener('astro:page-load', initPosts);
 </script>

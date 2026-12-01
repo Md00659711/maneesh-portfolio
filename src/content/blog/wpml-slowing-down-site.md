@@ -1,5 +1,6 @@
 ---
 title: "WPML Slowing Down Your Site? 9 Fixes for Front End and Admin Speed"
+seoTitle: "WPML Slowing Down Your Site? 9 Speed Fixes"
 description: "WPML slows down your WordPress site or admin? Find the real cause with Query Monitor, then clean string tables, fix autoload and set up caching per language."
 date: 2026-11-30
 category: Performance

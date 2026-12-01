@@ -1,5 +1,6 @@
 ---
 title: "AI Agents for Small Business: What They Are and When They're Worth It"
+seoTitle: "AI Agents for Small Business: When They're Worth It"
 description: "What AI agents are, how they differ from chatbots and automation, real small-business examples, costs and risks, and how to tell if one is worth paying for."
 date: 2026-11-30
 category: AI

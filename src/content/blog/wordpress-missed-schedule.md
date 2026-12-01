@@ -1,5 +1,6 @@
 ---
 title: "WordPress Missed Schedule: Why Scheduled Posts Are Not Publishing and How to Fix It"
+seoTitle: "WordPress Missed Schedule Error: Fix Scheduled Posts"
 description: "WordPress missed schedule error? Why WP-Cron fails (low traffic, caching, loopbacks, timezone) and how to fix scheduled posts with a real server cron."
 date: 2026-12-02
 category: Troubleshooting

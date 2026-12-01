@@ -1,5 +1,6 @@
 ---
 title: "Is an AI Receptionist GDPR Compliant? A Checklist for UK & EU Clinics"
+seoTitle: "Is an AI Receptionist GDPR Compliant? UK & EU Clinics"
 description: A plain-English GDPR checklist for UK and EU clinics using an AI receptionist or chatbot, covering health data, hosting, the EU AI Act and HIPAA.
 date: 2026-11-30
 category: AI

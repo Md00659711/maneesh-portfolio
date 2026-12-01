@@ -1,5 +1,6 @@
 ---
 title: "How One Query Fix Made WordPress Pages 65% Faster (the N+1 Problem)"
+seoTitle: "How One Query Fix Made WordPress 65% Faster (N+1)"
 description: How I found repeated database lookups with Query Monitor on a high-traffic WordPress site and batched them into one cached query, cutting load time by ~65%.
 date: 2026-09-03
 updated: 2026-11-30

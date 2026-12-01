@@ -1,5 +1,6 @@
 ---
 title: "White Label WordPress Development for Agencies: How a Good Partnership Works"
+seoTitle: "White Label WordPress Development for Agencies"
 description: "White label WordPress development for agencies: what a partner can build, how NDAs, branding, Git and staging work, pricing models and how to test one."
 date: 2026-12-01
 category: Hiring

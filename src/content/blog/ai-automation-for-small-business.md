@@ -1,5 +1,6 @@
 ---
 title: "AI Automation for Small Business: 12 Tasks to Automate First (2026)"
+seoTitle: "AI Automation for Small Business: 12 Tasks to Automate"
 description: "12 practical AI automations for small businesses, ranked by time saved and ease, with real examples, tools, costs and a simple plan to start this month."
 date: 2026-11-30
 category: AI

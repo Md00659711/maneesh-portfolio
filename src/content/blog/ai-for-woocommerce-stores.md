@@ -1,5 +1,6 @@
 ---
 title: "AI for WooCommerce: 6 Practical Uses That Save Time (and 3 to Avoid)"
+seoTitle: "AI for WooCommerce: 6 Practical Uses (and 3 to Avoid)"
 description: Where AI genuinely helps a WooCommerce store, from product descriptions to support and search, where it causes problems, and how to add it safely.
 date: 2026-11-17
 category: AI

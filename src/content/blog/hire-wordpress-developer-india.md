@@ -1,5 +1,6 @@
 ---
 title: "How to Hire a WordPress Developer from India: An Insider's Honest Guide"
+seoTitle: "Hire a WordPress Developer from India: Insider's Guide"
 description: "Want to hire a WordPress developer from India? Honest hourly rate ranges, time zones, vetting, contracts and red flags, from an Indian freelancer."
 date: 2026-12-01
 category: Hiring

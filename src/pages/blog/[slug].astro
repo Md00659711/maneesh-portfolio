@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { post, related } = Astro.props;
-const { title, description, date, updated, category, tags, faq } = post.data;
+const { title, seoTitle, description, date, updated, category, tags, faq } = post.data;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2);
 const minutes = readingTime(post);
@@ -61,7 +61,7 @@ if (faq.length) {
 }
 ---
 
-<BaseLayout title={title} description={description} type="article" jsonLd={schemas}>
+<BaseLayout title={seoTitle ?? title} description={description} type="article" jsonLd={schemas}>
   <article class="bp" style={`--card-accent:${CATEGORY_ACCENT[category]}`}>
     <header class="bp__hero">
       <div class="container">
