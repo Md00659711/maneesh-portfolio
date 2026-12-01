@@ -341,12 +341,13 @@ const chatData = {
       opacity: 0.3;
     }
   }
+  /* Chips wrap onto extra lines: a sideways-scrolling row can't be scrolled with a desktop mouse wheel,
+     so chips past the edge were unreachable. */
   .ask__chips {
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
     padding: 0 16px 10px;
-    overflow-x: auto;
-    scrollbar-width: none;
   }
   .ask__chip {
     flex-shrink: 0;
