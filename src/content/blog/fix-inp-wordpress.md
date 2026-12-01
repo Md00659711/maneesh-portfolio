@@ -1,7 +1,7 @@
 ---
 title: "How to Fix INP in WordPress (Interaction to Next Paint)"
 description: "How to fix INP in WordPress: find the slow interaction, understand the three phases, and cut the plugin, builder and third-party JavaScript that causes it."
-date: 2026-12-15
+date: 2026-12-03
 category: Performance
 tags: [inp, interaction to next paint, fix inp wordpress, core web vitals, javascript, pagespeed]
 faq:

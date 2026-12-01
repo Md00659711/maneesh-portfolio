@@ -1,7 +1,7 @@
 ---
 title: "Automate WooCommerce with n8n: 7 Workflows That Save Real Time"
 description: "How to automate WooCommerce with n8n: connect the REST API, then build 7 practical workflows for orders, stock, follow-ups, reviews, AI tagging and CRM sync."
-date: 2026-12-13
+date: 2026-12-01
 category: AI
 tags: [n8n woocommerce automation, automate woocommerce with n8n, n8n, woocommerce automation, ai automation, workflow automation]
 faq:

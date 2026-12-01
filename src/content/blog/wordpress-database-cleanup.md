@@ -1,7 +1,7 @@
 ---
 title: "WordPress Database Cleanup: A Safe Guide to a Faster Site"
 description: "A safe WordPress database cleanup: find the big tables, clear revisions, transients and Action Scheduler logs, fix a large wp_options autoload, and optimize."
-date: 2026-12-18
+date: 2026-12-10
 category: Performance
 tags: [wordpress database cleanup, optimize wordpress database, wp_options autoload, wp-cli, revisions, transients, action scheduler]
 faq:

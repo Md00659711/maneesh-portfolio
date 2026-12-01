@@ -1,7 +1,7 @@
 ---
 title: "ACF Blocks vs Native Blocks: Which Should You Build in WordPress?"
 description: "ACF blocks vs native blocks compared by a developer who builds both: skills, editor experience, data storage, performance, licence and when each one wins."
-date: 2026-12-17
+date: 2026-12-07
 category: Development
 tags: [acf blocks, acf blocks vs native blocks, acf blocks vs gutenberg blocks, gutenberg, block editor, custom blocks, advanced custom fields]
 faq:

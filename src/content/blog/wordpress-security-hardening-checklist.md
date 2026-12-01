@@ -1,7 +1,7 @@
 ---
 title: "WordPress Security Hardening Checklist: 40 Steps in Priority Order"
 description: "A WordPress security hardening checklist in priority order: updates, accounts and 2FA, login protection, hosting, wp-config.php, uploads, headers, backups and alerts."
-date: 2026-12-08
+date: 2026-12-01
 category: Security
 tags: [wordpress security, security hardening, wordpress security checklist, harden wordpress, wp-config, 2fa, backups]
 faq:

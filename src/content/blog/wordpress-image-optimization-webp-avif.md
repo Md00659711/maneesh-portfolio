@@ -1,7 +1,7 @@
 ---
 title: "WordPress Image Optimization: WebP, AVIF and Faster LCP"
 description: "A practical guide to WordPress image optimization: resize before upload, compress, serve WebP or AVIF, set dimensions and load the hero image fast for LCP."
-date: 2026-12-12
+date: 2026-12-01
 category: Performance
 tags: [wordpress image optimization, webp wordpress, avif wordpress, lcp, core web vitals, lazy loading, woocommerce images, performance]
 faq:

@@ -1,7 +1,7 @@
 ---
 title: "How to Migrate Elementor to Gutenberg Without Breaking Your Site"
 description: "How to migrate Elementor to Gutenberg step by step: audit pages, pick a block theme, rebuild templates as patterns and blocks, and keep URLs, SEO and speed gains."
-date: 2026-12-11
+date: 2026-12-01
 category: Development
 tags: [elementor to gutenberg, gutenberg, elementor, block theme, page builder migration, core web vitals]
 faq:

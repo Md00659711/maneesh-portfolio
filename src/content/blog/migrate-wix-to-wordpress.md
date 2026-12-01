@@ -1,7 +1,7 @@
 ---
 title: "How to Migrate Wix to WordPress Without Losing Your SEO"
 description: "How to migrate Wix to WordPress: what can and cannot be exported, rebuilding pages, moving blog posts and products, 301 redirects, domain and email."
-date: 2026-12-06
+date: 2026-12-01
 category: Development
 tags: [wix to wordpress, wix migration, website migration, 301 redirects, woocommerce, seo]
 faq:

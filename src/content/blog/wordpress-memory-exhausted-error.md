@@ -1,7 +1,7 @@
 ---
 title: "Fix \"Allowed Memory Size Exhausted\" in WordPress (and Find the Cause)"
 description: "Allowed memory size exhausted in WordPress? Raise the limit in wp-config.php or php.ini, then find the plugin, import or query that is using all the memory."
-date: 2026-12-02
+date: 2026-12-01
 category: Troubleshooting
 tags: [allowed memory size exhausted, php memory limit, wp_memory_limit, wordpress errors, php fatal error, debug log]
 faq:

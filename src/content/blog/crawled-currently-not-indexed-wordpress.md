@@ -1,7 +1,7 @@
 ---
 title: "Crawled – Currently Not Indexed in WordPress: What It Means and How to Fix It"
 description: "Crawled currently not indexed in WordPress? What it and 'Discovered – currently not indexed' mean in Search Console, the usual WordPress causes and fixes."
-date: 2026-12-18
+date: 2026-12-09
 category: Development
 tags: [crawled currently not indexed wordpress, discovered currently not indexed, google search console, indexing, seo, sitemaps, yoast, rank math]
 faq:

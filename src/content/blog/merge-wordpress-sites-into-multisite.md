@@ -1,7 +1,7 @@
 ---
 title: "How to Merge WordPress Sites into Multisite (Without Losing SEO)"
 description: "How to merge WordPress sites into Multisite: when it fits, network setup, domain mapping, migration methods, serialized data, users and 301 redirects."
-date: 2026-12-10
+date: 2026-12-01
 category: Development
 tags: [wordpress multisite, multisite migration, wp-cli, search-replace, domain mapping, seo]
 faq:

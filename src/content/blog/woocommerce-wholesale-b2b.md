@@ -1,7 +1,7 @@
 ---
 title: "WooCommerce Wholesale Pricing: How to Set Up a B2B Store"
 description: "WooCommerce wholesale pricing is not built in. Plan roles, price rules, minimums, tax and payment terms, then choose a plugin or custom code and keep caching safe."
-date: 2026-12-07
+date: 2026-12-01
 category: WooCommerce
 tags: [woocommerce wholesale pricing, woocommerce b2b, woocommerce wholesale setup, role based pricing, woocommerce development, caching]
 faq:

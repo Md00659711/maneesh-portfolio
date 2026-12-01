@@ -1,7 +1,7 @@
 ---
 title: "WPML vs Polylang: Which Multilingual Plugin Should You Choose?"
 description: "WPML vs Polylang compared by a developer on a large multilingual WordPress site: licensing, WooCommerce, translation workflow, SEO, speed and switching."
-date: 2026-12-12
+date: 2026-12-01
 category: Development
 tags: [wpml, polylang, wpml vs polylang, multilingual wordpress, translation, woocommerce multilingual]
 faq:

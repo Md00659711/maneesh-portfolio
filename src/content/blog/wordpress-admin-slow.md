@@ -1,7 +1,7 @@
 ---
 title: "WordPress Admin Slow? How to Fix a Slow wp-admin Dashboard"
 description: "WordPress admin slow? Find the real cause with Query Monitor, then fix external requests, Heartbeat, autoloaded options, WP-Cron and hosting limits."
-date: 2026-12-04
+date: 2026-12-01
 category: Performance
 tags: [wordpress admin slow, wp-admin slow, wordpress dashboard, query monitor, heartbeat api, wp-cron, object cache]
 faq:

@@ -1,7 +1,7 @@
 ---
 title: "How to Move WordPress to a New Host Without Downtime"
 description: "How to move WordPress to a new host without downtime: lower DNS TTL, copy files and database, test with a hosts file, set up SSL, then switch DNS safely."
-date: 2026-12-13
+date: 2026-12-01
 category: Development
 tags: [wordpress migration, change hosting, dns, wp-cli, hosts file, ssl]
 faq:

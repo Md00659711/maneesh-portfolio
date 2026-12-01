@@ -1,7 +1,7 @@
 ---
 title: "Google Consent Mode v2 WordPress Setup: Plugin, GTM or gtag"
 description: "A Google Consent Mode v2 WordPress setup guide: CMP plugin, Tag Manager or gtag, and how to test that no Google cookies load before consent."
-date: 2026-12-11
+date: 2026-12-01
 category: Development
 tags: [google consent mode v2, wordpress, cookie consent, google tag manager, ga4, google ads]
 faq:
