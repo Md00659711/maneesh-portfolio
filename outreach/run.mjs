@@ -5,10 +5,12 @@
 //   npm run outreach                      # reads outreach/sites.csv
 //   npm run outreach -- my-list.csv       # another list
 //   npm run outreach -- --no-speed        # skip PageSpeed (much faster, but no traffic signal)
+//   npm run outreach -- --no-ai           # template emails even when ANTHROPIC_API_KEY is set
 //
 // Input CSV columns: url, business, email (business and email are optional; emails are found on the site).
 // Output: outreach/out/<date>-results.csv (every site) and outreach/out/<date>-emails.md (the drafts).
-// Optional: GOOGLE_API_KEY in .env (free, PageSpeed Insights API) gives a higher PageSpeed quota.
+// Optional: GOOGLE_API_KEY in .env enables the Google blacklist check and a higher PageSpeed quota.
+// Optional: ANTHROPIC_API_KEY in .env makes Claude write each email from the findings (about 2p per email).
 // Use `npm run find` first to fill sites.csv with UK small businesses from Google Maps.
 
 import fs from 'node:fs';
@@ -16,6 +18,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { analyse } from '../lib/site-checks.mjs';
 import { parseCsv, csvCell } from './env.mjs';
+import { aiDraft } from './ai.mjs';
 
 const ME = {
   name: 'Maneesh',
@@ -32,6 +35,7 @@ const input = args.find((a) => !a.startsWith('--')) ?? path.join(dir, 'sites.csv
 const CONCURRENCY = 3;
 
 const googleKey = process.env.GOOGLE_API_KEY;
+const useAi = !args.includes('--no-ai') && !!process.env.ANTHROPIC_API_KEY;
 
 // ---------- Email drafts ----------
 // The opening line is about the single worst problem, in words a business owner understands.
@@ -39,6 +43,7 @@ const HOOKS = {
   down: (h) => [`${h} is not loading`, `I tried to visit ${h} today and it didn't load at all.`],
   http5xx: (h) => [`${h} is showing a server error`, `I visited ${h} today and got a server error page instead of your site.`],
   'error-page': (h, i) => [`${h} is showing an error`, `I visited ${h} today and it shows an error instead of your site: ${i.title.replace(/^The site shows /, '')}.`],
+  blacklisted: (h) => [`Google is warning visitors away from ${h}`, `Google currently lists ${h} as unsafe, so Chrome shows visitors a red "Dangerous site" warning before they reach you.`],
   cloaking: (h) => [`${h} may be hacked (hidden spam for Google)`, `While checking ${h}, I found that Google is being shown hidden spam pages that your visitors don't see. This is a known WordPress hack that slowly wipes out search rankings.`],
   'cloaking-redirect': (h) => [`${h} may be hacked`, `While checking ${h}, I found that Google's crawler is being redirected to a different website. That's usually a sign of a hack.`],
   'mobile-redirect': (h, i) => [`${h} is sending phone visitors to another site`, `When someone opens ${h} on a phone from Google search, they are redirected to another website (${i.detail.match(/on ([^.]+)\./)?.[1] ?? 'a spam site'}). That's a common WordPress hack.`],
@@ -83,7 +88,7 @@ if (!fs.existsSync(input)) {
   process.exit(1);
 }
 const sites = parseCsv(fs.readFileSync(input, 'utf8')).filter((s) => s.url);
-console.log(`Checking ${sites.length} sites${speed ? ' (with PageSpeed, about 30 s each)' : ''}…\n`);
+console.log(`Checking ${sites.length} sites${speed ? ' (with PageSpeed, about 30 s each)' : ''}${googleKey ? '' : '. No GOOGLE_API_KEY, so the Google blacklist check is skipped'}…\n`);
 
 const results = new Array(sites.length);
 let next = 0;
@@ -133,6 +138,29 @@ sites.forEach((site, i) => {
 });
 leads.sort((a, b) => b.score - a.score);
 
+// Claude rewrites each template draft into a personal email, using only the findings above.
+if (useAi && leads.length) {
+  console.log(`\nWriting ${leads.length} emails with Claude…`);
+  let n = 0, failed = 0;
+  const queue = [...leads];
+  await Promise.all(Array.from({ length: 3 }, async () => {
+    for (let lead; (lead = queue.shift()); ) {
+      try {
+        const ai = await aiDraft(lead.site, lead.r, lead.traffic);
+        if (ai) Object.assign(lead, ai, { byAi: true });
+        else failed++;
+      } catch (e) {
+        failed++;
+        if (failed === 1) console.error(`⚠️  Claude: ${e.message} (keeping the template email)`);
+      }
+      process.stdout.write(`\r${++n}/${leads.length}`);
+    }
+  }));
+  console.log(failed ? `\n${failed} kept the template email.` : '');
+} else if (!useAi) {
+  console.log('\nNo ANTHROPIC_API_KEY (or --no-ai), so emails use the built-in templates.');
+}
+
 const md = [
   `# Outreach drafts (${new Date().toLocaleString('en-GB')})`,
   '',
@@ -141,14 +169,15 @@ const md = [
   'Before sending each one: open the site yourself and confirm the problem, send from your own email, one at a time.',
   'Business addresses only, and honour every "no".',
   '',
-  ...leads.flatMap(({ site, r, email, subject, body, score, traffic }) => [
+  ...leads.flatMap(({ site, r, email, subject, body, score, traffic, ai_idea, byAi }) => [
     '---',
     '',
     `## ${score}/100 · ${new URL(r.url).hostname} (${r.issues[0].severity})`,
     '',
-    [site.business, site.category, site.city, site.phone && `☎ ${site.phone}`, site.reviews !== undefined && site.reviews !== '' && `${site.reviews} Google reviews`, `traffic: ${traffic}`]
+    [site.business, site.category, site.city, site.phone && `☎ ${site.phone}`, site.reviews !== undefined && site.reviews !== '' && `${site.reviews} Google reviews`, `traffic: ${traffic}`, byAi ? '✍️ written by Claude' : 'template']
       .filter(Boolean)
       .join(' · ') + '  ',
+    ...(ai_idea ? [`**AI idea pitched:** ${ai_idea}  `] : []),
     `**To:** ${email || '_no email found: use the contact form or phone_'}${r.emails?.length > 1 ? `  (also: ${r.emails.slice(1, 3).join(', ')})` : ''}  `,
     `**Subject:** ${subject}`,
     '',

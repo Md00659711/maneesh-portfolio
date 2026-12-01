@@ -1,6 +1,6 @@
 // GET /api/site-check?url=example.com: the free "Is my WordPress site hacked?" checker.
 // A Vercel serverless function (the rest of the site stays static). The checks live in lib/site-checks.mjs,
-// shared with the outreach script. Uses no paid services or keys.
+// shared with the outreach script. Set GOOGLE_API_KEY in Vercel to add the Google blacklist check.
 
 import { analyse } from '../lib/site-checks.mjs';
 
@@ -28,7 +28,7 @@ export default async function handler(req, res) {
 
   const url = String(req.query.url ?? '').slice(0, 300);
   try {
-    const r = await analyse(url, { speed: false, emails: false, cloaking: true });
+    const r = await analyse(url, { googleKey: process.env.GOOGLE_API_KEY, speed: false, emails: false, cloaking: true });
     return res.status(200).json({
       url: r.url,
       reachable: r.reachable,
@@ -36,6 +36,7 @@ export default async function handler(req, res) {
       title: r.title,
       wordpress: r.wordpress,
       ssl: r.ssl && { ok: r.ssl.ok, daysLeft: r.ssl.daysLeft },
+      safeBrowsing: r.safeBrowsing === null ? 'skipped' : r.safeBrowsing.length ? r.safeBrowsing : 'clean',
       issues: r.issues,
       checks: r.checks,
     });
