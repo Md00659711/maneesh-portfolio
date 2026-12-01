@@ -22,6 +22,7 @@ export async function getOgPages(): Promise<OgPage[]> {
     { slug: HACKED.slug, eyebrow: '24/7 emergency · UK · US · EU', title: 'Hacked WordPress repair', subtitle: 'Malware and back doors removed, Google warning lifted, the hole closed. Fixed price, no fix no fee.', tags: ['Malware removal', '24/7', '30-day guarantee'] },
     { slug: 'free-wordpress-speed-test', eyebrow: 'Free tool', title: 'Free WordPress speed test', subtitle: 'Check Core Web Vitals and see what slows your WordPress site down, in plain English.', tags: ['Core Web Vitals', 'PageSpeed', 'WordPress'] },
     { slug: 'wordpress-hacked-checker', eyebrow: 'Free tool', title: 'Is my WordPress site hacked?', subtitle: 'Free checker for spam redirects, hidden spam shown to Google, injected scripts and blacklisting.', tags: ['Malware', 'Security', 'WordPress'] },
+    { slug: 'contact', eyebrow: 'Contact · reply within hours', title: 'Tell me what you need', subtitle: 'AI automation, WordPress fixes and new builds for UK, US and EU businesses. Free estimate, emergencies 24/7.', tags: ['Free estimate', 'WhatsApp', '24/7'] },
     { slug: 'cv', eyebrow: 'CV / Résumé', title: PROFILE.name, subtitle: `${PROFILE.role} · ${PROFILE.speciality} · 6+ years · ${PROFILE.location}`, tags: ['Download PDF'] },
     { slug: 'blog', eyebrow: 'Blog', title: 'Notes from the WordPress trenches', subtitle: 'Plain-English guides on speed, fixes, security and WooCommerce.', tags: ['Performance', 'Security', 'WooCommerce'] },
     ...posts.map((p) => ({

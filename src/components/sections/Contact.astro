@@ -3,6 +3,7 @@ import Block from '@/components/ui/Block.astro';
 import { PROFILE } from '@/data/profile';
 import { mailLink, EMAIL_CODE } from '@/lib/mail';
 import WhatsAppButton from '@/components/ui/WhatsAppButton.astro';
+import ContactForm from '@/components/ui/ContactForm.astro';
 ---
 
 <Block id="contact" block="core/publish" class="contact-block">
@@ -15,8 +16,12 @@ import WhatsAppButton from '@/components/ui/WhatsAppButton.astro';
       <p class="contact__lead">
         I'm open to full-time roles and freelance work: custom themes, Gutenberg blocks, WooCommerce, performance audits.
       </p>
+      <div class="contact__form">
+        <ContactForm source="home" />
+      </div>
+      <p class="contact__or mono">or reach me directly</p>
       <div class="contact__actions">
-        <a {...mailLink()} class="btn btn--primary contact__publish" data-magnetic>
+        <a {...mailLink()} class="btn contact__publish" data-magnetic>
           Publish → Say hello
         </a>
         <a href={PROFILE.links.booking} target="_blank" rel="noopener" class="btn" data-magnetic>📅 Book a free 30-min call</a>
@@ -105,6 +110,14 @@ import WhatsAppButton from '@/components/ui/WhatsAppButton.astro';
     margin-top: 20px;
     max-width: 520px;
     color: var(--text-muted);
+  }
+  .contact__form {
+    margin-top: 26px;
+  }
+  .contact__or {
+    margin-top: 22px;
+    font-size: 12px;
+    color: var(--text-faint);
   }
   .contact__actions {
     display: flex;

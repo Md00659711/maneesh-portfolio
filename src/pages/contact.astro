@@ -1,0 +1,143 @@
+---
+// Contact page: the form, plus every other way to reach Maneesh. Linked from the footer and the services page.
+// /contact/?need=hacked (or ai, website, speed, woocommerce, care, job) preselects the topic.
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import ContactForm from '@/components/ui/ContactForm.astro';
+import WhatsAppButton from '@/components/ui/WhatsAppButton.astro';
+import { PROFILE } from '@/data/profile';
+import { mailLink } from '@/lib/mail';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: `Contact ${PROFILE.name}`,
+  url: new URL('/contact/', Astro.site).href,
+  about: { '@type': 'Person', name: PROFILE.name, jobTitle: PROFILE.role, url: Astro.site?.href },
+};
+---
+
+<BaseLayout
+  title={`Contact ${PROFILE.firstName}: AI Automation & WordPress Developer`}
+  description="Contact Maneesh, an AI automation and WordPress developer for UK, US and EU businesses. Send a message, book a free call or WhatsApp for urgent help, 24/7."
+  jsonLd={[schema]}
+>
+  <section class="section page">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Contact', href: '/contact/' }]} />
+
+      <header class="head" data-reveal>
+        <p class="head__eyebrow mono">// contact</p>
+        <h1 class="head__title">Tell me what you <span>need</span></h1>
+        <p class="head__lead">
+          A broken site, an AI idea or a new project: send a few lines and I'll reply with next steps and a free estimate,
+          usually within a few hours. Emergencies are answered 24/7.
+        </p>
+      </header>
+
+      <div class="layout">
+        <div class="card" data-reveal>
+          <ContactForm source="contact-page" />
+        </div>
+
+        <aside class="side" aria-label="Other ways to reach me">
+          <div class="side__box">
+            <p class="side__title">🚨 Site down or hacked?</p>
+            <p class="side__text">WhatsApp is fastest. Send the site address and what you see.</p>
+            <WhatsAppButton text="Hi Maneesh, urgent website problem. Site: " label="WhatsApp now (24/7)" place="contact-page" />
+          </div>
+          <div class="side__box">
+            <p class="side__title">📅 Prefer to talk?</p>
+            <p class="side__text">Book a free 30-minute call at a time that suits you.</p>
+            <a href={PROFILE.links.booking} target="_blank" rel="noopener" class="btn" data-book>Pick a call time</a>
+          </div>
+          <div class="side__box">
+            <p class="side__title">✉️ Email</p>
+            <p class="side__text">Or write directly from your own email app.</p>
+            <a {...mailLink('Project enquiry')} class="btn">Open email</a>
+          </div>
+          <ul class="side__facts mono">
+            <li>Based in India · works with UK, US & EU</li>
+            <li>Fixed price agreed before work starts</li>
+            <li>Free estimate · no obligation</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-top: 140px;
+  }
+  .head {
+    max-width: 780px;
+    margin-block: 24px 36px;
+  }
+  .head__eyebrow {
+    font-size: 13px;
+    color: var(--accent);
+  }
+  .head__title {
+    margin-top: 14px;
+    font-size: clamp(40px, 7vw, 76px);
+  }
+  .head__title span {
+    background: var(--grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .head__lead {
+    margin-top: 18px;
+    font-size: clamp(17px, 1.7vw, 20px);
+    color: var(--text-muted);
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    padding-bottom: 80px;
+  }
+  .card {
+    padding: clamp(18px, 3vw, 30px);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .side__box {
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .side__title {
+    font: 600 16px var(--font-display);
+  }
+  .side__text {
+    margin: 6px 0 12px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .side__facts {
+    display: grid;
+    gap: 6px;
+    padding: 4px 2px;
+    list-style: none;
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

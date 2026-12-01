@@ -1,6 +1,7 @@
 ---
 // Freelance landing page: the page that should rank for "hire a WordPress developer" style searches.
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactForm from '@/components/ui/ContactForm.astro';
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import Facts from '@/components/hire/Facts.astro';
 import ServiceCards from '@/components/hire/ServiceCards.astro';
@@ -246,10 +247,13 @@ const proof = [
           Tell me what you need. You'll get a reply within a day and a free written estimate before any work starts. Fixed price, 7 days of free support included.
         </p>
         <div class="final__cta">
-          <a {...mailLink('Freelance WordPress project')} class="btn btn--primary" data-magnetic>Hire me →</a>
+          <a href="#start-form" class="btn btn--primary" data-magnetic>Send a message ↓</a>
           <a href={PROFILE.links.booking} target="_blank" rel="noopener" class="btn">📅 Book a free call</a>
           <a href="/free-wordpress-speed-test/" class="btn">⚡ Free speed test</a>
           <a href={PROFILE.links.linkedin} class="btn" target="_blank" rel="noopener">Message on LinkedIn ↗</a>
+        </div>
+        <div class="final__form" id="start-form">
+          <ContactForm source="hire" />
         </div>
       </section>
     </div>
@@ -655,6 +659,17 @@ const proof = [
     margin: 18px auto 0;
     max-width: 560px;
     color: #a1a8b8;
+  }
+  .final__form {
+    /* The panel is always dark, so the form gets the dark palette in both themes. */
+    --bg: #0e1016;
+    --line-strong: #343947;
+    --text-muted: #a1a8b8;
+    --text-faint: #8a90a0;
+    max-width: 760px;
+    margin: 40px auto 0;
+    text-align: left;
+    scroll-margin-top: 110px;
   }
   .final__cta {
     display: flex;

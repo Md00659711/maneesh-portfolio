@@ -24,7 +24,7 @@ export async function siteSummary(site: URL | undefined): Promise<string> {
 - Clients: mainly businesses in ${FREELANCE.markets.map((m) => m.country).join(', ')}
 - Pricing: ${FREELANCE.pricing}. Free: ${FREELANCE.offers.map((o) => o.title.toLowerCase()).join('; ')}
 - Free tools: [WordPress speed test](${url('/free-wordpress-speed-test/')}), [WordPress hacked site checker](${url('/wordpress-hacked-checker/')})
-- Contact: ${url('/#contact')}
+- Contact: ${url('/contact/')}
 - Hire page: ${url('/hire/')}
 
 ## Services
@@ -80,6 +80,7 @@ ${FREELANCE.faq.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}
 - [Hacked WordPress repair, 24/7](${url(`/${HACKED.slug}/`)})
 - [Free WordPress speed test](${url('/free-wordpress-speed-test/')})
 - [Free WordPress hacked site checker](${url('/wordpress-hacked-checker/')})
+- [Contact form](${url('/contact/')})
 - [Projects and case studies](${url('/projects/')})
 - [Blog](${url('/blog/')})
 - [CV](${url('/cv/')})

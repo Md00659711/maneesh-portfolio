@@ -1,0 +1,307 @@
+---
+// Contact form: emails the enquiry to Maneesh through Web3Forms (the same free key as the chat), so it works for
+// visitors whose browser has no email app. Used on /contact/, the home contact section and the hire page.
+// `source` names where it was sent from (it appears in the email subject and in GA4).
+import { PROFILE } from '@/data/profile';
+import { EMAIL_CODE } from '@/lib/mail';
+import { leadKeyCode } from '@/lib/lead';
+
+interface Props {
+  source: string;
+  id?: string;
+}
+const { source, id = `contact-${source}` } = Astro.props;
+
+const NEEDS = [
+  { value: 'hacked', label: 'Hacked or broken website (urgent)' },
+  { value: 'ai', label: 'AI automation / AI assistant' },
+  { value: 'website', label: 'New website or redesign' },
+  { value: 'speed', label: 'Speed, SEO or Core Web Vitals' },
+  { value: 'woocommerce', label: 'WooCommerce / online shop' },
+  { value: 'care', label: 'Ongoing WordPress care' },
+  { value: 'job', label: 'Job or contract role' },
+  { value: 'other', label: 'Something else' },
+];
+const BUDGETS = ['Not sure yet', 'Under £500 / $600', '£500 to £2,000 / $600 to $2,500', '£2,000 to £5,000 / $2,500 to $6,000', '£5,000+ / $6,000+'];
+---
+
+<form class="cf" data-contact-form data-source={source} data-lead={leadKeyCode()} data-mail={EMAIL_CODE} data-booking={PROFILE.links.booking} novalidate>
+  <div class="cf__grid" data-cf-fields>
+    <div class="cf__field">
+      <label for={`${id}-name`}>Your name</label>
+      <input id={`${id}-name`} name="name" type="text" autocomplete="name" maxlength="80" required />
+    </div>
+    <div class="cf__field">
+      <label for={`${id}-email`}>Email</label>
+      <input id={`${id}-email`} name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@business.com" required />
+    </div>
+    <div class="cf__field">
+      <label for={`${id}-need`}>What do you need?</label>
+      <select id={`${id}-need`} name="need" required>
+        <option value="" selected disabled>Choose one</option>
+        {NEEDS.map((n) => <option value={n.value}>{n.label}</option>)}
+      </select>
+    </div>
+    <div class="cf__field">
+      <label for={`${id}-website`}>Website <span>(optional)</span></label>
+      <input id={`${id}-website`} name="website" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourbusiness.com" />
+    </div>
+    <div class="cf__field cf__field--wide">
+      <label for={`${id}-budget`}>Budget <span>(optional)</span></label>
+      <select id={`${id}-budget`} name="budget">
+        {BUDGETS.map((b) => <option value={b}>{b}</option>)}
+      </select>
+    </div>
+    <div class="cf__field cf__field--wide">
+      <label for={`${id}-message`}>How can I help?</label>
+      <textarea id={`${id}-message`} name="message" rows="5" maxlength="3000" placeholder="What is happening, or what would you like built? Error messages and links help." required></textarea>
+    </div>
+    <!-- Bots fill every field; people never see this one. -->
+    <div class="cf__trap" aria-hidden="true">
+      <label for={`${id}-company`}>Leave this empty</label>
+      <input id={`${id}-company`} name="company_site" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <div class="cf__foot cf__field--wide">
+      <button type="submit" class="btn btn--primary" data-cf-submit>Send message →</button>
+      <p class="cf__note">Reply within a few hours, emergencies 24/7. Your details are only used to reply to you.</p>
+    </div>
+    <p class="cf__msg cf__field--wide" data-cf-msg role="alert"></p>
+  </div>
+
+  <div class="cf__done" data-cf-done hidden tabindex="-1">
+    <p class="cf__done-title">✓ Message sent</p>
+    <p class="cf__done-text" data-cf-done-text></p>
+    <div class="cf__done-actions" data-cf-done-actions></div>
+  </div>
+</form>
+
+<style>
+  .cf {
+    width: 100%;
+  }
+  .cf__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+  }
+  .cf__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .cf__field--wide {
+    grid-column: 1 / -1;
+  }
+  .cf label {
+    font: 500 13px var(--font-display);
+    color: var(--text-muted);
+  }
+  .cf label span {
+    color: var(--text-faint);
+    font-weight: 400;
+  }
+  .cf input,
+  .cf select,
+  .cf textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 15px/1.4 var(--font-body, inherit);
+  }
+  .cf select {
+    appearance: auto;
+  }
+  .cf textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+  .cf input:focus,
+  .cf select:focus,
+  .cf textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  .cf [aria-invalid='true'] {
+    border-color: var(--hot);
+  }
+  .cf__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .cf__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin-top: 4px;
+  }
+  .cf__note {
+    flex: 1 1 220px;
+    font-size: 13px;
+    color: var(--text-faint);
+  }
+  .cf__msg {
+    min-height: 1em;
+    font-size: 14px;
+    color: var(--hot);
+  }
+  .cf__msg:empty {
+    display: none;
+  }
+  .cf__done {
+    padding: 22px;
+    border: 1px solid color-mix(in srgb, var(--ok) 50%, var(--line));
+    border-radius: var(--radius-lg, 18px);
+    background: color-mix(in srgb, var(--ok) 8%, transparent);
+  }
+  .cf__done:focus {
+    outline: none;
+  }
+  .cf__done-title {
+    font: 600 20px var(--font-display);
+    color: var(--ok);
+  }
+  .cf__done-text {
+    margin-top: 8px;
+    color: var(--text-muted);
+  }
+  .cf__done-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  @media (max-width: 600px) {
+    .cf__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  import { sendLead, track, isEmail } from '@/lib/lead';
+  import { whatsappLink } from '@/lib/whatsapp';
+
+  function link(label: string, attrs: Record<string, string>, primary = false) {
+    const a = document.createElement('a');
+    a.className = primary ? 'btn btn--primary' : 'btn';
+    a.textContent = label;
+    Object.entries(attrs).forEach(([k, v]) => a.setAttribute(k, v));
+    return a;
+  }
+
+  function initContactForms() {
+    document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+      if (form.dataset.ready) return;
+      form.dataset.ready = '1';
+
+      const fields = form.querySelector<HTMLElement>('[data-cf-fields]')!;
+      const msg = form.querySelector<HTMLElement>('[data-cf-msg]')!;
+      const done = form.querySelector<HTMLElement>('[data-cf-done]')!;
+      const submit = form.querySelector<HTMLButtonElement>('[data-cf-submit]')!;
+      const need = form.elements.namedItem('need') as HTMLSelectElement;
+
+      // /contact/?need=hacked preselects the topic, so other pages can link straight to the right form.
+      const wanted = new URLSearchParams(location.search).get('need');
+      if (wanted && [...need.options].some((o) => o.value === wanted)) need.value = wanted;
+
+      let started = false;
+      form.addEventListener('input', () => {
+        if (!started) {
+          started = true;
+          track('form_start', { form: 'contact', source: form.dataset.source });
+        }
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (submit.disabled) return;
+        const data = new FormData(form);
+        const get = (k: string) => String(data.get(k) ?? '').trim();
+        const v = { name: get('name'), email: get('email'), need: get('need'), website: get('website'), budget: get('budget'), message: get('message') };
+        const needLabel = need.selectedOptions[0]?.textContent?.trim() ?? v.need;
+
+        form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+        const problems: [string, string][] = [];
+        if (!v.name) problems.push(['name', 'your name']);
+        if (!isEmail(v.email)) problems.push(['email', 'a valid email address']);
+        if (!v.need) problems.push(['need', 'what you need']);
+        if (v.message.length < 10) problems.push(['message', 'a short message (at least 10 characters)']);
+        if (problems.length) {
+          problems.forEach(([k]) => (form.elements.namedItem(k) as HTMLElement | null)?.setAttribute('aria-invalid', 'true'));
+          msg.textContent = `Please add ${problems.map(([, t]) => t).join(', ')}.`;
+          (form.elements.namedItem(problems[0][0]) as HTMLElement | null)?.focus();
+          return;
+        }
+        msg.textContent = '';
+
+        // A filled hidden field means a bot: pretend it worked and send nothing.
+        const isBot = get('company_site') !== '';
+        const subject = `${v.need === 'hacked' ? '🚨 ' : ''}Website contact (${needLabel}): ${v.name}`;
+        const body =
+          `Name: ${v.name}\nEmail: ${v.email}\nNeed: ${needLabel}\nBudget: ${v.budget || '-'}\nWebsite: ${v.website || '-'}\n\n${v.message}`;
+
+        submit.disabled = true;
+        submit.textContent = 'Sending…';
+        const sent = isBot
+          ? true
+          : await sendLead(form.dataset.lead ?? '', {
+              subject,
+              from_name: 'Website contact form',
+              name: v.name,
+              email: v.email,
+              replyto: v.email,
+              need: needLabel,
+              budget: v.budget || '-',
+              website: v.website || '-',
+              message: v.message,
+              page: location.href,
+              source: form.dataset.source ?? '',
+            });
+        submit.disabled = false;
+        submit.textContent = 'Send message →';
+
+        const actions = done.querySelector<HTMLElement>('[data-cf-done-actions]')!;
+        actions.replaceChildren();
+        const waText = `Hi Maneesh, I just sent the contact form (${needLabel}):\n${v.message.slice(0, 500)}`;
+
+        if (sent) {
+          if (!isBot) track('generate_lead', { method: 'contact_form', need: v.need, source: form.dataset.source });
+          done.querySelector<HTMLElement>('.cf__done-title')!.textContent = '✓ Message sent';
+          done.querySelector('[data-cf-done-text]')!.textContent =
+            v.need === 'hacked'
+              ? `Thanks ${v.name}. I'll look at it as soon as possible, 24/7, and email ${v.email}. For the fastest reply, message me on WhatsApp too.`
+              : `Thanks ${v.name}. I'll reply to ${v.email}, usually within a few hours. Want to pick a call time now?`;
+          actions.append(
+            link('📅 Book a free call', { href: form.dataset.booking ?? '#', target: '_blank', rel: 'noopener', 'data-book': '' }, v.need !== 'hacked'),
+            link('WhatsApp me', { href: whatsappLink(waText), target: '_blank', rel: 'noopener', 'data-wa': `contact-form-${form.dataset.source}` }, v.need === 'hacked'),
+          );
+          fields.hidden = true;
+          done.hidden = false;
+          form.reset();
+          done.focus();
+        } else {
+          // The service failed: hand over a prefilled email and WhatsApp so the enquiry is not lost.
+          track('generate_lead', { method: 'contact_form_fallback', need: v.need, source: form.dataset.source });
+          msg.textContent = "Sorry, the form couldn't send just now. Use one of these instead; your message is already filled in.";
+          actions.append(
+            link('✉️ Send by email', { href: '/#contact', 'data-mail': form.dataset.mail ?? '', 'data-subject': subject, 'data-body': body }, true),
+            link('WhatsApp me', { href: whatsappLink(`${waText}\n\nEmail: ${v.email}`), target: '_blank', rel: 'noopener', 'data-wa': `contact-form-fallback` }),
+          );
+          done.querySelector('[data-cf-done-text]')!.textContent = '';
+          done.querySelector<HTMLElement>('.cf__done-title')!.textContent = 'Send it another way';
+          done.hidden = false;
+        }
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', initContactForms);
+</script>
