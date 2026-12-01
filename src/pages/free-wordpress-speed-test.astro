@@ -6,6 +6,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import { PROFILE, FREELANCE } from '@/data/profile';
 import { mailLink } from '@/lib/mail';
+import { leadKeyCode } from '@/lib/lead';
+import { whatsappLink } from '@/lib/whatsapp';
 
 const faq = [
   {
@@ -95,15 +97,33 @@ const schema = [
         <ol class="issues" data-r-issues></ol>
 
         <div class="fix">
-          <div>
+          <div class="fix__copy">
             <p class="fix__eyebrow mono"><span class="live-dot"></span> Available to fix this</p>
-            <h2 class="fix__title">Want these problems fixed?</h2>
+            <h2 class="fix__title">Get a free fix plan by email</h2>
             <p class="fix__text">
-              Send me this report and I'll reply with a free, fixed-price estimate, with 7 days of free
-              support after the fix.
+              I'll check your site by hand and email you what to fix first, with a fixed price, usually within a few
+              hours. No sign-up, no newsletter.
             </p>
           </div>
-          <a class="btn btn--primary" data-r-cta {...mailLink()}>Get it fixed →</a>
+
+          <form class="plan" data-plan-form data-lead={leadKeyCode()} novalidate>
+            <label class="plan__label mono" for="plan-email">Your email</label>
+            <div class="plan__row">
+              <input id="plan-email" name="email" type="email" autocomplete="email" placeholder="you@business.com" required />
+              <button type="submit" class="btn btn--primary">Send me the fix plan →</button>
+            </div>
+            <input type="checkbox" name="botcheck" class="plan__trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <p class="plan__msg" data-plan-msg role="status" aria-live="polite"></p>
+            <p class="plan__alt">
+              Prefer to talk? <a data-r-cta {...mailLink()}>Email me</a> or
+              <a href={whatsappLink()} data-r-wa data-wa="speed-test" target="_blank" rel="noopener">WhatsApp</a>.
+            </p>
+          </form>
+
+          <div class="plan__done" data-plan-done hidden>
+            <p class="plan__done-title">✅ Got it. Your fix plan is on its way.</p>
+            <p class="fix__text" data-plan-done-text></p>
+          </div>
         </div>
       </div>
 
@@ -122,7 +142,7 @@ const schema = [
           }
         </div>
         <p class="info__more">
-          Need more than a test? <a href="/hire/">Hire a freelance WordPress developer →</a>
+          Worried about malware? Try the <a href="/wordpress-hacked-checker/">free hacked site checker</a>. Need more than a test? <a href="/hire/">Hire a freelance WordPress developer →</a>
         </p>
       </section>
     </div>
@@ -423,6 +443,71 @@ const schema = [
     max-width: 560px;
     color: #a1a8b8;
   }
+  .fix__copy {
+    flex: 1 1 320px;
+  }
+  .plan {
+    flex: 1 1 380px;
+  }
+  .plan__label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: #a1a8b8;
+  }
+  .plan__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .plan input[type='email'] {
+    flex: 1 1 220px;
+    min-width: 0;
+    height: 50px;
+    padding: 0 18px;
+    border: 1px solid #343947;
+    border-radius: 999px;
+    background: #0d0f14;
+    color: #eef0f5;
+    font: inherit;
+    font-size: 16px;
+  }
+  .plan input[type='email']:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .plan .btn {
+    height: 50px;
+  }
+  .plan__trap {
+    position: absolute;
+    left: -9999px;
+  }
+  .plan__msg:empty {
+    display: none;
+  }
+  .plan__msg {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #ff9aa3;
+  }
+  .plan__alt {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #a1a8b8;
+  }
+  .plan__alt a {
+    color: #eef0f5;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .plan__done {
+    flex: 1 1 380px;
+  }
+  .plan__done-title {
+    font-size: 18px;
+    font-weight: 600;
+  }
 
   .info {
     margin-top: clamp(64px, 9vw, 110px);
@@ -462,6 +547,8 @@ const schema = [
 
 <script>
   import { PROFILE, FREELANCE } from '@/data/profile';
+  import { sendLead, track, isEmail } from '@/lib/lead';
+  import { whatsappLink } from '@/lib/whatsapp';
 
   const API = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed';
   const CATEGORIES = [
@@ -506,6 +593,52 @@ const schema = [
     const report = document.querySelector<HTMLElement>('[data-speed-report]')!;
     const error = document.querySelector<HTMLElement>('[data-speed-error]')!;
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const planForm = document.querySelector<HTMLFormElement>('[data-plan-form]')!;
+    const planMsg = document.querySelector<HTMLElement>('[data-plan-msg]')!;
+    const planDone = document.querySelector<HTMLElement>('[data-plan-done]')!;
+    let lastReport: { target: string; host: string; strategy: string; perf: string; text: string } | null = null;
+
+    const resetPlan = () => {
+      planForm.hidden = false;
+      planDone.hidden = true;
+      planMsg.textContent = '';
+    };
+
+    // "Send me the fix plan": the report and the visitor's email go to Maneesh's inbox as a lead.
+    planForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(planForm);
+      if (data.get('botcheck')) return;
+      const email = String(data.get('email') ?? '').trim();
+      if (!isEmail(email)) {
+        planMsg.textContent = 'Please enter a valid email address, so I can send the plan.';
+        return;
+      }
+      if (!lastReport) return;
+      const submit = planForm.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      submit.disabled = true;
+      planMsg.textContent = '';
+      const r = lastReport;
+      const sent = await sendLead(planForm.dataset.lead ?? '', {
+        subject: `Speed test lead: ${r.host}${r.perf ? ` (performance ${r.perf}/100)` : ''}`,
+        from_name: 'Speed test',
+        email,
+        replyto: email,
+        website: r.target,
+        message: r.text,
+        page: location.href,
+      });
+      submit.disabled = false;
+      if (sent) {
+        track('generate_lead', { method: 'speed_test', score: r.perf });
+        document.querySelector('[data-plan-done-text]')!.textContent =
+          `I'll look at ${r.host} and email ${email} with what to fix first and a fixed price, usually within a few hours. If it's urgent, message me on WhatsApp.`;
+        planForm.hidden = true;
+        planDone.hidden = false;
+      } else {
+        planMsg.textContent = "Sorry, that didn't send. Please use the email or WhatsApp link below. Your results are already filled in.";
+      }
+    });
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -609,9 +742,22 @@ const schema = [
       }
 
       const body = [`Hi ${PROFILE.firstName},`, '', `I ran your free speed test on ${target} (${strategy}):`, ...summary.map((s) => `- ${s}`), '', ...(issues.length ? ['Top issues:', ...issues.map((a) => `- ${a.title}`), ''] : []), 'Could you send me an estimate to fix this?'].join('\n');
+      const host = new URL(target).hostname;
       const cta = document.querySelector<HTMLAnchorElement>('[data-r-cta]')!;
-      cta.dataset.subject = `Speed fix for ${new URL(target).hostname}`;
+      cta.dataset.subject = `Speed fix for ${host}`;
       cta.dataset.body = body;
+      document.querySelector<HTMLAnchorElement>('[data-r-wa]')!.href = whatsappLink(
+        `Hi ${PROFILE.firstName}, I ran your speed test on ${target} (${strategy}). ${summary[0] ?? ''}. Can you help me fix it?`,
+      );
+      const perf = lh?.categories?.performance?.score;
+      lastReport = {
+        target,
+        host,
+        strategy,
+        perf: perf == null ? '' : String(Math.round(perf * 100)),
+        text: [`Site: ${target} (${strategy})`, '', ...summary.map((s) => `- ${s}`), '', ...(issues.length ? ['Top issues:', ...issues.map((a) => `- ${a.title}`)] : ['No major issues found.'])].join('\n'),
+      };
+      resetPlan();
 
       report.hidden = false;
       report.scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -8,3 +8,8 @@ npm-debug.log*
 .vscode/*
 !.vscode/extensions.json
 .vercel/
+
+# Outreach lists and results (other businesses’ data, keep it out of git)
+outreach/sites.csv
+outreach/out/
+outreach/no-website.csv

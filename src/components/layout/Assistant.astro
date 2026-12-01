@@ -5,7 +5,8 @@
 // Web3Forms (set PUBLIC_WEB3FORMS_KEY). Without a key it falls back to a prefilled email the visitor sends.
 import { getCollection } from 'astro:content';
 import { PROFILE, TEAMS, INTERESTS, STATS } from '@/data/profile';
-import { EMAIL_CODE, LEAD_KEY_CODE } from '@/lib/mail';
+import { EMAIL_CODE } from '@/lib/mail';
+import { leadKeyCode } from '@/lib/lead';
 import { WHATSAPP_NUMBER, whatsappLink } from '@/lib/whatsapp';
 import { SKILL_GROUPS } from '@/data/skills';
 import { EXPERIENCE, EDUCATION } from '@/data/experience';
@@ -104,9 +105,7 @@ const chatData = {
   // Web3Forms access keys are public by design (they only allow sending to the owner's inbox), so the key is
   // kept here as the default. PUBLIC_WEB3FORMS_KEY overrides it if it ever changes.
   // Encoded (reversed + base64) so the raw key never appears in the HTML; decoded only when a message is sent.
-  leadKey: import.meta.env.PUBLIC_WEB3FORMS_KEY
-    ? Buffer.from([...import.meta.env.PUBLIC_WEB3FORMS_KEY].reverse().join('')).toString('base64')
-    : LEAD_KEY_CODE,
+  leadKey: leadKeyCode(),
   mailCode: EMAIL_CODE,
   booking: PROFILE.links.booking,
   name: PROFILE.firstName,
@@ -481,7 +480,7 @@ const chatData = {
 </style>
 
 <script>
-  import { decodeMail } from '@/lib/mail';
+  import { sendLead } from '@/lib/lead';
   type Topic = { keys: string[]; text: string; lead?: string; link?: { label: string; href: string; mail?: string } };
   type Data = {
     topics: Topic[];
@@ -655,26 +654,15 @@ const chatData = {
       const status = await say('Sending your message…');
       let sent = false;
       if (data.leadKey) {
-        try {
-          // FormData (not JSON) keeps this a "simple" CORS request, so the browser sends no preflight.
-          const body = new FormData();
-          const fields: Record<string, string> = {
-            access_key: decodeMail(data.leadKey),
-            subject,
-            from_name: 'Website chat',
-            email: lead.email,
-            replyto: lead.email,
-            website: lead.site || '-',
-            message: lead.issue,
-            page,
-            botcheck: '',
-          };
-          Object.entries(fields).forEach(([k, v]) => body.append(k, v));
-          const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body });
-          sent = res.ok && (await res.json()).success === true;
-        } catch {
-          sent = false;
-        }
+        sent = await sendLead(data.leadKey, {
+          subject,
+          from_name: 'Website chat',
+          email: lead.email,
+          replyto: lead.email,
+          website: lead.site || '-',
+          message: lead.issue,
+          page,
+        });
       }
       status.remove();
       if (sent) {

@@ -22,7 +22,7 @@ export async function siteSummary(site: URL | undefined): Promise<string> {
 - Available for: freelance WordPress projects, WordPress bug fixing and ongoing support
 - Clients: mainly businesses in ${FREELANCE.markets.map((m) => m.country).join(', ')}
 - Pricing: ${FREELANCE.pricing}. Free: ${FREELANCE.offers.map((o) => o.title.toLowerCase()).join('; ')}
-- Free tool: [WordPress speed test](${url('/free-wordpress-speed-test/')})
+- Free tools: [WordPress speed test](${url('/free-wordpress-speed-test/')}), [WordPress hacked site checker](${url('/wordpress-hacked-checker/')})
 - Contact: ${url('/#contact')}
 - Hire page: ${url('/hire/')}
 
@@ -69,6 +69,7 @@ ${FREELANCE.faq.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}
 - [AI automation for clinics](${url(`/${CLINICS.slug}/`)})
 - [Hacked WordPress repair, 24/7](${url(`/${HACKED.slug}/`)})
 - [Free WordPress speed test](${url('/free-wordpress-speed-test/')})
+- [Free WordPress hacked site checker](${url('/wordpress-hacked-checker/')})
 - [Projects and case studies](${url('/projects/')})
 - [Blog](${url('/blog/')})
 - [CV](${url('/cv/')})
