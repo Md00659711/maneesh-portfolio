@@ -2,7 +2,7 @@
 export const SITE = {
   name: 'Maneesh Singh Dhanik',
   shortName: 'Maneesh',
-  title: 'Maneesh Singh Dhanik (Manish Dhanik) — AI Automation & Full Stack Developer',
+  title: 'Maneesh Singh Dhanik — AI Automation & Full Stack Developer',
   description:
     'AI automation & full stack developer for businesses in the US, UK and Europe: AI assistants, workflow automation and web apps. Free AI consultation.',
   locale: 'en_GB',
