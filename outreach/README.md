@@ -38,24 +38,42 @@ By hand:
 - Local business directories, chamber of commerce member lists, industry associations.
 - Sites built with WordPress in a niche: BuiltWith or Wappalyzer lists.
 
-## Every day, by email (free)
+## Every day, automatically (free)
 
-`.github/workflows/daily-leads.yml` runs `outreach/daily.mjs` every morning at 08:00 India time. It searches a
-different UK city each day, checks up to 40 sites not checked before, and emails you the top leads, with the
-email drafts, all results and the no-website list attached. It never contacts the businesses.
+`.github/workflows/daily-leads.yml` runs `outreach/daily.mjs` every day at 08:00 UTC (08:00 London in winter,
+13:30 India). It:
 
-Setup once, in GitHub → repo → Settings → Secrets and variables → Actions:
+1. searches a different UK city each day and checks up to 40 sites not checked before;
+2. **emails up to 10 businesses by itself** (Monday to Friday), from your Gmail, one email each, ever;
+3. emails you a report: who was emailed, who wasn't and why (send those yourself), and the no-website list.
+
+A business is emailed automatically only when all of these are true (rules in `outreach/send.mjs`):
+
+- its worst problem is serious (hacked, security warning, error page, very slow, very old WordPress), not "site down";
+- the address is an info@/hello@/contact@-style address on the business's own domain;
+- it is a registered company on Companies House, not a sole trader (UK law needs a sole trader's consent first);
+- it was never emailed before (`outreach/sent.csv`) and is not on your do-not-contact list.
+
+Setup once, in GitHub → repo → Settings → Secrets and variables → Actions → Secrets:
 
 - `SMTP_USER`: your Gmail address.
 - `SMTP_PASS`: a Gmail **app password** (Google Account → Security → turn on 2-Step Verification → App passwords).
-- `MAIL_TO` (optional): where to send the list. Defaults to `SMTP_USER`.
+- `COMPANIES_HOUSE_KEY`: **needed for sending to work well.** Free: register at
+  developer.company-information.service.gov.uk → Your applications → Create an application (Live) → Create new
+  key → REST. Without it, only businesses with "Ltd" or "Limited" in their name are emailed, which is very few.
+- `DO_NOT_CONTACT`: emails or domains never to email, comma-separated. Add everyone who replies "no".
+- `MAIL_TO` (optional): where to send your report. Defaults to `SMTP_USER`.
 - `GOOGLE_API_KEY` (optional): the free PageSpeed key, for reliable speed results.
 
-Test it: GitHub → Actions → Daily leads → Run workflow (you can type a city). Locally: `npm run daily -- --city Leeds`.
+Pause the automatic emails (keep the report): Variables tab → `AUTO_SEND` = `off`. Change the daily limit:
+variable `MAX_SEND` (default 10, keep it under 30).
+
+Test it: GitHub → Actions → Daily leads → Run workflow (you can type a city). Locally,
+`npm run daily -- --city Leeds` shows who **would** be emailed without sending; add `--send` to really send.
 
 ## Rules (keep this legal and your reputation clean)
 
 - Business addresses only (info@, hello@, a named owner's work email), never personal ones.
-- Each email is personal and about a real problem you checked. No bulk sending from tools.
+- Each email is short, personal and about one real problem. Keep the daily limit low.
 - Every email has the opt-out line. Honour every "no" and never email that site again.
 - Send at most 20–30 a day from your own mailbox, so it doesn't get flagged as spam.

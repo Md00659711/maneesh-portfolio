@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // Daily leads: finds new UK small businesses in one city (a different city each day), checks up to 40 sites
-// that haven't been checked before, and emails you the list with the drafts attached. Nothing is sent to
-// the businesses. Runs every morning on GitHub Actions (.github/workflows/daily-leads.yml), or by hand:
+// that haven't been checked before, emails the safest leads automatically (see send.mjs for the rules), and
+// emails you a report with the rest. Runs every morning on GitHub Actions (.github/workflows/daily-leads.yml),
+// or by hand:
 //
-//   npm run daily                        # today's city
+//   npm run daily                        # today's city; shows who WOULD be emailed, sends nothing to them
 //   npm run daily -- --city "Leeds"      # a city of your choice
+//   npm run daily -- --send              # really email the businesses (GitHub does this with AUTO_SEND)
 //
 // Email needs SMTP_USER (your Gmail address) and SMTP_PASS (a Gmail app password) in .env or GitHub secrets.
 // MAIL_TO is optional (defaults to SMTP_USER). Without them the report is only saved in outreach/out/.
@@ -16,6 +18,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseCsv, csvCell } from './env.mjs';
+import { autoSend } from './send.mjs';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.join(dir, 'out');
@@ -37,6 +40,8 @@ const cityArg = args.includes('--city') ? args[args.indexOf('--city') + 1] : pro
 const day = Math.floor(Date.now() / 86400000);
 const city = cityArg?.trim() || CITIES[day % CITIES.length];
 const today = new Date().toISOString().slice(0, 10);
+const reallySend = (args.includes('--send') || process.env.AUTO_SEND === '1') && !!process.env.SMTP_USER && !!process.env.SMTP_PASS;
+const MAX_SEND = Number(process.env.MAX_SEND || 10);
 
 const domainOf = (u) => {
   try {
@@ -65,7 +70,7 @@ pending.sort((a, b) => Number(b.city === city) - Number(a.city === city));
 const batch = pending.slice(0, MAX_CHECKS);
 
 let leads = [];
-let draftsPath, resultsPath;
+let draftsPath, resultsPath, leadsJson = [];
 if (batch.length) {
   const cols = Object.keys(batch[0]);
   const batchPath = path.join(outDir, `${today}-batch.csv`);
@@ -85,11 +90,18 @@ if (batch.length) {
   draftsPath = fresh.find((f) => f.endsWith('-emails.md'));
   resultsPath = fresh.find((f) => f.endsWith('-results.csv'));
   leads = readCsv(resultsPath).filter((r) => r.worst).sort((a, b) => b.score - a.score);
+  const jsonPath = fresh.find((f) => f.endsWith('-leads.json'));
+  leadsJson = jsonPath ? JSON.parse(fs.readFileSync(jsonPath, 'utf8')) : [];
 } else {
   console.log('\nNo new sites to check today.');
 }
 
-// ---------- 3. The report ----------
+// ---------- 3. Email the safest leads automatically ----------
+console.log(`\n✉️  ${reallySend ? 'Sending' : 'Dry run (nothing sent to businesses):'} up to ${MAX_SEND} emails…`);
+const { sent, skipped } = await autoSend(leadsJson, { dir, send: reallySend, max: MAX_SEND, quiet });
+console.log(`   ${sent.length} ${reallySend ? 'sent' : 'would be sent'}, ${skipped.length} left for you to handle by hand.`);
+
+// ---------- 4. The report ----------
 const noSiteFile = path.join(outDir, `${today}-no-website.csv`);
 const noSiteCols = ['business', 'category', 'city', 'phone', 'email', 'current_link', 'address', 'maps'];
 fs.writeFileSync(noSiteFile, [noSiteCols.join(','), ...newNoSite.map((r) => noSiteCols.map((c) => csvCell(r[c])).join(','))].join('\n') + '\n');
@@ -101,6 +113,15 @@ const text = [
   '',
   `${leads.length} websites with a problem worth emailing about (of ${batch.length} checked).`,
   `${newNoSite.length} new businesses with no website of their own (website-design leads, call them).`,
+  `${sent.length} ${reallySend ? 'emailed automatically' : 'would be emailed (dry run, nothing sent)'}.`,
+  '',
+  ...(sent.length
+    ? [reallySend ? 'EMAILED TODAY (watch your inbox for replies)' : 'WOULD BE EMAILED', ...sent.map((l) => `- ${l.business || l.domain} <${l.email}>: ${l.subject}`), '']
+    : []),
+  ...(skipped.length
+    ? ['NOT EMAILED AUTOMATICALLY (send these yourself if they look right)', ...skipped.slice(0, 15).map((l) => `- ${l.business || domainOf(l.url)}: ${l.why}`), '']
+    : []),
+  'Someone replied "no"? Add their address to the DO_NOT_CONTACT secret so they are never emailed.',
   '',
   ...(leads.length
     ? ['TOP WEBSITE LEADS', ...leads.slice(0, 15).map((r) => `${r.score}/100  ${r.business || domainOf(r.url)} (${r.category}, ${r.city})\n        ${firstIssue(r)}\n        ${r.url} · ${contact(r)}`), '']
@@ -116,7 +137,7 @@ const reportPath = path.join(outDir, `${today}-report.txt`);
 fs.writeFileSync(reportPath, text);
 console.log(`\n📋 ${leads.length} website leads, ${newNoSite.length} without a website. Report: ${path.relative(process.cwd(), reportPath)}`);
 
-// ---------- 4. Email it to you ----------
+// ---------- 5. Email the report to you ----------
 const { SMTP_USER, SMTP_PASS } = process.env;
 if (!SMTP_USER || !SMTP_PASS) {
   console.log('No SMTP_USER / SMTP_PASS set, so no email was sent. The report is saved above.');
@@ -127,7 +148,7 @@ const transport = nodemailer.createTransport({ service: 'gmail', auth: { user: S
 await transport.sendMail({
   from: `Lead finder <${SMTP_USER}>`,
   to: process.env.MAIL_TO || SMTP_USER,
-  subject: `${leads.length} website leads + ${newNoSite.length} without a website: ${city} (${today})`,
+  subject: `${reallySend ? `${sent.length} emailed, ` : ""}${leads.length} website leads + ${newNoSite.length} without a website: ${city} (${today})`,
   text,
   attachments: [
     draftsPath && { filename: `${today}-email-drafts.md`, path: draftsPath },

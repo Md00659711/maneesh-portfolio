@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const KEYS = ['GOOGLE_API_KEY', 'ANTHROPIC_API_KEY', 'SMTP_USER', 'SMTP_PASS', 'MAIL_TO'];
+const KEYS = ['GOOGLE_API_KEY', 'ANTHROPIC_API_KEY', 'SMTP_USER', 'SMTP_PASS', 'MAIL_TO', 'COMPANIES_HOUSE_KEY', 'DO_NOT_CONTACT', 'MAX_SEND'];
 
 for (const file of ['.env', '.env.local']) {
   const p = path.join(root, file);

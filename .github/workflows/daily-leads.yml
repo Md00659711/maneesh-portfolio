@@ -1,19 +1,27 @@
-# Emails you a list of new UK small-business leads every morning (outreach/daily.mjs). Free on a public repo.
-# It never contacts the businesses, and the log shows counts only (this repo is public, logs are too).
+# Every weekday morning: finds UK small businesses, checks their websites, emails up to 10 of the safest leads
+# automatically (rules in outreach/send.mjs) and emails you a report with the rest (outreach/daily.mjs).
+# Free on a public repo. The log shows counts only (this repo is public, logs are too).
 #
 # Setup (once): GitHub → repo → Settings → Secrets and variables → Actions → New repository secret:
 #   SMTP_USER       your Gmail address
 #   SMTP_PASS       a Gmail app password (Google Account → Security → 2-Step Verification → App passwords)
 #   MAIL_TO         optional, where to send the list (defaults to SMTP_USER)
 #   GOOGLE_API_KEY  optional but recommended, free PageSpeed Insights API key (better speed results)
+#   COMPANIES_HOUSE_KEY  recommended, free (developer.company-information.service.gov.uk): checks a business is a
+#                   company before emailing it. Without it, only names with "Ltd"/"Limited" are emailed.
+#   DO_NOT_CONTACT  emails or domains never to email, comma-separated (add anyone who replies "no")
+#
+# Automatic emails to businesses are ON. To pause them (and get only the report): Settings → Secrets and
+# variables → Actions → Variables → New variable AUTO_SEND = off. Variable MAX_SEND changes the daily limit (10).
 #
 # The lists of businesses already found and checked are kept in the Actions cache, not in git.
 name: Daily leads
 
 on:
   schedule:
-    # 02:30 UTC = 08:00 in India. GitHub may start scheduled runs a little late at busy times.
-    - cron: '30 2 * * *'
+    # 08:00 UTC = 08:00 London in winter (09:00 in summer), 13:30 in India: emails land in UK office hours.
+    # GitHub may start scheduled runs a little late at busy times. Weekends: report only, no emails.
+    - cron: '0 8 * * *'
   workflow_dispatch: # "Run workflow" button
     inputs:
       city:
@@ -28,7 +36,7 @@ concurrency: daily-leads
 jobs:
   leads:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -46,6 +54,7 @@ jobs:
             outreach/sites.csv
             outreach/no-website.csv
             outreach/checked.txt
+            outreach/sent.csv
           key: outreach-state-${{ github.run_id }}
           restore-keys: outreach-state-
 
@@ -56,6 +65,10 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          COMPANIES_HOUSE_KEY: ${{ secrets.COMPANIES_HOUSE_KEY }}
+          DO_NOT_CONTACT: ${{ secrets.DO_NOT_CONTACT }}
+          AUTO_SEND: ${{ vars.AUTO_SEND == 'off' && '0' || '1' }}
+          MAX_SEND: ${{ vars.MAX_SEND }}
         run: |
           if [ -z "$SMTP_USER" ] || [ -z "$SMTP_PASS" ]; then
             echo "::error::Add the SMTP_USER and SMTP_PASS secrets. See the setup notes at the top of this file."
@@ -71,4 +84,5 @@ jobs:
             outreach/sites.csv
             outreach/no-website.csv
             outreach/checked.txt
+            outreach/sent.csv
           key: outreach-state-${{ github.run_id }}
