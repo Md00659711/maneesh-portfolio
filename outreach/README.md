@@ -38,6 +38,21 @@ By hand:
 - Local business directories, chamber of commerce member lists, industry associations.
 - Sites built with WordPress in a niche: BuiltWith or Wappalyzer lists.
 
+## Every day, by email (free)
+
+`.github/workflows/daily-leads.yml` runs `outreach/daily.mjs` every morning at 08:00 India time. It searches a
+different UK city each day, checks up to 40 sites not checked before, and emails you the top leads, with the
+email drafts, all results and the no-website list attached. It never contacts the businesses.
+
+Setup once, in GitHub → repo → Settings → Secrets and variables → Actions:
+
+- `SMTP_USER`: your Gmail address.
+- `SMTP_PASS`: a Gmail **app password** (Google Account → Security → turn on 2-Step Verification → App passwords).
+- `MAIL_TO` (optional): where to send the list. Defaults to `SMTP_USER`.
+- `GOOGLE_API_KEY` (optional): the free PageSpeed key, for reliable speed results.
+
+Test it: GitHub → Actions → Daily leads → Run workflow (you can type a city). Locally: `npm run daily -- --city Leeds`.
+
 ## Rules (keep this legal and your reputation clean)
 
 - Business addresses only (info@, hello@, a named owner's work email), never personal ones.

@@ -10,7 +10,8 @@
     "check": "astro check",
     "astro": "astro",
     "outreach": "node outreach/run.mjs",
-    "find": "node outreach/find.mjs"
+    "find": "node outreach/find.mjs",
+    "daily": "node outreach/daily.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.6.1",

@@ -13,3 +13,4 @@ npm-debug.log*
 outreach/sites.csv
 outreach/out/
 outreach/no-website.csv
+outreach/checked.txt
