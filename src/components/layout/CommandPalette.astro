@@ -251,7 +251,8 @@ const items = [
     if (!(window as any).__paletteKeys) {
       (window as any).__paletteKeys = true;
       document.addEventListener('keydown', (e) => {
-        const typing = (e.target as HTMLElement).closest('input, textarea, [contenteditable]');
+        // Ignore a focused field inside a closed dialog: focus can be left there after the terminal or palette closes.
+        const typing = (e.target as HTMLElement).closest('input, textarea, [contenteditable]') && !(e.target as HTMLElement).closest('dialog:not([open])');
         if ((e.key === '/' && !typing) || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))) {
           e.preventDefault();
           document.querySelector<HTMLButtonElement>('[data-palette-open]')?.click();

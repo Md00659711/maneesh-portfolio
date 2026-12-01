@@ -338,7 +338,8 @@ const data = {
     if (!(window as any).__termKeys) {
       (window as any).__termKeys = true;
       document.addEventListener('keydown', (e) => {
-        const typing = (e.target as HTMLElement).closest('input, textarea, [contenteditable]');
+        // Ignore a focused field inside a closed dialog: focus can be left there after the terminal or palette closes.
+        const typing = (e.target as HTMLElement).closest('input, textarea, [contenteditable]') && !(e.target as HTMLElement).closest('dialog:not([open])');
         if ((e.key === '`' || e.key === '~') && !typing) {
           e.preventDefault();
           (window as any).__openTerm?.();
