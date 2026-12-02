@@ -8,8 +8,11 @@ name: Daily publish
 
 on:
   schedule:
-    # 00:30 UTC = 06:00 in India. GitHub may start scheduled runs a little late at busy times.
-    - cron: '30 0 * * *'
+    # GitHub can start scheduled runs late or skip them at busy times (it skipped the first 00:30 run),
+    # so run three times a day at odd minutes. Each run only rebuilds the site, so extra runs are harmless.
+    - cron: '47 0 * * *' # 06:17 in India
+    - cron: '17 4 * * *' # 09:47 in India
+    - cron: '53 7 * * *' # 13:23 in India
   workflow_dispatch: # "Run workflow" button, to publish without waiting
 
 jobs:
