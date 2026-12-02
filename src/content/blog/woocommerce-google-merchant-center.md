@@ -1,7 +1,7 @@
 ---
 title: "WooCommerce Google Merchant Center: Set Up Your Product Feed"
 description: "WooCommerce Google Merchant Center setup: official plugin or a product feed, required attributes, variations, shipping, verification and fixing disapprovals."
-date: 2027-01-10
+date: 2027-01-09
 category: WooCommerce
 tags: [woocommerce google merchant center, woocommerce google shopping feed, woocommerce product feed, google shopping, woocommerce marketing]
 faq:

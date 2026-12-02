@@ -1,7 +1,7 @@
 ---
 title: "Why Does My WordPress Site Keep Getting Hacked?"
 description: "WordPress site hacked again after a clean-up? The five real reasons it keeps happening, from hidden back doors to shared hosting, and how to stop it for good."
-date: 2026-12-20
+date: 2026-12-19
 category: Security
 tags: [hacked wordpress, reinfection, malware removal, wordpress security, back doors]
 faq:

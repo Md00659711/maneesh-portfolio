@@ -1,7 +1,7 @@
 ---
 title: "AI Automation for Accountants: What Small Firms Can Automate"
 description: "AI automation for accountants: how small UK and US firms can automate onboarding, document chasing, inbox triage and data entry while advice stays human."
-date: 2026-12-19
+date: 2026-12-18
 category: AI
 tags: [ai automation, accountants, accounting firms, workflow automation, small business]
 faq:

@@ -1,7 +1,7 @@
 ---
 title: "How to Automate Lead Follow-Up With AI (Without Losing Leads)"
 description: "Automate lead follow-up with AI: instant replies to form, chat and WhatsApp leads, qualifying questions, booking links, CRM logging and a human in the loop."
-date: 2026-12-16
+date: 2026-12-15
 category: AI
 tags: [ai automation, lead follow-up, small business, crm, whatsapp automation]
 faq:

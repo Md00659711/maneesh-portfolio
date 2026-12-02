@@ -2,7 +2,7 @@
 title: "Is ChatGPT Safe for Business Data? A Practical Guide for Small Firms"
 seoTitle: "Is ChatGPT Safe for Business Data? A Practical Guide"
 description: "Is ChatGPT safe for business data? It depends on the account, the settings and your rules. Risks, GDPR points, a simple AI policy and a checklist."
-date: 2027-01-04
+date: 2027-01-03
 category: AI
 tags: [chatgpt, ai policy, gdpr, data protection, shadow ai, ai security]
 faq:

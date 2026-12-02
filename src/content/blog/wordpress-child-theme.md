@@ -2,7 +2,7 @@
 title: "WordPress Child Theme: How to Create One (Classic and Block Themes)"
 seoTitle: "WordPress Child Theme: How to Create One the Right Way"
 description: "How to create a WordPress child theme for classic and block themes: style.css, functions.php, theme.json, template overrides, and when you don't need one."
-date: 2027-01-08
+date: 2027-01-07
 category: Development
 tags: [wordpress child theme, child theme, block theme, theme.json, classic theme, woocommerce templates, wordpress development]
 faq:

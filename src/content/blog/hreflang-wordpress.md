@@ -2,7 +2,7 @@
 title: "Hreflang in WordPress: How to Set Up Hreflang Tags for a Multilingual Site"
 seoTitle: "Hreflang WordPress: Set Up Hreflang Tags the Right Way"
 description: "Hreflang in WordPress explained: the correct tag format, language codes, x-default, return links, plugins vs Multisite, common mistakes and how to test."
-date: 2027-01-05
+date: 2027-01-04
 category: Development
 tags: [hreflang wordpress, hreflang tags, multilingual wordpress, multilingual seo, wpml, polylang, multisite]
 faq:

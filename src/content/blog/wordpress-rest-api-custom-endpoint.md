@@ -2,7 +2,7 @@
 title: "How to Create a WordPress REST API Custom Endpoint (register_rest_route Example)"
 seoTitle: "WordPress REST API Custom Endpoint: register_rest_route"
 description: "How to create a WordPress REST API custom endpoint with register_rest_route: a working example, permission callbacks, nonces, Application Passwords and caching."
-date: 2026-12-30
+date: 2026-12-29
 category: Development
 tags: [wordpress rest api custom endpoint, register_rest_route, rest api, application passwords, headless wordpress, plugin development]
 faq:

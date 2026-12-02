@@ -1,7 +1,7 @@
 ---
 title: "WordPress vs Webflow: An Honest Guide for Business Websites"
 description: "WordPress vs Webflow from a WordPress developer: cost, design control, editing, CMS limits, e-commerce, SEO, maintenance, lock-in and who should pick which."
-date: 2026-12-29
+date: 2026-12-28
 category: Development
 tags: [wordpress, webflow, wordpress vs webflow, website builder, cms, business website]
 faq:

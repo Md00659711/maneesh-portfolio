@@ -1,7 +1,7 @@
 ---
 title: "GA4 Not Tracking WordPress? A Step-by-Step Fix"
 description: "GA4 not tracking WordPress? Check the tag, Measurement ID, duplicate tags, caching, consent, filters and WooCommerce events, in the order I debug them."
-date: 2026-12-26
+date: 2026-12-25
 category: Troubleshooting
 tags: [ga4, google analytics, ga4 not tracking wordpress, google tag manager, wordpress, tracking, woocommerce]
 faq:

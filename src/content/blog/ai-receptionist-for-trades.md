@@ -1,7 +1,7 @@
 ---
 title: "AI Receptionist for Plumbers, Electricians and HVAC: Stop Missing Job Calls"
 description: "AI receptionist for plumbers, electricians, HVAC and builders: answer calls 24/7, capture job details, book visits and escalate real emergencies safely."
-date: 2027-01-02
+date: 2027-01-01
 category: AI
 tags: [ai receptionist, plumbers, electricians, hvac, contractors, trades, ai automation]
 faq:

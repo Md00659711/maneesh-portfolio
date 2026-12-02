@@ -2,7 +2,7 @@
 title: "AI for Recruitment Agencies: Practical Uses That Save Recruiters Time"
 seoTitle: "AI for Recruitment Agencies: Practical, Low-Risk Uses"
 description: "AI for recruitment agencies: practical uses from candidate enquiries and CV parsing to scheduling, plus what not to automate and the rules on hiring decisions."
-date: 2027-01-09
+date: 2027-01-08
 category: AI
 tags: [ai for recruitment agencies, ai recruitment automation, ai for recruiters, recruitment, gdpr]
 faq:

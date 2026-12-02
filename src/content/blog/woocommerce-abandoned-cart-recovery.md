@@ -1,7 +1,7 @@
 ---
 title: "WooCommerce Abandoned Cart Recovery: A Practical Setup Guide"
 description: "WooCommerce abandoned cart recovery explained: capture emails at checkout, pick a tool, plan your abandoned cart emails, stay within consent rules and fix the causes."
-date: 2027-01-07
+date: 2027-01-06
 category: WooCommerce
 tags: [woocommerce abandoned cart recovery, woocommerce abandoned cart email, abandoned cart, woocommerce marketing, woocommerce checkout]
 faq:

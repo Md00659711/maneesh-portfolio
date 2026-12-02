@@ -1,7 +1,7 @@
 ---
 title: "WooCommerce Coupon Not Working? How to Fix It Step by Step"
 description: "WooCommerce coupon not working or not applying? Check coupon settings, expiry, usage limits, restrictions, the missing coupon field, caching and plugins."
-date: 2027-01-03
+date: 2027-01-02
 category: WooCommerce
 tags: [woocommerce coupon not working, coupon code not applying woocommerce, coupon field missing at checkout, woocommerce coupons, woocommerce troubleshooting]
 faq:

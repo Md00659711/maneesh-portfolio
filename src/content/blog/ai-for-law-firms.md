@@ -1,7 +1,7 @@
 ---
 title: "AI for Law Firms: Practical, Low-Risk Uses for Small Firms"
 description: "AI for law firms: low-risk uses for small firms, from client intake and follow-ups to document summaries, with confidentiality and review in mind."
-date: 2026-12-27
+date: 2026-12-26
 category: AI
 tags: [ai for law firms, legal intake, ai automation, small law firms, data protection]
 faq:

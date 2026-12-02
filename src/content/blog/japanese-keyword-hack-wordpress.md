@@ -1,7 +1,7 @@
 ---
 title: "Japanese Keyword Hack in WordPress: How to Find and Remove It"
 description: "Japanese spam pages in Google for your site? How to confirm the Japanese keyword hack in WordPress, find the hidden files, clean it and fix Google."
-date: 2027-01-01
+date: 2026-12-31
 category: Security
 tags: [japanese keyword hack wordpress, japanese spam pages google, japanese characters in google search results, hacked wordpress, seo spam, malware removal]
 faq:

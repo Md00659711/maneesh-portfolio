@@ -1,7 +1,7 @@
 ---
 title: "Cloudflare APO for WordPress: Setup, Testing and Is It Worth It?"
 description: "Cloudflare APO for WordPress caches full HTML at the edge. How it works, who it helps, how to set it up and check it, and whether Cloudflare APO is worth it."
-date: 2026-12-11
+date: 2026-12-10
 category: Performance
 tags: [cloudflare apo wordpress, is cloudflare apo worth it, cloudflare, page cache, edge caching, ttfb, cdn, performance]
 faq:

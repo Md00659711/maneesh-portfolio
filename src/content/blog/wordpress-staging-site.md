@@ -1,7 +1,7 @@
 ---
 title: "How to Create a WordPress Staging Site (and Push Changes Safely)"
 description: "How to create a WordPress staging site: host one-click staging, plugins, a manual copy or local setup, plus how to protect it and push changes live."
-date: 2026-12-24
+date: 2026-12-23
 category: Development
 tags: [wordpress staging site, staging, wp-cli, search-replace, woocommerce, development workflow]
 faq:

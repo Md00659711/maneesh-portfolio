@@ -1,7 +1,7 @@
 ---
 title: "WooCommerce Orders Stuck on Pending Payment: How to Fix It"
 description: "WooCommerce orders stuck on pending payment? Why Stripe and PayPal confirmations fail to reach your site, how to test it, and when to cancel or mark as paid."
-date: 2026-12-14
+date: 2026-12-13
 category: WooCommerce
 tags: [woocommerce, pending payment, stripe, paypal, webhooks]
 faq:

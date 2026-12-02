@@ -1,7 +1,7 @@
 ---
 title: "AI for Restaurants: Phone Answering, Reservations and What Not to Automate"
 description: "AI for restaurants: answer the phone during service, take bookings in your reservation system, capture group enquiries and draft review replies, safely."
-date: 2027-01-06
+date: 2027-01-05
 category: AI
 tags: [ai for restaurants, restaurant phone answering, reservations, hospitality, ai automation]
 faq:

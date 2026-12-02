@@ -1,7 +1,7 @@
 ---
 title: "Why Is My Website Not Showing on Google? 8 Causes and Fixes"
 description: "Why is my website not showing on Google? Check if it is indexed, find a stray noindex or robots.txt block, use Search Console and fix the cause, step by step."
-date: 2026-12-15
+date: 2026-12-14
 category: Troubleshooting
 tags: [google indexing, search console, seo, noindex, wordpress seo]
 faq:

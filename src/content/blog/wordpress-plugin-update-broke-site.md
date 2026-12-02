@@ -1,7 +1,7 @@
 ---
 title: "Plugin Update Broke My WordPress Site: How to Fix It Fast"
 description: "Plugin update broke your WordPress site? Disable the plugin over SFTP, use recovery mode, roll back to the last version and update safely in future."
-date: 2026-12-17
+date: 2026-12-16
 category: Troubleshooting
 tags: [wordpress plugins, plugin update, critical error, wordpress troubleshooting, rollback]
 faq:

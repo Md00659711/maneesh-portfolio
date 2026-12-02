@@ -1,7 +1,7 @@
 ---
 title: "AI Chatbot vs Live Chat for Small Business: Which Is Better?"
 description: "AI chatbot vs live chat for small business: an honest look at cost, hours, accuracy and handover, when each wins, and why a hybrid setup suits most firms."
-date: 2026-12-13
+date: 2026-12-12
 category: AI
 tags: [ai chatbot, live chat, small business, customer service, ai automation]
 faq:

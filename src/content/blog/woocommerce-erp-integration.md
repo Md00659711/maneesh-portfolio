@@ -1,7 +1,7 @@
 ---
 title: "WooCommerce ERP Integration: How to Sync Stock, Orders and Prices"
 description: "WooCommerce ERP integration explained: what data to sync, source of truth, connector vs middleware vs custom code, stock sync without overselling, and testing."
-date: 2026-12-31
+date: 2026-12-30
 category: WooCommerce
 tags: [woocommerce erp integration, sync woocommerce inventory with erp, woocommerce inventory sync, woocommerce api, erp, woocommerce development]
 faq:

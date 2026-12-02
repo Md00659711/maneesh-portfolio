@@ -2,7 +2,7 @@
 title: "How to Stop Contact Form Spam in WordPress (Without Losing Real Leads)"
 seoTitle: "Stop Contact Form Spam in WordPress (Keep Real Leads)"
 description: "Stop WordPress contact form spam with layers: honeypot, Turnstile or reCAPTCHA, Akismet, field validation and rate limits. Works for Contact Form 7."
-date: 2026-12-08
+date: 2026-12-07
 category: Security
 tags: [stop contact form spam wordpress, contact form 7 spam, wordpress form spam, cloudflare turnstile, recaptcha, akismet, honeypot]
 faq:

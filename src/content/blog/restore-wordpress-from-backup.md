@@ -1,7 +1,7 @@
 ---
 title: "How to Restore a WordPress Site From a Backup, Step by Step"
 description: "How to restore a WordPress site from a backup using your host, a backup plugin or a manual restore of files and database, plus what to check after a hack."
-date: 2026-12-12
+date: 2026-12-11
 category: Troubleshooting
 tags: [wordpress backup, restore wordpress, wordpress database, hacked wordpress, wordpress recovery]
 faq:

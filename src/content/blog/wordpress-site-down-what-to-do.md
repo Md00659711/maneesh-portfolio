@@ -1,7 +1,7 @@
 ---
 title: "WordPress Site Down? What to Do in the First 10 Minutes"
 description: "WordPress site down? What to do in the first 10 minutes: check if it is down for everyone, your domain, your host and the error message, then fix it safely."
-date: 2026-12-21
+date: 2026-12-20
 category: Troubleshooting
 tags: [wordpress site down, wordpress errors, website down, troubleshooting, wordpress help]
 faq:

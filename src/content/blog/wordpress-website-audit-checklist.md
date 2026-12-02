@@ -1,7 +1,7 @@
 ---
 title: "WordPress Website Audit Checklist: 12 Areas to Review"
 description: "A WordPress website audit checklist for owners and marketing teams: access, backups, plugins, security, speed, SEO, accessibility, forms, WooCommerce and code."
-date: 2026-12-04
+date: 2026-12-03
 category: Development
 tags: [wordpress website audit checklist, wordpress site audit, website audit, wordpress review, technical seo, site health]
 faq:

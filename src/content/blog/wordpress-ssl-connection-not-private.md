@@ -1,7 +1,7 @@
 ---
 title: "Fix \"Your Connection Is Not Private\" Error on WordPress"
 description: "Visitors see 'Your connection is not private' on your WordPress site? Find the cause: expired SSL, wrong domain name, failed renewal or Cloudflare settings."
-date: 2026-12-18
+date: 2026-12-17
 category: Troubleshooting
 tags: [wordpress ssl, ssl certificate, https, cloudflare, lets encrypt]
 faq:
