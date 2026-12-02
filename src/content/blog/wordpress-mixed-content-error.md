@@ -87,7 +87,7 @@ WP-CLI unserializes data before replacing, so serialized widget and theme settin
 
 A few things to check:
 
-- **www and non-www.** If old content uses both, run it for `http://www.example.com` too, replacing it with your real address.
+- **www and non-www addresses.** If old content uses both, run it for `http://www.example.com` too, replacing it with your real address.
 - **Escaped URLs.** Some plugins and page builders store URLs in JSON with escaped slashes, like `http:\/\/example.com`. A normal search will not match those. Run a dry run for that form too:
 
 ```bash

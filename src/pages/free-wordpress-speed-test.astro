@@ -737,7 +737,9 @@ const schema = [
       for (const a of issues) {
         const li = el('li');
         const ms = savings(a);
-        li.append(el('span', '', a.title), el('span', 'issue__save mono', ms >= 50 ? `≈ ${(ms / 1000).toFixed(1)} s to save` : 'worth fixing'));
+        const save = el('span', 'issue__save mono', ms >= 50 ? `≈ ${(ms / 1000).toFixed(1)} s to save` : 'worth fixing');
+        save.dataset.floatAvoid = ''; // keep the floating WhatsApp/Ask buttons off this figure
+        li.append(el('span', '', a.title), save);
         list.append(li);
       }
 
